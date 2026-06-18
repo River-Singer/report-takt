@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "slide_intent_ir",
+  "type": "object",
+  "required": ["schema_version", "slides"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "slides": {"type": "array"}
+  }
+}

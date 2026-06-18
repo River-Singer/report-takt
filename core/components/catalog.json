@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "components": [
+    {
+      "component_type": "rich-title",
+      "pptx_mapping": ["text"],
+      "capacity": {"max_lines": 2, "font_px_min": 24}
+    },
+    {
+      "component_type": "source-band",
+      "pptx_mapping": ["shape", "text"],
+      "capacity": {"max_lines": 2, "font_px_min": 12}
+    },
+    {
+      "component_type": "checklist",
+      "pptx_mapping": ["shape", "text"],
+      "capacity": {"max_items": 6, "max_chars_per_item": 72}
+    },
+    {
+      "component_type": "dv-arrow",
+      "pptx_mapping": ["connector", "shape"],
+      "capacity": {"max_labels": 1}
+    },
+    {
+      "component_type": "sa-matrix",
+      "pptx_mapping": ["shape", "text"],
+      "capacity": {"rows": 2, "cols": 2, "max_chars_per_cell": 100}
+    },
+    {
+      "component_type": "conclusion-bar",
+      "pptx_mapping": ["shape", "text"],
+      "capacity": {"max_lines": 2, "font_px_min": 13}
+    }
+  ]
+}

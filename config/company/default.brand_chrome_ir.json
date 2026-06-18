@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "chrome_id": "company-default-chrome",
+  "company_id": "saic_volkswagen",
+  "canvas_px": {"w": 1280, "h": 720},
+  "header": {
+    "enabled": true,
+    "height_px": 176,
+    "title_x_px": 56,
+    "title_y_px": 76,
+    "title_w_px": 1168,
+    "eyebrow": {"x": 56, "y": 48, "w": 560, "h": 18},
+    "note": {"x": 824, "y": 132, "w": 400, "h": 18, "align": "right"},
+    "divider": {"y_px": 160, "width_px": 2, "color": "#0f172a"}
+  },
+  "content_safe_area_px": {"x": 56, "y": 184, "w": 1168, "h": 482},
+  "footer": {
+    "enabled": true,
+    "height_px": 42,
+    "divider_y_px": 676,
+    "fields": ["classification", "confidentiality", "page_number", "company_brand_mark"],
+    "classification": {"x": 56, "y": 692, "w": 80, "h": 14},
+    "confidentiality": {"x": 136, "y": 692, "w": 160, "h": 14},
+    "page_number": {"x": 620, "y": 692, "w": 40, "h": 14, "align": "center"},
+    "company_brand_mark": {"x": 1088, "y": 682, "w": 136, "h": 30, "bind_to": "company", "immutable": true}
+  }
+}

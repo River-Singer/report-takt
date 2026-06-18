@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0.0",
+  "layouts": [
+    {
+      "layout_id": "SW01",
+      "name": "INDEX COVER",
+      "page_roles": [
+        "cover"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW02",
+      "name": "VERTICAL TIMELINE",
+      "page_roles": [
+        "roadmap",
+        "implementation"
+      ],
+      "components": [
+        "rich-title",
+        "sa-timeline",
+        "summary-card"
+      ]
+    },
+    {
+      "layout_id": "SW03",
+      "name": "SPLIT STATEMENT",
+      "page_roles": [
+        "summary",
+        "section"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW04",
+      "name": "SIX CELLS",
+      "page_roles": [
+        "portfolio",
+        "challenge"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW05",
+      "name": "THREE LAYERS",
+      "page_roles": [
+        "architecture"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW06",
+      "name": "KPI TOWER",
+      "page_roles": [
+        "summary"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW07",
+      "name": "HORIZONTAL BAR",
+      "page_roles": [
+        "dataviz",
+        "budget"
+      ],
+      "components": [
+        "rich-title",
+        "dv-bar",
+        "insight-panel",
+        "source-note"
+      ]
+    },
+    {
+      "layout_id": "SW08",
+      "name": "DUO COMPARE",
+      "page_roles": [
+        "decision"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW09",
+      "name": "DOT MATRIX STATEMENT",
+      "page_roles": [
+        "summary"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW10",
+      "name": "SPLIT CLOSING",
+      "page_roles": [
+        "closing"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW11",
+      "name": "HORIZONTAL TIMELINE",
+      "page_roles": [
+        "roadmap"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW12",
+      "name": "MANIFESTO BANNER",
+      "page_roles": [
+        "section"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW13",
+      "name": "THREE FORCES",
+      "page_roles": [
+        "strategy"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW14",
+      "name": "LOOP FORM",
+      "page_roles": [
+        "process"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW15",
+      "name": "MATRIX + STAT",
+      "page_roles": [
+        "portfolio"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW16",
+      "name": "MULTI-CARD BRIEF",
+      "page_roles": [
+        "challenge",
+        "evidence"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW17",
+      "name": "SYSTEM DIAGRAM",
+      "page_roles": [
+        "architecture"
+      ],
+      "components": [
+        "rich-title",
+        "sa-relation",
+        "three-column-explanation"
+      ]
+    },
+    {
+      "layout_id": "SW18",
+      "name": "WHY NOW",
+      "page_roles": [
+        "context"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW19",
+      "name": "FOUR CARDS",
+      "page_roles": [
+        "summary"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW20",
+      "name": "KPI LEDGER",
+      "page_roles": [
+        "dataviz"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW21",
+      "name": "TECH SPEC",
+      "page_roles": [
+        "architecture"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    },
+    {
+      "layout_id": "SW22",
+      "name": "IMAGE HERO",
+      "page_roles": [
+        "evidence",
+        "image"
+      ],
+      "components": [
+        "rich-title",
+        "sa-list"
+      ]
+    }
+  ]
+}

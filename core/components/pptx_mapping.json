@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "mapping": {
+    "text": "native_text_box",
+    "rich_text": "native_text_box",
+    "shape": "native_shape",
+    "connector": "native_connector",
+    "table": "native_table",
+    "chart": "native_chart_or_editable_shape_chart"
+  },
+  "forbidden": ["full_slide_image"]
+}

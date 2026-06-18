@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "company_chrome_locked": true,
+  "body_canvas": "pure_white",
+  "forbid_unregistered_layouts": true,
+  "forbid_freeform_component_mix_in_strict_mode": true,
+  "require_recipe_id": true,
+  "max_accent_colors_per_slide": 1
+}

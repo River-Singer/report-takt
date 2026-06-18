@@ -1,0 +1,129 @@
+schema_version: 1.0.0
+default_delivery_target: html
+artifact_store_required: true
+
+atomic_skills:
+  template_distiller:
+    prompt: prompts/template_distiller.prompt.md
+    inputs: [run_context, reference_template_files, baseline_template_parameters, baseline_design_system_html, company_ir, brand_chrome_ir]
+    outputs: [distilled_editorial_magazine_design_system_html, distilled_swiss_design_system_html, distillation_report, enterprise_template_delta, template_signature_manifest, topology_composition_grammar, structure_coverage_report, distillation_sop]
+    rerun_when: [reference_template_changed, baseline_template_changed, company_chrome_changed]
+
+  template_distiller_editorial_magazine:
+    prompt: prompts/template_distiller_editorial_magazine.prompt.md
+    inputs: [run_context, reference_template_files, baseline_template_parameters, baseline_design_system_html, company_ir, brand_chrome_ir]
+    outputs: [distilled_editorial_magazine_design_system_html, editorial_magazine_distillation_report, editorial_magazine_enterprise_template_delta, editorial_magazine_template_signature_manifest, editorial_magazine_topology_composition_grammar, editorial_magazine_structure_coverage_report]
+    rerun_when: [reference_template_changed, baseline_template_changed, company_chrome_changed]
+
+  template_distiller_swiss:
+    prompt: prompts/template_distiller_swiss.prompt.md
+    inputs: [run_context, reference_template_files, baseline_template_parameters, baseline_design_system_html, company_ir, brand_chrome_ir]
+    outputs: [distilled_swiss_design_system_html, swiss_distillation_report, swiss_enterprise_template_delta, swiss_template_signature_manifest, swiss_topology_composition_grammar, swiss_structure_coverage_report]
+    rerun_when: [reference_template_changed, baseline_template_changed, company_chrome_changed]
+
+  template_analyzer:
+    prompt: prompts/template_analyzer.prompt.md
+    inputs: [run_context, template_parameters, company_ir, brand_chrome_ir, enterprise_template_delta, topology_composition_grammar]
+    outputs: [template_capability_manifest, registered_layouts, image_slot_manifest, validation_rules]
+    rerun_when: [template_manifest_changed, company_chrome_changed, enterprise_template_delta_changed]
+
+  material_inventory:
+    prompt: prompts/material_inventory.prompt.md
+    inputs: [run_context, uploaded_files]
+    outputs: [source_manifest, source_assets]
+    rerun_when: [uploaded_files_changed]
+
+  evidence_mapping:
+    prompt: prompts/evidence_mapping.prompt.md
+    inputs: [source_manifest, source_assets]
+    outputs: [evidence_map, fact_table]
+    rerun_when: [source_manifest_changed, source_assets_changed]
+
+  asset_extraction:
+    prompt: prompts/asset_extraction.prompt.md
+    inputs: [source_manifest, uploaded_files]
+    outputs: [source_assets]
+    rerun_when: [uploaded_files_changed, source_manifest_changed]
+
+  deck_director:
+    prompt: prompts/deck_director.prompt.md
+    inputs: [run_context, evidence_map, template_capability_manifest, registered_layouts]
+    outputs: [deck_blueprint]
+    rerun_when: [user_goal_changed, evidence_map_changed]
+
+  layout_router:
+    prompt: prompts/layout_router.prompt.md
+    inputs: [slide_semantic_requirements, template_capability_manifest, registered_layouts, topology_composition_grammar, run_context]
+    outputs: [layout_recipe_selection]
+    rerun_when: [slide_semantics_changed, template_manifest_changed, adherence_mode_changed]
+
+  narrative_architect:
+    prompt: prompts/narrative_architect.prompt.md
+    inputs: [deck_blueprint, evidence_map]
+    outputs: [deck_sequence_ir]
+    rerun_when: [deck_blueprint_changed]
+
+  executive_message_editor:
+    prompt: prompts/executive_message_editor.prompt.md
+    inputs: [deck_blueprint, evidence_map]
+    outputs: [management_message_ir]
+    rerun_when: [deck_blueprint_changed, user_feedback_changed]
+
+  slide_brief:
+    prompt: prompts/slide_brief.prompt.md
+    inputs: [deck_blueprint, layout_recipe_selection, evidence_map, source_assets, template_capability_manifest, registered_layouts, image_slot_manifest]
+    outputs: [slide_brief_ir]
+    granularity: slide
+    rerun_when: [deck_blueprint_changed, slide_feedback_changed]
+
+  visual_asset_director:
+    prompt: prompts/visual_asset_director.prompt.md
+    inputs: [slide_brief_ir, source_assets, image_slot_manifest, run_context]
+    outputs: [visual_asset_briefs]
+    granularity: slide
+    rerun_when: [slide_brief_changed, assets_changed]
+
+  page_quality_critic:
+    prompt: prompts/page_quality_critic.prompt.md
+    inputs: [slide_brief_ir, template_capability_manifest, registered_layouts, image_slot_manifest]
+    outputs: [page_quality_review]
+    granularity: slide
+    blocks: [component_assembly]
+
+  component_assembly:
+    prompt: prompts/component_assembly.prompt.md
+    inputs: [slide_brief_ir, page_quality_review, template_capability_manifest, registered_layouts, visual_asset_briefs]
+    outputs: [slide_composition_ir]
+    granularity: slide
+    rerun_when: [page_quality_review_failed, template_manifest_changed]
+
+  dataviz_specialist:
+    prompt: prompts/dataviz_specialist.prompt.md
+    inputs: [component_ir, fact_table, evidence_map]
+    outputs: [chart_ir]
+    granularity: slide
+    rerun_when: [fact_table_changed]
+
+  typography_readability_critic:
+    prompt: prompts/typography_readability_critic.prompt.md
+    inputs: [slide_composition_ir, component_ir]
+    outputs: [readability_review]
+    granularity: slide
+
+  visual_consistency_critic:
+    prompt: prompts/visual_consistency_critic.prompt.md
+    inputs: [slide_composition_ir, template_capability_manifest, registered_layouts, brand_chrome_ir]
+    outputs: [visual_consistency_review]
+    granularity: slide
+
+  speaker_notes:
+    prompt: prompts/speaker_notes.prompt.md
+    inputs: [slide_brief_ir, evidence_map]
+    outputs: [speaker_notes_ir]
+    granularity: slide
+
+  final_json_assembler:
+    prompt: prompts/final_json_assembler.prompt.md
+    inputs: [run_context, deck_blueprint, slide_composition_ir, component_ir, speaker_notes_ir]
+    outputs: [final_deck_json]
+    blocks: [render_pipeline]

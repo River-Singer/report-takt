@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "template_id": "swiss-theme",
+  "template_name": "Swiss Theme",
+  "layout_family": "SW01-SW22",
+  "preview_html": "templates/distilled/swiss-theme/preview.html",
+  "company_chrome_policy": "locked"
+}

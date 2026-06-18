@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "content_ir",
+  "type": "object",
+  "required": ["schema_version", "content_id", "source_summary", "key_points"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "content_id": {"type": "string"},
+    "source_summary": {"type": "string"},
+    "key_points": {"type": "array", "items": {"type": "string"}},
+    "source_refs": {"type": "array"}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "page_quality_review",
+  "type": "object",
+  "required": ["schema_version", "slide_id", "approved_for_s6", "issues"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "slide_id": {"type": "string"},
+    "approved_for_s6": {"type": "boolean"},
+    "blocking_severity": {"type": "string", "enum": ["none", "P0", "P1", "P2"]},
+    "issues": {"type": "array"},
+    "repair_instructions": {"type": "array"},
+    "checked_rules": {"type": "array"}
+  }
+}

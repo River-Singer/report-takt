@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "json_validation_report",
+  "type": "object",
+  "required": ["schema_version", "schema_name", "passed", "issues"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "schema_name": {"type": "string"},
+    "passed": {"type": "boolean"},
+    "issues": {"type": "array"}
+  }
+}
+

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "default_delivery": "html",
+  "requested_delivery_targets": ["html"],
+  "allowed_delivery_targets": ["html", "pptx", "pdf"],
+  "background_render_targets": ["html", "screenshot"],
+  "on_demand_render_targets": ["pptx", "pdf"],
+  "output_mode": "beautiful_html",
+  "export_targets": ["html"],
+  "delivery_policy": {
+    "deliver_intermediate_json": false,
+    "deliver_prompts": false,
+    "deliver_pptx_without_request": false,
+    "deliver_pdf_without_request": false,
+    "allow_background_pptx_for_validation": true,
+    "allow_background_pdf_for_validation": true
+  },
+  "render_priority": ["visual_polish", "css_richness", "web_preview"],
+  "strictness": {
+    "allow_css_grid": true,
+    "allow_clip_path": true,
+    "allow_svg_complexity": true,
+    "allow_non_native_effects": true,
+    "must_keep_company_chrome": true
+  }
+}

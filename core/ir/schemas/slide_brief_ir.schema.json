@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "slide_brief_ir",
+  "type": "object",
+  "required": ["schema_version", "slide_id", "page_role", "message", "evidence_refs"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "slide_id": {"type": "string"},
+    "page_role": {"type": "string"},
+    "template_layout_id": {"type": "string"},
+    "title": {"type": "string"},
+    "message": {"type": "string"},
+    "evidence_refs": {"type": "array"},
+    "must_use_assets": {"type": "array"},
+    "image_slots": {"type": "array"},
+    "recommended_components": {"type": "array"},
+    "speaker_note_intent": {"type": "string"},
+    "split_candidate": {"type": "boolean"},
+    "risks_or_missing_inputs": {"type": "array"}
+  }
+}

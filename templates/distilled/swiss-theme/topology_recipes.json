@@ -1,0 +1,506 @@
+{
+  "schema_version": "1.0.0",
+  "recipes": [
+    {
+      "recipe_id": "SW01",
+      "name": "INDEX COVER",
+      "page_roles": [
+        "cover"
+      ],
+      "semantic_primitives": [
+        "index",
+        "title",
+        "summary"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "INDEX COVER uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW02",
+      "name": "VERTICAL TIMELINE",
+      "page_roles": [
+        "roadmap",
+        "implementation"
+      ],
+      "semantic_primitives": [
+        "time",
+        "process",
+        "metric",
+        "implementation_path"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-timeline",
+        "summary-card"
+      ],
+      "composition_rationale": "VERTICAL TIMELINE uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW03",
+      "name": "SPLIT STATEMENT",
+      "page_roles": [
+        "summary",
+        "section"
+      ],
+      "semantic_primitives": [
+        "conclusion",
+        "explanation"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "SPLIT STATEMENT uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW04",
+      "name": "SIX CELLS",
+      "page_roles": [
+        "portfolio",
+        "challenge"
+      ],
+      "semantic_primitives": [
+        "parallel_challenges",
+        "portfolio",
+        "six_cells"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "SIX CELLS uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW05",
+      "name": "THREE LAYERS",
+      "page_roles": [
+        "architecture"
+      ],
+      "semantic_primitives": [
+        "hierarchy",
+        "layers"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "THREE LAYERS uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW06",
+      "name": "KPI TOWER",
+      "page_roles": [
+        "summary"
+      ],
+      "semantic_primitives": [
+        "metric",
+        "priority"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "KPI TOWER uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW07",
+      "name": "HORIZONTAL BAR",
+      "page_roles": [
+        "dataviz",
+        "budget"
+      ],
+      "semantic_primitives": [
+        "data_storytelling",
+        "ranking",
+        "budget",
+        "insight_panel"
+      ],
+      "component_mix": [
+        "rich-title",
+        "dv-bar",
+        "insight-panel",
+        "source-note"
+      ],
+      "composition_rationale": "HORIZONTAL BAR uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW08",
+      "name": "DUO COMPARE",
+      "page_roles": [
+        "decision"
+      ],
+      "semantic_primitives": [
+        "comparison",
+        "two_options"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "DUO COMPARE uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW09",
+      "name": "DOT MATRIX STATEMENT",
+      "page_roles": [
+        "summary"
+      ],
+      "semantic_primitives": [
+        "statement",
+        "count"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "DOT MATRIX STATEMENT uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW10",
+      "name": "SPLIT CLOSING",
+      "page_roles": [
+        "closing"
+      ],
+      "semantic_primitives": [
+        "summary",
+        "action"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "SPLIT CLOSING uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW11",
+      "name": "HORIZONTAL TIMELINE",
+      "page_roles": [
+        "roadmap"
+      ],
+      "semantic_primitives": [
+        "time",
+        "milestone"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "HORIZONTAL TIMELINE uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW12",
+      "name": "MANIFESTO BANNER",
+      "page_roles": [
+        "section"
+      ],
+      "semantic_primitives": [
+        "statement"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "MANIFESTO BANNER uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW13",
+      "name": "THREE FORCES",
+      "page_roles": [
+        "strategy"
+      ],
+      "semantic_primitives": [
+        "three_forces",
+        "core_conclusion"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "THREE FORCES uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW14",
+      "name": "LOOP FORM",
+      "page_roles": [
+        "process"
+      ],
+      "semantic_primitives": [
+        "cycle",
+        "feedback"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "LOOP FORM uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW15",
+      "name": "MATRIX + STAT",
+      "page_roles": [
+        "portfolio"
+      ],
+      "semantic_primitives": [
+        "matrix",
+        "metric"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "MATRIX + STAT uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW16",
+      "name": "MULTI-CARD BRIEF",
+      "page_roles": [
+        "challenge",
+        "evidence"
+      ],
+      "semantic_primitives": [
+        "parallel_challenges",
+        "business_domain_portfolio",
+        "evidence_cards"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "MULTI-CARD BRIEF uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW17",
+      "name": "SYSTEM DIAGRAM",
+      "page_roles": [
+        "architecture"
+      ],
+      "semantic_primitives": [
+        "system_relationship",
+        "three_explanatory_dimensions"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-relation",
+        "three-column-explanation"
+      ],
+      "composition_rationale": "SYSTEM DIAGRAM uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW18",
+      "name": "WHY NOW",
+      "page_roles": [
+        "context"
+      ],
+      "semantic_primitives": [
+        "cause_to_action",
+        "metric",
+        "urgency"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "WHY NOW uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW19",
+      "name": "FOUR CARDS",
+      "page_roles": [
+        "summary"
+      ],
+      "semantic_primitives": [
+        "four_equal_points"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "FOUR CARDS uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW20",
+      "name": "KPI LEDGER",
+      "page_roles": [
+        "dataviz"
+      ],
+      "semantic_primitives": [
+        "metric",
+        "ledger"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "KPI LEDGER uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW21",
+      "name": "TECH SPEC",
+      "page_roles": [
+        "architecture"
+      ],
+      "semantic_primitives": [
+        "technical_spec",
+        "metric",
+        "matrix"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "TECH SPEC uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    },
+    {
+      "recipe_id": "SW22",
+      "name": "IMAGE HERO",
+      "page_roles": [
+        "evidence",
+        "image"
+      ],
+      "semantic_primitives": [
+        "image",
+        "metric"
+      ],
+      "component_mix": [
+        "rich-title",
+        "sa-list"
+      ],
+      "composition_rationale": "IMAGE HERO uses a locked Swiss grid and explicit reading order.",
+      "capacity": {
+        "max_primary_components": 6
+      },
+      "fallback": [
+        "split_slide"
+      ]
+    }
+  ]
+}

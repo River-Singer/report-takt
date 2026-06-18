@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "verification_report",
+  "type": "object",
+  "required": ["schema_version", "passed", "issues"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "passed": {"type": "boolean"},
+    "issues": {"type": "array"},
+    "metrics": {"type": "object"}
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "layout_ir",
+  "type": "object",
+  "required": ["schema_version", "canvas_px", "safe_area", "slides"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "canvas_px": {"type": "object"},
+    "safe_area": {"type": "object"},
+    "slides": {"type": "array"}
+  }
+}

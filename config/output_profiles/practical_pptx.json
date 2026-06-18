@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "default_delivery": "html",
+  "requested_delivery_targets": ["html", "pptx"],
+  "allowed_delivery_targets": ["html", "pptx", "pdf"],
+  "background_render_targets": ["html", "screenshot"],
+  "on_demand_render_targets": ["pptx", "pdf"],
+  "output_mode": "practical_pptx",
+  "export_targets": ["html", "pptx"],
+  "delivery_policy": {
+    "deliver_intermediate_json": false,
+    "deliver_prompts": false,
+    "deliver_pptx_without_request": false,
+    "deliver_pdf_without_request": false,
+    "allow_background_pptx_for_validation": true,
+    "allow_background_pdf_for_validation": true
+  },
+  "render_priority": ["editable_text", "native_shapes", "layout_stability", "pptx_fidelity"],
+  "strictness": {
+    "allow_css_grid": false,
+    "allow_clip_path": "only_if_converted_to_editable_freeform",
+    "allow_svg_complexity": "only_if_vector_or_replaced_by_connector",
+    "allow_non_native_effects": false,
+    "must_keep_company_chrome": true,
+    "must_use_native_text_boxes": true,
+    "must_use_native_shapes": true,
+    "must_not_use_full_slide_image": true
+  }
+}

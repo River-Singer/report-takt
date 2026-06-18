@@ -1,0 +1,13 @@
+{
+  "name": "ai-ppt-generator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "compile:pptx": "node core/compilers/pptx_compiler.js"
+  },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  },
+  "devDependencies": {}
+}

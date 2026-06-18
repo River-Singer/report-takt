@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "visual_asset_brief",
+  "type": "object",
+  "required": ["schema_version", "slide_id", "assets"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "slide_id": {"type": "string"},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id", "image_slot_id", "asset_strategy"],
+        "properties": {
+          "asset_id": {"type": "string"},
+          "image_slot_id": {"type": "string"},
+          "asset_strategy": {"type": "string", "enum": ["reuse_source", "generate_with_codex", "generate_with_api", "awaiting_user_choice", "omit"]},
+          "aspect_ratio": {"type": "string"},
+          "prompt": {"type": "string"},
+          "source_ref": {"type": "string"},
+          "deliver_to_user": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

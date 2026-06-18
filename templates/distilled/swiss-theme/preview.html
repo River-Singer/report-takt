@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-template-id="swiss-theme" data-template-name="Swiss Theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiss Theme — Enterprise Presentation UI Design System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        
+        :root {
+            
+            --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            --font-num: 'Inter', sans-serif;  
+
+            
+            --color-primary:       #002fa7;
+            --color-primary-dark:  #001d6c;
+            --color-primary-light: #e8efff;
+            --color-success:       #65a30d;
+            --color-warning:       #ff6b35;
+            --color-error:         #dc2626;
+
+            
+            --color-dark:    #0f172a;
+            --color-ink:     #0f172a;
+            --color-muted:   #475569;
+            --color-soft:    #f8fafc;
+            --color-border:  #cbd5e1;
+            --color-border-light: #e2e8f0;
+
+            
+            --bg-canvas:  #e2e8f0;
+            --bg-slide:   #ffffff;
+            --bg-muted:   #f8fafc;
+            --text-title: #0f172a;
+            --text-body:  #475569;
+            --text-muted: #94a3b8;
+
+            
+            --space-1: 4px;   --space-2: 8px;   --space-3: 12px;
+            --space-4: 16px;  --space-6: 24px;  --space-8: 32px;
+            --space-12: 48px;
+
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-canvas);
+            color: var(--text-body);
+            -webkit-font-smoothing: antialiased;
+            display: flex; flex-direction: column;
+            align-items: center; gap: 56px;
+            padding: 48px 0;
+        }
+
+        
+        .section-label {
+            width: 1280px;
+            font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--text-muted);
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 10px; margin-bottom: -24px;
+        }
+
+        
+        .spec-container { width: 1280px; display: flex; flex-direction: column; gap: var(--space-8); }
+        .spec-section {
+            background: #fff; padding: var(--space-8);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+        .spec-title {
+            font-size: 22px; font-weight: 800; color: var(--text-title);
+            margin-bottom: var(--space-6);
+            padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--bg-muted);
+        }
+
+        
+        .t-h1  { font-size: 36px; font-weight: 900; color: var(--text-title); line-height: 1.1; letter-spacing: -0.5px; }
+        .t-h2  { font-size: 20px; font-weight: 800; color: var(--text-title); line-height: 1.4; margin-bottom: var(--space-2); }
+        .t-h3  { font-size: 16px; font-weight: 600; color: var(--text-title); margin-bottom: var(--space-2); }
+        .t-body{ font-size: 14px; line-height: 1.6; color: var(--text-body); }
+        .t-note{ font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+        .t-eyebrow { font-size: 13px; font-weight: 700; color: var(--color-primary); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+
+        
+        .pill { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; background: var(--color-primary-light); color: var(--color-primary); }
+        .pill-solid { background: var(--color-dark); color: #fff; }
+        .pill-success { background: #dcfce7; color: #166534; }
+
+        .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .bullet-list li { position: relative; padding-left: 16px; font-size: 14px; color: var(--text-body); line-height: 1.5; }
+        .bullet-list li::before { content: "■"; position: absolute; left: 0; top: 1px; color: var(--color-primary); font-size: 10px; }
+
+        .metric-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+        .metric-value { font-family: var(--font-num); font-size: 40px; font-weight: 900; color: var(--color-primary); line-height: 1; font-variant-numeric: tabular-nums; }
+        .metric-value.dark { color: var(--text-title); }
+        .metric-unit { font-size: 14px; font-weight: 500; color: var(--text-muted); margin-left: 4px; }
+
+        .icon-box { width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--color-primary); color: #fff; display: flex; justify-content: center; align-items: center; font-size: 18px; font-weight: 800; margin-bottom: var(--space-4); flex-shrink: 0; }
+
+        
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+        .grid-asym { display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-6); }
+
+        .card { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); display: flex; flex-direction: column; }
+        .card > *:last-child { margin-top: auto; }
+        .card-filled { background: var(--bg-muted); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); }
+
+        
+        .spec-table { width: 100%; border-collapse: collapse; }
+        .spec-table th { border-bottom: 2px solid var(--color-border); text-align: left; padding: 12px 8px; color: var(--text-muted); font-size: 13px; font-weight: 600; }
+        .spec-table td { border-bottom: 1px solid var(--color-border-light); padding: 14px 8px; color: var(--text-title); font-size: 14px; }
+        .spec-table .col-num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-num); font-weight: 600; }
+
+        
+        .chart-container { display: flex; align-items: flex-end; gap: var(--space-8); height: 200px; padding-bottom: 24px; border-bottom: 1px solid var(--color-border); position: relative; margin-top: var(--space-6); }
+        .chart-grid-line { position: absolute; width: 100%; border-top: 1px dashed var(--color-border-light); left: 0; z-index: 1; }
+        .chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2; height: 100%; justify-content: flex-end; }
+        .chart-bar { width: 100%; background: var(--color-primary); border-radius: 0; }
+        .chart-bar.muted { background: var(--color-border); }
+        .chart-val { font-family: var(--font-num); font-size: 14px; font-weight: 800; color: var(--text-title); }
+        .chart-label { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 8px; }
+
+        
+        .slide-canvas {
+            width: 1280px; height: 720px;
+            background: #ffffff;
+            padding: 56px 64px;
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .slide-header {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            padding-bottom: var(--space-4);
+            border-bottom: 2px solid var(--color-dark);
+            margin-bottom: var(--space-6);
+            flex-shrink: 0;
+        }
+        .slide-content-grid { display: grid; gap: var(--space-6); flex: 1; min-height: 0; }
+        .grid-cols-3   { grid-template-columns: repeat(3, 1fr); }
+        .grid-cols-asym{ grid-template-columns: 1fr 1.5fr; }
+        .slide-card {
+            background: var(--bg-muted); border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg); padding: var(--space-6);
+            display: flex; flex-direction: column; height: 100%;
+        }
+        .slide-card > *:last-child { margin-top: auto; }
+
+        
+
+        
+        .slide {
+            width: 1280px; height: 720px;
+            background: var(--bg-slide);
+            padding: 48px 56px;
+            display: flex; flex-direction: column;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        .slide-head {
+            border-bottom: 2px solid var(--text-title);
+            padding-bottom: 16px; margin-bottom: 32px;
+            flex-shrink: 0;
+            display: flex; justify-content: space-between; align-items: flex-end;
+        }
+        .sa-note { font-size: 12px; color: var(--color-primary); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .sa-card { background: var(--bg-slide); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); display: flex; flex-direction: column; min-height: 0; }
+
+        
+        .sa-status-pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .sa-status-blue  { background: #e8efff; color: #1e40af; }
+        .sa-status-green { background: #dcfce7; color: #166534; }
+        .sa-status-gray  { background: #f1f5f9; color: #475569; }
+
+        
+        .sa-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); flex: 1; }
+
+        
+        .sa-process { display: flex; gap: 4px; flex: 1; align-items: stretch; }
+        .sa-process-step { flex: 1; background: var(--bg-muted); border: 1px solid var(--color-border); padding: var(--space-6); clip-path: polygon(0% 0%, calc(100% - 24px) 0%, 100% 50%, calc(100% - 24px) 100%, 0% 100%, 24px 50%); display: flex; flex-direction: column; justify-content: center; }
+        .sa-process-step:first-child { clip-path: polygon(0% 0%, calc(100% - 24px) 0%, 100% 50%, calc(100% - 24px) 100%, 0% 100%); padding-left: var(--space-6); }
+        .sa-process-step:last-child  { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 24px 50%); padding-right: var(--space-6); }
+
+        
+        .sa-cycle { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); flex: 1; position: relative; padding: var(--space-8); }
+        .sa-cycle-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 120px; height: 120px; background: var(--bg-slide); border-radius: 50%; border: 4px dashed var(--color-primary); display: flex; justify-content: center; align-items: center; z-index: 10; font-weight: 800; font-size: 18px; color: var(--color-primary); text-align: center; }
+
+        
+        .sa-hierarchy { display: flex; flex-direction: column; align-items: center; gap: 40px; flex: 1; justify-content: center; position: relative; }
+        .sa-h-root { background: var(--color-dark); color: white; padding: 16px 40px; border-radius: var(--radius-md); font-weight: 800; font-size: 20px; position: relative; z-index: 2; }
+        .sa-h-root::after { content: ''; position: absolute; bottom: -20px; left: 50%; width: 2px; height: 20px; background: var(--text-title); }
+        .sa-h-children { display: flex; gap: var(--space-6); position: relative; width: 100%; justify-content: center; }
+        .sa-h-children::before { content: ''; position: absolute; top: -20px; left: 20%; right: 20%; height: 2px; background: var(--text-title); }
+        .sa-h-node { position: relative; background: var(--bg-slide); border: 2px solid var(--text-title); padding: 16px 24px; border-radius: var(--radius-md); width: 220px; text-align: center; }
+        .sa-h-node::before { content: ''; position: absolute; top: -20px; left: 50%; width: 2px; height: 20px; background: var(--text-title); }
+
+        
+        .sa-relation { display: flex; justify-content: center; align-items: center; flex: 1; position: relative; }
+        .sa-r-center { width: 140px; height: 140px; background: var(--color-primary); border-radius: var(--radius-lg); color: white; display: flex; justify-content: center; align-items: center; font-size: 24px; font-weight: 900; z-index: 2; box-shadow: 0 10px 30px rgba(0,47,167,0.3); }
+        .sa-r-node { position: absolute; width: 200px; padding: 16px; background: var(--bg-slide); border: 1px solid var(--color-border); border-radius: var(--radius-md); text-align: center; z-index: 2; }
+        .sa-r-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+        
+        .sa-matrix { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--space-6); flex: 1; position: relative; }
+        .sa-matrix::before { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: var(--color-border); z-index: 1; transform: translateY(-50%); }
+        .sa-matrix::after  { content: ''; position: absolute; top: 0; left: 50%; width: 2px; height: 100%; background: var(--color-border); z-index: 1; transform: translateX(-50%); }
+        .sa-matrix .sa-card { z-index: 2; border: none; background: transparent; }
+
+        
+        
+        .sa-pyramid-wrapper { display: flex; justify-content: center; align-items: flex-end; flex: 1; }
+        .sa-pyramid {
+            width: 100%; max-width: 480px;
+            aspect-ratio: 1.15 / 1;
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%); 
+            display: flex; flex-direction: column;
+            gap: 6px; 
+        }
+        .sa-pyramid-tier { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; color: white; }
+        .sa-pyramid-tier:nth-child(1) { background: var(--color-dark);    justify-content: flex-end; padding-bottom: 12px; }
+        .sa-pyramid-tier:nth-child(2) { background: #001d6c;              justify-content: center; }
+        .sa-pyramid-tier:nth-child(3) { background: var(--color-primary); justify-content: center; }
+
+        
+        .sa-picture { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); flex: 1; }
+        .sa-img-placeholder { background: var(--bg-muted); border-radius: var(--radius-lg); border: 2px dashed var(--color-border); display: flex; justify-content: center; align-items: center; color: var(--text-muted); font-weight: 600; overflow: hidden; }
+        .sa-img-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+
+        
+        .sa-timeline { display: flex; justify-content: space-between; align-items: flex-start; flex: 1; position: relative; margin-top: 80px; }
+        .sa-timeline::before { content: ''; position: absolute; top: 12px; left: 0; width: 100%; height: 4px; background: var(--color-dark); z-index: 1; }
+        .sa-t-node { display: flex; flex-direction: column; align-items: center; gap: 16px; z-index: 2; width: 220px; text-align: center; }
+        .sa-t-dot { width: 28px; height: 28px; background: var(--color-primary); border-radius: 50%; border: 6px solid var(--bg-slide); box-shadow: 0 0 0 2px var(--color-primary); }
+
+        
+        .sa-table-wrapper { flex: 1; min-height: 0; background: var(--bg-slide); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+        .sa-table-header { padding: var(--space-4) var(--space-6); background: var(--bg-muted); border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; }
+        .sa-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .sa-table th { padding: 16px 24px; border-bottom: 2px solid var(--color-border); color: var(--text-muted); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        .sa-table td { padding: 18px 24px; border-bottom: 1px solid var(--color-border-light); color: var(--text-title); font-size: 14px; font-weight: 500; }
+        .sa-table tr:last-child td { border-bottom: none; }
+        .sa-col-num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-num); font-weight: 700; color: var(--color-primary); }
+
+    
+
+        
+        :root {
+            
+            --ppt-width-in: 13.333;
+            --ppt-height-in: 7.5;
+            --design-width-px: 1280;
+            --design-height-px: 720;
+
+            
+            --type-display: 44px;      
+            --type-h1: 36px;           
+            --type-h2: 28px;           
+            --type-h3: 20px;           
+            --type-h4: 16px;           
+            --type-body: 14px;         
+            --type-body-sm: 13px;      
+            --type-caption: 12px;      
+            --type-tiny: 10.5px;       
+
+            
+            --lh-tight: 1.15;
+            --lh-title: 1.25;
+            --lh-body: 1.55;
+            --lh-note: 1.45;
+
+            
+            --tracking-tight: -0.02em;
+            --tracking-normal: 0;
+            --tracking-wide: 0.06em;
+            --tracking-eyebrow: 0.12em;
+
+            
+            --textbox-pad-x-sm: 8px;
+            --textbox-pad-y-sm: 6px;
+            --textbox-pad-x-md: 12px;
+            --textbox-pad-y-md: 10px;
+            --textbox-pad-x-lg: 16px;
+            --textbox-pad-y-lg: 14px;
+
+            
+            --min-gap: 12px;
+            --preferred-gap: 24px;
+            --min-card-w: 160px;
+            --min-card-h: 96px;
+            --safe-x: 56px;
+            --safe-y: 48px;
+            --safe-w: 1168px;
+            --safe-h: 624px;
+        }
+
+        .spec-kicker { font-size: 12px; font-weight: 800; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-primary); margin-bottom: 8px; }
+        .spec-lead { font-size: 16px; line-height: 1.65; color: var(--text-body); max-width: 920px; }
+        .spec-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+        .spec-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+        .token-card { border: 1px solid var(--color-border-light); border-radius: var(--radius-md); padding: 16px; background: #fff; }
+        .token-name { font-family: var(--font-num); font-size: 12px; color: var(--color-primary); font-weight: 800; margin-bottom: 6px; }
+        .token-desc { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+        .type-row { display: grid; grid-template-columns: 180px 1fr 240px; gap: 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--color-border-light); }
+        .type-meta { font-size: 12px; color: var(--text-muted); line-height: 1.55; font-family: var(--font-num); }
+        .type-display { font-size: var(--type-display); font-weight: 900; line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); color: var(--text-title); }
+        .type-h1 { font-size: var(--type-h1); font-weight: 900; line-height: var(--lh-tight); letter-spacing: var(--tracking-tight); color: var(--text-title); }
+        .type-h2 { font-size: var(--type-h2); font-weight: 800; line-height: var(--lh-title); letter-spacing: -0.01em; color: var(--text-title); }
+        .type-h3 { font-size: var(--type-h3); font-weight: 800; line-height: var(--lh-title); color: var(--text-title); }
+        .type-h4 { font-size: var(--type-h4); font-weight: 700; line-height: 1.35; color: var(--text-title); }
+        .type-body { font-size: var(--type-body); font-weight: 400; line-height: var(--lh-body); color: var(--text-body); }
+        .type-body-sm { font-size: var(--type-body-sm); font-weight: 400; line-height: 1.5; color: var(--text-body); }
+        .type-caption { font-size: var(--type-caption); font-weight: 500; line-height: var(--lh-note); color: var(--text-muted); }
+        .type-note { font-size: var(--type-caption); font-weight: 600; line-height: var(--lh-note); color: var(--color-primary); }
+        .type-footnote { font-size: var(--type-tiny); font-weight: 400; line-height: 1.35; color: var(--text-muted); }
+        .type-eyebrow-v23 { font-size: 12px; font-weight: 800; line-height: 1.2; letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--color-primary); }
+        .type-number { font-family: var(--font-num); font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+        .code-block { background: #0f172a; color: #e2e8f0; border-radius: var(--radius-md); padding: 18px 20px; font-size: 12px; line-height: 1.55; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; margin-top: 12px; }
+        .code-block code { white-space: pre; }
+        details.code-panel { border: 1px solid var(--color-border-light); border-radius: var(--radius-md); padding: 12px 16px; background: #fff; }
+        details.code-panel summary { cursor: pointer; font-weight: 800; color: var(--text-title); font-size: 13px; }
+        .matrix-spec { display: grid; grid-template-columns: 220px repeat(4, 1fr); border: 1px solid var(--color-border-light); border-radius: var(--radius-md); overflow: hidden; }
+        .matrix-spec > div { padding: 12px; border-right: 1px solid var(--color-border-light); border-bottom: 1px solid var(--color-border-light); font-size: 12px; line-height: 1.45; }
+        .matrix-spec > div:nth-child(5n) { border-right: 0; }
+        .matrix-head { background: var(--bg-muted); font-weight: 800; color: var(--text-title); }
+        .pptx-map { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-4); }
+        .pptx-map .token-card { min-height: 132px; }
+        .layout-demo { width: 100%; height: 220px; border: 1px dashed var(--color-border); background: linear-gradient(90deg, rgba(0,47,167,.05) 1px, transparent 1px), linear-gradient(rgba(0,47,167,.05) 1px, transparent 1px); background-size: 32px 32px; border-radius: var(--radius-md); position: relative; overflow: hidden; }
+        .layout-demo .safe { position: absolute; left: 56px; top: 28px; right: 56px; bottom: 28px; border: 2px solid rgba(0,47,167,.35); background: rgba(0,47,167,.05); }
+        .layout-demo .box { position: absolute; background: white; border: 1px solid var(--color-border); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); }
+
+        
+        .dataviz-spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+        .dataviz-token-card { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--bg-muted); padding: var(--space-4); }
+        .dataviz-token-name { font-size: 13px; font-weight: 800; color: var(--text-title); margin-bottom: 6px; }
+        .dataviz-token-desc { font-size: 12px; line-height: 1.5; color: var(--text-body); }
+
+        .chart-spec-table { width: 100%; border-collapse: collapse; }
+        .chart-spec-table th { padding: 12px 10px; border-bottom: 2px solid var(--color-border); color: var(--text-muted); font-size: 12px; text-align: left; letter-spacing: .04em; text-transform: uppercase; }
+        .chart-spec-table td { padding: 12px 10px; border-bottom: 1px solid var(--color-border-light); color: var(--text-title); font-size: 13px; line-height: 1.45; vertical-align: top; }
+        .chart-spec-table .mono { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+        .chart-frame { flex: 1; min-height: 0; background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 22px 24px 18px; display: flex; flex-direction: column; }
+        .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-4); flex-shrink: 0; }
+        .chart-title { font-size: 18px; line-height: 1.3; font-weight: 800; color: var(--text-title); margin: 0; max-width: 760px; }
+        .chart-subtitle { font-size: 12px; line-height: 1.5; color: var(--text-muted); margin-top: 6px; max-width: 760px; }
+        .chart-unit { font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+        .chart-body { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 46px 1fr; grid-template-rows: 1fr 28px; gap: 0 10px; }
+        .chart-y-axis { grid-row: 1; grid-column: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding-right: 6px; color: var(--text-muted); font-size: 11px; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+        .chart-plot { grid-row: 1; grid-column: 2; position: relative; border-left: 1px solid var(--color-border-light); border-bottom: 1px solid var(--color-border); min-height: 0; overflow: hidden; }
+        .chart-x-axis { grid-row: 2; grid-column: 2; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 8px; color: var(--text-muted); font-size: 11px; font-weight: 600; }
+        .chart-grid { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--color-border-light); }
+        .chart-legend { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
+        .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+        .legend-swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--color-primary); display: inline-block; }
+        .legend-swatch.muted { background: var(--color-border); }
+        .legend-swatch.success { background: var(--color-success); }
+        .legend-line { width: 16px; height: 0; border-top: 2px solid var(--color-success); display: inline-block; }
+        .chart-footnote { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--color-border-light); font-size: 11px; color: var(--text-muted); line-height: 1.45; flex-shrink: 0; }
+
+        .bar-series { position: absolute; inset: 0 12px 0 12px; display: flex; align-items: flex-end; justify-content: space-around; gap: 22px; }
+        .bar-group { height: 100%; flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 6px; position: relative; }
+        .bar { width: 42%; min-width: 18px; background: var(--color-primary); border-radius: 0; position: relative; }
+        .bar.muted { background: var(--color-border); }
+        .bar.success { background: var(--color-success); }
+        .bar-label { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-family: var(--font-num); font-size: 11px; font-weight: 800; color: var(--text-title); white-space: nowrap; }
+
+        .line-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .line-path { fill: none; stroke: var(--color-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+        .line-path.success { stroke: var(--color-success); }
+        .line-dot { fill: #fff; stroke: var(--color-primary); stroke-width: 3; }
+        .line-dot.success { stroke: var(--color-success); }
+        .line-label { font-family: var(--font-num); font-size: 12px; font-weight: 800; fill: var(--text-title); }
+        .combo-bar { fill: var(--color-primary-light); }
+        .combo-bar-strong { fill: var(--color-primary); }
+
+        .pie-layout { flex: 1; display: grid; grid-template-columns: 1fr 300px; gap: var(--space-8); min-height: 0; align-items: center; }
+        .pie-chart { width: 310px; height: 310px; border-radius: 50%; background: conic-gradient(var(--color-primary) 0 42%, var(--color-success) 42% 68%, var(--color-warning) 68% 84%, var(--color-border) 84% 100%); margin: auto; position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04); }
+        .donut-chart::after { content: ''; position: absolute; width: 138px; height: 138px; border-radius: 50%; background: #fff; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px var(--color-border-light); }
+        .donut-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; text-align: center; }
+        .donut-center-value { font-family: var(--font-num); font-size: 30px; font-weight: 900; color: var(--text-title); line-height: 1; }
+        .donut-center-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+        .pie-legend { display: flex; flex-direction: column; gap: 12px; }
+        .pie-legend-row { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 10px; font-size: 13px; color: var(--text-title); }
+        .pie-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--color-primary); }
+        .pie-dot.success { background: var(--color-success); }
+        .pie-dot.warning { background: var(--color-warning); }
+        .pie-dot.muted { background: var(--color-border); }
+        .pie-value { font-family: var(--font-num); font-weight: 800; color: var(--text-title); }
+
+        .chart-annotation { position: absolute; background: rgba(255,255,255,0.94); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 6px 8px; font-size: 11px; line-height: 1.35; color: var(--text-body); box-shadow: var(--shadow-sm); max-width: 170px; }
+        .chart-annotation::after { content: ''; position: absolute; left: 16px; bottom: -6px; width: 10px; height: 10px; background: rgba(255,255,255,0.94); border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); transform: rotate(45deg); }
+
+        
+        .enterprise-slide {
+            width: 1280px; height: 720px;
+            background: #ffffff;
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            font-family: var(--font-sans);
+        }
+        .enterprise-header {
+            height: 176px;
+            padding: 48px 56px 0 56px;
+            border-bottom: none;
+            flex-shrink: 0;
+            position: relative;
+            background: #ffffff;
+        }
+        .enterprise-eyebrow {
+            position: absolute;
+            left: 56px;
+            top: 48px;
+            width: 560px;
+            height: 18px;
+            font-size: 12px;
+            line-height: 18px;
+            color: var(--color-primary);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .enterprise-title {
+            position: absolute;
+            left: 56px;
+            top: 76px;
+            width: 1168px;
+            min-height: 44px;
+            font-size: 36px;
+            line-height: 1.12;
+            font-weight: 900;
+            letter-spacing: 0;
+            color: var(--text-title);
+            max-width: 1160px;
+        }
+        .enterprise-title .accent { color: var(--color-primary); font-weight: 900; }
+        .enterprise-title .muted { color: var(--text-muted); font-weight: 700; }
+        .enterprise-title-note {
+            position: absolute;
+            right: 56px;
+            top: 132px;
+            width: 400px;
+            height: 18px;
+            font-size: 12px;
+            line-height: 18px;
+            color: var(--text-muted);
+            text-align: right;
+        }
+        .enterprise-title-divider {
+            position: absolute;
+            left: 56px;
+            right: 56px;
+            top: 160px;
+            border-top: 2px solid var(--text-title);
+        }
+        .enterprise-content {
+            flex: 1;
+            min-height: 0;
+            padding: 8px 56px 64px 56px;
+            position: relative;
+            background: #ffffff;
+        }
+        .enterprise-footer {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 42px;
+            border-top: 1px solid #a3a3a3;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 34px;
+            font-size: 10px;
+            color: var(--color-primary);
+            background: #ffffff;
+        }
+        .enterprise-footer-left { display: flex; gap: 28px; align-items: center; }
+        .enterprise-footer-center { justify-self: center; font-family: var(--font-num); }
+        .enterprise-footer-logo { justify-self: end; text-align: right; color: #777; line-height: 1.05; font-weight: 900; letter-spacing: 1px; }
+        .enterprise-footer-logo small { display: block; font-size: 7px; letter-spacing: 0; font-weight: 600; }
+
+        
+        .source-band {
+            height: 38px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0 16px;
+            font-size: 14px;
+            color: #111;
+        }
+        .callout-bar {
+            background: #f1f1f1;
+            min-height: 44px;
+            padding: 8px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.35;
+            font-weight: 800;
+            color: #222;
+        }
+        .callout-bar .accent { color: var(--color-primary); }
+        .b2b-domain-card {
+            border: 1px solid #d8dee7;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 2px 9px rgba(0,0,0,0.10);
+            overflow: hidden;
+        }
+        .b2b-domain-card-head {
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-primary);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 900;
+        }
+        .b2b-domain-card-body {
+            padding: 14px 16px;
+            font-size: 13px;
+            line-height: 1.65;
+            color: #111827;
+        }
+        .b2b-domain-card-body ul { margin: 0; padding-left: 18px; }
+        .b2b-domain-card-body li { margin-bottom: 7px; }
+        .b2b-domain-card-body .accent, .blue-keyword { color: var(--color-primary); font-weight: 900; }
+        .circle-icon {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            background: #eef6ff;
+            color: var(--color-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 900;
+        }
+        .foundation-strip {
+            border: 1px solid #b6b6b6;
+            min-height: 52px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            background: #fff;
+        }
+        .foundation-strip > div {
+            border-right: 1px solid #c7c7c7;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+        .foundation-strip > div:last-child { border-right: none; }
+
+        .spec-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+        .spec-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+        .token-card { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); background: #fff; }
+        .token-name { font-family: var(--font-num); font-size: 12px; color: var(--color-primary); font-weight: 800; margin-bottom: 6px; }
+        .token-desc { font-size: 12px; line-height: 1.5; color: var(--text-body); }
+
+        
+        :root {
+            --chrome-header-h: 176px;
+            --chrome-footer-h: 42px;
+            --chrome-x: 56px;
+            --chrome-divider: #0f172a;
+            --chrome-footer-text: var(--color-primary);
+            --chrome-logo-color: #777777;
+        }
+        .slide,
+        .slide-canvas {
+            position: relative;
+            padding-bottom: 66px !important; 
+        }
+        .slide-footer {
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: var(--chrome-footer-h);
+            border-top: 1px solid var(--chrome-divider);
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 34px;
+            background: #ffffff;
+            color: var(--chrome-footer-text);
+            font-size: 10px;
+            line-height: 1.1;
+            z-index: 50;
+            pointer-events: none;
+        }
+        .slide-footer-left { display: flex; gap: 28px; align-items: center; white-space: nowrap; }
+        .slide-footer-center { justify-self: center; font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+        .slide-footer-logo { justify-self: end; text-align: right; color: var(--chrome-logo-color); font-weight: 900; letter-spacing: 1px; line-height: 1.05; }
+        .slide-footer-logo small { display: block; font-size: 7px; letter-spacing: 0; font-weight: 600; }
+        .chrome-preview {
+            width: 100%; height: 280px; background: #fff; border: 1px solid var(--color-border); position: relative; overflow: hidden; box-shadow: var(--shadow-sm);
+        }
+        .chrome-preview-header { height: 58px; border-bottom: 1px solid var(--chrome-divider); padding: 16px 20px 0 20px; font-size: 19px; line-height: 1.2; font-weight: 900; color: var(--text-title); }
+        .chrome-preview-header .accent { color: var(--color-primary); }
+        .chrome-preview-safe { position: absolute; left: 20px; right: 20px; top: 76px; bottom: 52px; border: 1px dashed var(--color-border); background: rgba(0,47,167,0.03); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 13px; }
+        .chrome-preview-footer { position:absolute; left:0; right:0; bottom:0; height:42px; border-top:1px solid var(--chrome-divider); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:0 20px; font-size:10px; color:var(--color-primary); background:#fff; }
+        .chrome-preview-footer .logo { justify-self:end; text-align:right; color:#777; font-weight:900; line-height:1.05; }
+        .chrome-preview-footer .logo small { display:block; font-size:7px; font-weight:600; }
+
+        
+        .company-lock-card {
+            border: 2px solid var(--color-primary);
+            background: linear-gradient(180deg, #eff6ff, #ffffff);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+        }
+        .company-lock-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--color-primary);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+        }
+        .immutable-field {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--color-border-light);
+            font-size: 13px;
+        }
+        .immutable-field:last-child { border-bottom: none; }
+        .immutable-field b { color: var(--text-title); }
+
+        
+        .spec-container, .section-label { width: min(1280px, calc(100vw - 64px)); }
+        .spec-section { overflow: hidden; }
+        .spec-grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+        .spec-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .spec-grid-2 > *, .spec-grid-4 > * { min-width: 0; }
+        .code-block, pre.code-block {
+            width: 100%; max-width: 100%; max-height: 540px;
+            overflow: auto; white-space: pre; word-break: normal;
+            border-radius: 12px;
+        }
+        code { word-break: break-word; }
+        .enterprise-slide.preview-responsive {
+            width: 100%; height: auto; aspect-ratio: 16 / 9;
+            min-height: 0; box-shadow: var(--shadow-sm);
+        }
+        .enterprise-slide.preview-responsive .enterprise-content {
+            display: flex; flex-direction: column; gap: 18px;
+            padding-bottom: 56px;
+        }
+        .chrome-safe-demo {
+            border: 1px dashed var(--color-border);
+            background: rgba(0,47,167,0.035);
+            min-height: 220px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted); font-size: 15px; text-align: center;
+        }
+        .output-mode-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+        .mode-card { border:1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); background:#fff; }
+        .mode-card h3 { font-size:18px; font-weight:900; color:var(--text-title); margin-bottom:10px; }
+        .mode-card .mode-badge { display:inline-flex; padding:4px 10px; border-radius:999px; background:var(--color-primary-light); color:var(--color-primary); font-size:12px; font-weight:800; margin-bottom:12px; }
+        .mode-card ul { padding-left:18px; font-size:13px; line-height:1.7; }
+        .mode-card li { margin-bottom:5px; }
+        .layout-lock-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--space-4);
+        }
+        .layout-lock-card {
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            background: #ffffff;
+        }
+        .layout-lock-card b {
+            display: block;
+            color: var(--text-title);
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .layout-lock-card span {
+            display: block;
+            color: var(--text-body);
+            font-size: 12px;
+            line-height: 1.45;
+        }
+        .image-slot-frame {
+            border: 1px dashed var(--color-border);
+            background: #ffffff;
+            min-height: 150px;
+            display: grid;
+            place-items: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+        }
+        @media (max-width: 900px) {
+            .spec-grid-2, .spec-grid-4, .output-mode-grid { grid-template-columns: 1fr; }
+            body { padding: 24px 0; }
+        }
+
+    
+
+        .theme-profile {
+            margin-top: 24px;
+            border: 1px solid var(--color-border);
+            background: #fff;
+            padding: 18px;
+        }
+        .theme-profile-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.5fr;
+            gap: 20px;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--color-border-light);
+        }
+        .theme-profile-row > div { display: flex; flex-direction: column; gap: 4px; }
+        .theme-profile-label {
+            font-family: var(--font-num);
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        .theme-palette { display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 6px !important; }
+        .theme-swatch { display: block; height: 24px; border: 1px solid rgba(15,23,42,.12); }
+        .theme-profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 24px;
+            padding-top: 16px;
+        }
+        .theme-profile-grid > div { display: grid; grid-template-columns: 112px 1fr; gap: 12px; font-size: 12px; line-height: 1.55; }
+        .theme-profile-grid b { color: var(--text-title); }
+        .theme-profile-grid span { color: var(--text-body); }
+        .theme-layout-registry {
+            margin-top: 24px;
+            border-top: 1px solid var(--color-border);
+            padding-top: 22px;
+        }
+        .theme-dimension-registry {
+            margin-top: 24px;
+            border-top: 1px solid var(--color-border);
+            padding-top: 22px;
+        }
+        .theme-registry-head { max-width: 900px; margin-bottom: 18px; }
+        .theme-registry-kicker, .theme-layout-id {
+            font-family: var(--font-num);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+        }
+        .theme-registry-title {
+            margin-top: 6px;
+            font-size: 18px;
+            line-height: 1.35;
+            font-weight: 800;
+            color: var(--text-title);
+        }
+        .theme-registry-note { margin-top: 6px; font-size: 12px; line-height: 1.55; color: var(--text-muted); }
+        .theme-layout-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .theme-layout-card {
+            min-width: 0;
+            border: 1px solid var(--color-border-light);
+            background: var(--bg-soft, #fff);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .theme-layout-card > div:not(.theme-layout-id) {
+            display: grid;
+            grid-template-columns: 58px minmax(0, 1fr);
+            gap: 8px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+        .theme-layout-card b { color: var(--text-title); }
+        .theme-layout-card span { color: var(--text-body); }
+        .theme-layout-mix {
+            padding-top: 8px;
+            border-top: 1px solid var(--color-border-light);
+        }
+        .theme-section-rule {
+            margin: 0;
+            padding: 14px 16px;
+            border-left: 3px solid var(--color-primary);
+            background: var(--bg-muted);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 18px;
+        }
+        .theme-section-rule > div {
+            display: grid;
+            grid-template-columns: 82px minmax(0, 1fr);
+            gap: 8px;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+        .theme-section-rule b { color: var(--text-title); }
+        .theme-section-rule span { color: var(--text-body); }
+        .theme-dimension-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        @media (max-width: 1344px) {
+            .slide, .slide-canvas {
+                width: calc(100% - 32px);
+                height: auto;
+                aspect-ratio: 16 / 9;
+                padding: clamp(24px, 4vw, 56px);
+            }
+            .enterprise-slide.preview-responsive .enterprise-title {
+                width: calc(100% - 112px);
+                max-width: none;
+            }
+        }
+        @media (max-width: 900px) {
+            .theme-profile-row, .theme-profile-grid, .theme-layout-grid,
+            .theme-dimension-grid, .theme-section-rule { grid-template-columns: 1fr; }
+        }
+
+        :root {
+            --font-sans: "Inter", "Helvetica Neue", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
+            --font-display: var(--font-sans);
+            --font-num: "Inter", sans-serif;
+            --color-primary: #002fa7;
+            --color-primary-dark: #001d6c;
+            --color-primary-light: #e8efff;
+            --color-success: #65a30d;
+            --color-warning: #ff6b35;
+            --color-dark: #0a0a0a;
+            --color-ink: #0a0a0a;
+            --color-muted: #525252;
+            --color-soft: #f5f5f3;
+            --color-border: #cfcfcb;
+            --color-border-light: #e5e5e1;
+            --bg-canvas: #e9edf2;
+            --bg-slide: #ffffff;
+            --bg-muted: #f5f5f3;
+            --text-title: #0a0a0a;
+            --text-body: #303030;
+            --text-muted: #737373;
+            --radius-sm: 0;
+            --radius-md: 0;
+            --radius-lg: 0;
+            --shadow-sm: none;
+            --shadow-md: 0 8px 24px rgba(0,0,0,.07);
+        }
+        .type-display, .type-h1, .type-h2, .t-h1, .spec-title, .chart-title {
+            font-family: var(--font-sans);
+            letter-spacing: 0;
+        }
+        .spec-section, .card, .card-filled, .slide-card, .sa-card, .token-card,
+        .chart-frame, .sa-table-wrapper, .image-slot-frame, .enterprise-slide {
+            border-radius: 0;
+        }
+        .spec-section { box-shadow: none; }
+        .slide, .slide-canvas, .enterprise-slide { background: #fff; }
+        .slide-head, .slide-header { border-bottom-color: #0a0a0a; }
+        .sa-process { gap: 0; }
+        .sa-process-step { clip-path: none; border-right: 0; }
+        .sa-process-step + .sa-process-step { border-left: 0; }
+        .sa-r-center { border-radius: 0; box-shadow: none; background: #002fa7; }
+        .sa-t-dot { border-radius: 0; }
+        .sa-pyramid { gap: 0; }
+        .sa-pyramid-tier { border-top: 1px solid rgba(255,255,255,.7); font-weight: 500; }
+        .sa-pyramid-tier:nth-child(1) { background: #002fa7; }
+        .sa-pyramid-tier:nth-child(2) { background: #0a0a0a; }
+        .sa-pyramid-tier:nth-child(3) { background: #303030; }
+        .theme-swatch-1 { background: #002fa7; }
+        .theme-swatch-2 { background: #ffd500; }
+        .theme-swatch-3 { background: #c5e803; }
+        .theme-swatch-4 { background: #ff6b35; }
+        .theme-swatch-5 { background: #0a0a0a; }
+
+    </style>
+</head>
+<body data-template-id="swiss-theme" data-template-name="Swiss Theme" data-layout-family="SW01-SW22">
+
+<div class="section-label">PART 1 — 设计令牌 & 基础组件规范</div>
+
+<div class="spec-container">
+
+    <div style="text-align: center;">
+        <h1 class="t-h1">Swiss Theme</h1>
+        <p class="t-body" style="margin-top: var(--space-4);">瑞士主题 · 企业汇报 UI Design System · SmartArt · DataViz · PPTX-aware</p>
+    </div>
+
+    
+
+    <section class="spec-section">
+        <div class="spec-kicker">Swiss Theme</div>
+        <h2 class="spec-title">0. 规范文档定位：PPTX-aware UI Design System</h2>
+        <p class="spec-lead">本设计系统是 <strong>Swiss Theme</strong> 的企业汇报视觉契约、组件契约与 PPTX 编译契约。标题层级、文本框、间距、颜色、SmartArt 拓扑、图表与表格规则由同一组设计令牌约束，并由 AI 提示词、HTML 预览渲染器和原生 PPTX 编译器共同消费。</p>
+        
+        <div class="theme-profile" data-template-id="swiss-theme" data-layout-family="SW01-SW22">
+            <div class="theme-profile-row">
+                <div><span class="theme-profile-label">Template</span><strong>Swiss Theme</strong></div>
+                <div><span class="theme-profile-label">Layout family</span><strong>SW01-SW22</strong></div>
+                <div class="theme-palette" aria-label="Swiss Theme palette"><span class="theme-swatch theme-swatch-1" aria-label="palette-1"></span><span class="theme-swatch theme-swatch-2" aria-label="palette-2"></span><span class="theme-swatch theme-swatch-3" aria-label="palette-3"></span><span class="theme-swatch theme-swatch-4" aria-label="palette-4"></span><span class="theme-swatch theme-swatch-5" aria-label="palette-5"></span></div>
+            </div>
+            <div class="theme-profile-grid">
+                <div><b>Typography</b><span>无衬线字体、12/16 列网格、左上内容轴、直角模块、发丝线和单一锚点色构成统一秩序。</span></div>
+                <div><b>Layout registry</b><span>SW01-SW22 为锁定版式族：封面、时间线、分栏陈述、六格、分层、KPI、横向条形、对比/地图、矩阵、系统图、图片主视觉等。</span></div>
+                <div><b>Image system</b><span>图片使用直角裁切、无圆角、无阴影；主视觉、矩阵证据图和截图分别绑定固定比例 slot。</span></div>
+                <div><b>Quality gate</b><span>P0 企业外壳；P1 baseline 结构；P2 视觉参数；P3 资产与交付。</span></div>
+            </div>
+        </div>
+        
+        <div class="theme-layout-registry" data-topology-composition-grammar="swiss-theme">
+            <div class="theme-registry-head">
+                <div class="theme-registry-kicker">Topology Composition Grammar</div>
+                <div class="theme-registry-title">版式不是名称清单，而是可选择、可降级、可映射的整页组合配方</div>
+                <div class="theme-registry-note">每个配方明确组件组合、组合原因、适用场景、容量与 PPTX 对象映射。</div>
+            </div>
+            <div class="theme-layout-grid">
+                <article class="theme-layout-card" data-topology-recipe="SW01"
+                    data-component-mix="三行索引 + 左编号 + 右标题"
+                    data-composition-rationale="索引先建立章节坐标，标题后给主题，适合系列化封面。"
+                    data-use-when="封面、目录封面"
+                    data-capacity="索引≤3行"
+                    data-fallback="标题过长改用 SW03"
+                    data-pptx-mapping="native textboxes + 1px lines">
+                    <div class="theme-layout-id">SW01 · INDEX COVER</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>三行索引 + 左编号 + 右标题</span></div>
+                    <div><b>为什么</b><span>索引先建立章节坐标，标题后给主题，适合系列化封面。</span></div>
+                    <div><b>适用</b><span>封面、目录封面</span></div>
+                    <div><b>容量 / 降级</b><span>索引≤3行；标题过长改用 SW03</span></div>
+                    <div><b>PPTX</b><span>native textboxes + 1px lines</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW02"
+                    data-component-mix="垂直时间线 + 4 KPI"
+                    data-composition-rationale="时间线解释进程，KPI 同步交代每阶段结果，避免过程与结果分离。"
+                    data-use-when="里程碑、项目进展"
+                    data-capacity="节点≤5；KPI≤4"
+                    data-fallback="节点多时改 SW11"
+                    data-pptx-mapping="connectors + textbox/shape groups">
+                    <div class="theme-layout-id">SW02 · VERTICAL TIMELINE</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>垂直时间线 + 4 KPI</span></div>
+                    <div><b>为什么</b><span>时间线解释进程，KPI 同步交代每阶段结果，避免过程与结果分离。</span></div>
+                    <div><b>适用</b><span>里程碑、项目进展</span></div>
+                    <div><b>容量 / 降级</b><span>节点≤5；KPI≤4；节点多时改 SW11</span></div>
+                    <div><b>PPTX</b><span>connectors + textbox/shape groups</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW03"
+                    data-component-mix="左侧巨字/结论 + 右侧解释"
+                    data-composition-rationale="巨字先形成判断，右栏补证据，适合单一强观点。"
+                    data-use-when="章节结论、核心判断"
+                    data-capacity="左侧≤12字；右侧≤120字"
+                    data-fallback="证据复杂时改 SW21"
+                    data-pptx-mapping="native textboxes + divider line">
+                    <div class="theme-layout-id">SW03 · SPLIT STATEMENT</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>左侧巨字/结论 + 右侧解释</span></div>
+                    <div><b>为什么</b><span>巨字先形成判断，右栏补证据，适合单一强观点。</span></div>
+                    <div><b>适用</b><span>章节结论、核心判断</span></div>
+                    <div><b>容量 / 降级</b><span>左侧≤12字；右侧≤120字；证据复杂时改 SW21</span></div>
+                    <div><b>PPTX</b><span>native textboxes + divider line</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW04"
+                    data-component-mix="3×2 六格要素"
+                    data-composition-rationale="等权网格用于完整盘点，不放大任何单项。"
+                    data-use-when="能力地图、要素清单"
+                    data-capacity="固定 6 格；每格≤45字"
+                    data-fallback="少于 4 项改 SW19"
+                    data-pptx-mapping="rect/textbox groups">
+                    <div class="theme-layout-id">SW04 · SIX CELLS</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>3×2 六格要素</span></div>
+                    <div><b>为什么</b><span>等权网格用于完整盘点，不放大任何单项。</span></div>
+                    <div><b>适用</b><span>能力地图、要素清单</span></div>
+                    <div><b>容量 / 降级</b><span>固定 6 格；每格≤45字；少于 4 项改 SW19</span></div>
+                    <div><b>PPTX</b><span>rect/textbox groups</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW05"
+                    data-component-mix="三层结构 + 每层解释"
+                    data-composition-rationale="垂直层级表达依赖与支撑关系，阅读方向明确。"
+                    data-use-when="架构分层、战略分解"
+                    data-capacity="层级=3；每层≤3项"
+                    data-fallback="超过 3 层改 SW17"
+                    data-pptx-mapping="shape groups + connectors">
+                    <div class="theme-layout-id">SW05 · THREE LAYERS</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>三层结构 + 每层解释</span></div>
+                    <div><b>为什么</b><span>垂直层级表达依赖与支撑关系，阅读方向明确。</span></div>
+                    <div><b>适用</b><span>架构分层、战略分解</span></div>
+                    <div><b>容量 / 降级</b><span>层级=3；每层≤3项；超过 3 层改 SW17</span></div>
+                    <div><b>PPTX</b><span>shape groups + connectors</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW06"
+                    data-component-mix="不等高 KPI 塔 + 基线"
+                    data-composition-rationale="高度差突出优先级，统一基线保证数值可比。"
+                    data-use-when="经营指标、成果摘要"
+                    data-capacity="KPI≤5"
+                    data-fallback="指标同权改 SW20"
+                    data-pptx-mapping="textbox/rect groups">
+                    <div class="theme-layout-id">SW06 · KPI TOWER</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>不等高 KPI 塔 + 基线</span></div>
+                    <div><b>为什么</b><span>高度差突出优先级，统一基线保证数值可比。</span></div>
+                    <div><b>适用</b><span>经营指标、成果摘要</span></div>
+                    <div><b>容量 / 降级</b><span>KPI≤5；指标同权改 SW20</span></div>
+                    <div><b>PPTX</b><span>textbox/rect groups</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW07"
+                    data-component-mix="横向条形图 + 结论注释"
+                    data-composition-rationale="条形长度支持排名，注释解释最大差异，必须基于真实可比数值。"
+                    data-use-when="排名、预算、差距"
+                    data-capacity="类别≤8"
+                    data-fallback="无真实数值改 SW19"
+                    data-pptx-mapping="native bar chart + textbox">
+                    <div class="theme-layout-id">SW07 · HORIZONTAL BAR</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>横向条形图 + 结论注释</span></div>
+                    <div><b>为什么</b><span>条形长度支持排名，注释解释最大差异，必须基于真实可比数值。</span></div>
+                    <div><b>适用</b><span>排名、预算、差距</span></div>
+                    <div><b>容量 / 降级</b><span>类别≤8；无真实数值改 SW19</span></div>
+                    <div><b>PPTX</b><span>native bar chart + textbox</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW08"
+                    data-component-mix="两列对照 + 可扩展图组"
+                    data-composition-rationale="同一列线下比较两套方案，视觉差异直接对应语义差异。"
+                    data-use-when="方案对比、现状/目标"
+                    data-capacity="每列≤5项"
+                    data-fallback="维度多改 native table"
+                    data-pptx-mapping="shape/textbox groups">
+                    <div class="theme-layout-id">SW08 · DUO COMPARE</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>两列对照 + 可扩展图组</span></div>
+                    <div><b>为什么</b><span>同一列线下比较两套方案，视觉差异直接对应语义差异。</span></div>
+                    <div><b>适用</b><span>方案对比、现状/目标</span></div>
+                    <div><b>容量 / 降级</b><span>每列≤5项；维度多改 native table</span></div>
+                    <div><b>PPTX</b><span>shape/textbox groups</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW09"
+                    data-component-mix="大 statement + 点阵/计数证据"
+                    data-composition-rationale="强观点负责记忆，点阵把数量或覆盖范围转为可视证据。"
+                    data-use-when="规模、覆盖率、宣言"
+                    data-capacity="点阵≤100单元"
+                    data-fallback="无计数依据时去除点阵"
+                    data-pptx-mapping="textboxes + repeated shapes">
+                    <div class="theme-layout-id">SW09 · DOT MATRIX STATEMENT</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>大 statement + 点阵/计数证据</span></div>
+                    <div><b>为什么</b><span>强观点负责记忆，点阵把数量或覆盖范围转为可视证据。</span></div>
+                    <div><b>适用</b><span>规模、覆盖率、宣言</span></div>
+                    <div><b>容量 / 降级</b><span>点阵≤100单元；无计数依据时去除点阵</span></div>
+                    <div><b>PPTX</b><span>textboxes + repeated shapes</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW10"
+                    data-component-mix="上下或左右封底分屏"
+                    data-composition-rationale="一侧总结、一侧行动，形成清晰收束。"
+                    data-use-when="封底、下一步"
+                    data-capacity="行动项≤3"
+                    data-fallback="需要路线图改 SW11"
+                    data-pptx-mapping="native textboxes + rects">
+                    <div class="theme-layout-id">SW10 · SPLIT CLOSING</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>上下或左右封底分屏</span></div>
+                    <div><b>为什么</b><span>一侧总结、一侧行动，形成清晰收束。</span></div>
+                    <div><b>适用</b><span>封底、下一步</span></div>
+                    <div><b>容量 / 降级</b><span>行动项≤3；需要路线图改 SW11</span></div>
+                    <div><b>PPTX</b><span>native textboxes + rects</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW11"
+                    data-component-mix="横向时间线 + 里程碑说明"
+                    data-composition-rationale="横向轴适合季度/年度推进，节点间距直接表达节奏。"
+                    data-use-when="路线图、计划"
+                    data-capacity="节点≤6"
+                    data-fallback="节点说明过长改 SW02"
+                    data-pptx-mapping="native connectors + groups">
+                    <div class="theme-layout-id">SW11 · HORIZONTAL TIMELINE</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>横向时间线 + 里程碑说明</span></div>
+                    <div><b>为什么</b><span>横向轴适合季度/年度推进，节点间距直接表达节奏。</span></div>
+                    <div><b>适用</b><span>路线图、计划</span></div>
+                    <div><b>容量 / 降级</b><span>节点≤6；节点说明过长改 SW02</span></div>
+                    <div><b>PPTX</b><span>native connectors + groups</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW12"
+                    data-component-mix="大字宣言 + ink banner"
+                    data-composition-rationale="大句建立组织立场，色带提供唯一视觉锚点。"
+                    data-use-when="愿景、原则、口号"
+                    data-capacity="主句≤26字"
+                    data-fallback="需要论据改 SW03"
+                    data-pptx-mapping="textbox + rect">
+                    <div class="theme-layout-id">SW12 · MANIFESTO BANNER</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>大字宣言 + ink banner</span></div>
+                    <div><b>为什么</b><span>大句建立组织立场，色带提供唯一视觉锚点。</span></div>
+                    <div><b>适用</b><span>愿景、原则、口号</span></div>
+                    <div><b>容量 / 降级</b><span>主句≤26字；需要论据改 SW03</span></div>
+                    <div><b>PPTX</b><span>textbox + rect</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW13"
+                    data-component-mix="左主视觉块 + 右侧三卡"
+                    data-composition-rationale="左侧定义核心命题，右侧拆成三股驱动力，主从关系明确。"
+                    data-use-when="驱动力、三项策略"
+                    data-capacity="右卡固定 3 个"
+                    data-fallback="四项以上改 SW04"
+                    data-pptx-mapping="rect/textbox groups">
+                    <div class="theme-layout-id">SW13 · THREE FORCES</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>左主视觉块 + 右侧三卡</span></div>
+                    <div><b>为什么</b><span>左侧定义核心命题，右侧拆成三股驱动力，主从关系明确。</span></div>
+                    <div><b>适用</b><span>驱动力、三项策略</span></div>
+                    <div><b>容量 / 降级</b><span>右卡固定 3 个；四项以上改 SW04</span></div>
+                    <div><b>PPTX</b><span>rect/textbox groups</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW14"
+                    data-component-mix="闭环节点 + 反馈路径"
+                    data-composition-rationale="环路表达持续反馈而非一次性流程，方向和回流点必须明确。"
+                    data-use-when="运营闭环、治理循环"
+                    data-capacity="节点 4–6"
+                    data-fallback="线性过程改 sa-process"
+                    data-pptx-mapping="native connectors + shape groups">
+                    <div class="theme-layout-id">SW14 · LOOP FORM</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>闭环节点 + 反馈路径</span></div>
+                    <div><b>为什么</b><span>环路表达持续反馈而非一次性流程，方向和回流点必须明确。</span></div>
+                    <div><b>适用</b><span>运营闭环、治理循环</span></div>
+                    <div><b>容量 / 降级</b><span>节点 4–6；线性过程改 sa-process</span></div>
+                    <div><b>PPTX</b><span>native connectors + shape groups</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW15"
+                    data-component-mix="6×2 矩阵 + 巨数"
+                    data-composition-rationale="矩阵提供结构全貌，巨数锁定最重要结论，避免矩阵没有重点。"
+                    data-use-when="能力评估、组合盘点"
+                    data-capacity="矩阵≤12格；巨数=1"
+                    data-fallback="格数多改附录表格"
+                    data-pptx-mapping="shape matrix + textboxes">
+                    <div class="theme-layout-id">SW15 · MATRIX + STAT</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>6×2 矩阵 + 巨数</span></div>
+                    <div><b>为什么</b><span>矩阵提供结构全貌，巨数锁定最重要结论，避免矩阵没有重点。</span></div>
+                    <div><b>适用</b><span>能力评估、组合盘点</span></div>
+                    <div><b>容量 / 降级</b><span>矩阵≤12格；巨数=1；格数多改附录表格</span></div>
+                    <div><b>PPTX</b><span>shape matrix + textboxes</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW16"
+                    data-component-mix="3×2 微卡/证据卡"
+                    data-composition-rationale="六张小卡支持并列证据，统一模板便于快速扫读。"
+                    data-use-when="事实清单、案例摘要"
+                    data-capacity="卡片≤6；每卡≤55字"
+                    data-fallback="需要主次时改 SW13"
+                    data-pptx-mapping="rect/textbox groups">
+                    <div class="theme-layout-id">SW16 · MULTI-CARD BRIEF</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>3×2 微卡/证据卡</span></div>
+                    <div><b>为什么</b><span>六张小卡支持并列证据，统一模板便于快速扫读。</span></div>
+                    <div><b>适用</b><span>事实清单、案例摘要</span></div>
+                    <div><b>容量 / 降级</b><span>卡片≤6；每卡≤55字；需要主次时改 SW13</span></div>
+                    <div><b>PPTX</b><span>rect/textbox groups</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW17"
+                    data-component-mix="系统图 + 三列解释"
+                    data-composition-rationale="主图表达关系，三列解释分别回答层级、责任和接口，避免图中塞满文字。"
+                    data-use-when="系统架构、生态关系"
+                    data-capacity="主节点≤7；解释列=3"
+                    data-fallback="节点更多拆为两页"
+                    data-pptx-mapping="shape groups + native connectors + textboxes">
+                    <div class="theme-layout-id">SW17 · SYSTEM DIAGRAM</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>系统图 + 三列解释</span></div>
+                    <div><b>为什么</b><span>主图表达关系，三列解释分别回答层级、责任和接口，避免图中塞满文字。</span></div>
+                    <div><b>适用</b><span>系统架构、生态关系</span></div>
+                    <div><b>容量 / 降级</b><span>主节点≤7；解释列=3；节点更多拆为两页</span></div>
+                    <div><b>PPTX</b><span>shape groups + native connectors + textboxes</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW18"
+                    data-component-mix="三列递进 + 底部巨数"
+                    data-composition-rationale="三列建立因果递进，底部巨数把紧迫性量化。"
+                    data-use-when="趋势、时机、必要性"
+                    data-capacity="递进=3；巨数=1"
+                    data-fallback="无数字证据时改 SW13"
+                    data-pptx-mapping="textboxes + rects">
+                    <div class="theme-layout-id">SW18 · WHY NOW</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>三列递进 + 底部巨数</span></div>
+                    <div><b>为什么</b><span>三列建立因果递进，底部巨数把紧迫性量化。</span></div>
+                    <div><b>适用</b><span>趋势、时机、必要性</span></div>
+                    <div><b>容量 / 降级</b><span>递进=3；巨数=1；无数字证据时改 SW13</span></div>
+                    <div><b>PPTX</b><span>textboxes + rects</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW19"
+                    data-component-mix="蓝线 + 四列均分"
+                    data-composition-rationale="四项等权时用均分列，顶部蓝线提供统一锚点而不增加卡片重量。"
+                    data-use-when="原则、重点、收益"
+                    data-capacity="固定 4 列"
+                    data-fallback="项目不等权改 SW06"
+                    data-pptx-mapping="lines + textbox groups">
+                    <div class="theme-layout-id">SW19 · FOUR CARDS</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>蓝线 + 四列均分</span></div>
+                    <div><b>为什么</b><span>四项等权时用均分列，顶部蓝线提供统一锚点而不增加卡片重量。</span></div>
+                    <div><b>适用</b><span>原则、重点、收益</span></div>
+                    <div><b>容量 / 降级</b><span>固定 4 列；项目不等权改 SW06</span></div>
+                    <div><b>PPTX</b><span>lines + textbox groups</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW20"
+                    data-component-mix="纵向账单式巨数"
+                    data-composition-rationale="账单结构支持精确核对，数字、单位和口径逐行对齐。"
+                    data-use-when="财务、经营指标"
+                    data-capacity="指标≤7"
+                    data-fallback="需要趋势改 native chart"
+                    data-pptx-mapping="textboxes + divider lines">
+                    <div class="theme-layout-id">SW20 · KPI LEDGER</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>纵向账单式巨数</span></div>
+                    <div><b>为什么</b><span>账单结构支持精确核对，数字、单位和口径逐行对齐。</span></div>
+                    <div><b>适用</b><span>财务、经营指标</span></div>
+                    <div><b>容量 / 降级</b><span>指标≤7；需要趋势改 native chart</span></div>
+                    <div><b>PPTX</b><span>textboxes + divider lines</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW21"
+                    data-component-mix="大标题 + 三 KPI + 矩阵"
+                    data-composition-rationale="标题定义技术命题，KPI 给规模，矩阵展开规格，适合高密度技术说明。"
+                    data-use-when="技术方案、产品规格"
+                    data-capacity="KPI≤3；矩阵≤8格"
+                    data-fallback="内容更复杂拆架构页"
+                    data-pptx-mapping="textboxes + shape matrix">
+                    <div class="theme-layout-id">SW21 · TECH SPEC</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>大标题 + 三 KPI + 矩阵</span></div>
+                    <div><b>为什么</b><span>标题定义技术命题，KPI 给规模，矩阵展开规格，适合高密度技术说明。</span></div>
+                    <div><b>适用</b><span>技术方案、产品规格</span></div>
+                    <div><b>容量 / 降级</b><span>KPI≤3；矩阵≤8格；内容更复杂拆架构页</span></div>
+                    <div><b>PPTX</b><span>textboxes + shape matrix</span></div>
+                </article>
+            
+                <article class="theme-layout-card" data-topology-recipe="SW22"
+                    data-component-mix="顶部 21:9 主图 + 三 KPI"
+                    data-composition-rationale="宽图先建立场景，KPI 在下方完成量化，不在图片上叠长文。"
+                    data-use-when="产品、现场、案例"
+                    data-capacity="1 张主图；KPI≤3"
+                    data-fallback="无高质量图片改 SW13"
+                    data-pptx-mapping="picture placeholder + textbox groups">
+                    <div class="theme-layout-id">SW22 · IMAGE HERO</div>
+                    <div class="theme-layout-mix"><b>组合</b><span>顶部 21:9 主图 + 三 KPI</span></div>
+                    <div><b>为什么</b><span>宽图先建立场景，KPI 在下方完成量化，不在图片上叠长文。</span></div>
+                    <div><b>适用</b><span>产品、现场、案例</span></div>
+                    <div><b>容量 / 降级</b><span>1 张主图；KPI≤3；无高质量图片改 SW13</span></div>
+                    <div><b>PPTX</b><span>picture placeholder + textbox groups</span></div>
+                </article>
+            </div>
+        </div>
+    
+        
+        <div class="theme-dimension-registry" data-theme-signature-manifest="swiss-theme">
+            <div class="theme-registry-head">
+                <div class="theme-registry-kicker">Theme Signature Manifest</div>
+                <div class="theme-registry-title">主题规则独立于 16:9 示例画布，避免规范说明挤占生产版式容量</div>
+                <div class="theme-registry-note">以下规则由模板分析器、版式选择器和 PPTX 编译器消费；示例 slide 只展示组件本身。</div>
+            </div>
+            <div class="theme-dimension-grid">
+        <div class="theme-section-rule" data-distilled-dimension="design-positioning">
+            <div><b>主题决策</b><span>baseline 提供能力目录，瑞士主题提供严格的网格、对齐、比例和信息压缩语法；每个对象必须能解释其列线和阅读顺序。</span></div>
+            <div><b>为什么</b><span>瑞士风格的核心是秩序，不是简单使用 IKB 蓝和直角。</span></div>
+            <div><b>PPTX 落地</b><span>所有规则落到 native textbox/shape/connector/table/chart 的确定性坐标。</span></div>
+            <div><b>容量 / 禁用</b><span>禁止依赖浏览器自适应、随机居中和视觉近似。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="title-text-hierarchy">
+            <div><b>主题决策</b><span>全无衬线；标题左对齐并落在统一内容轴；编号使用等宽大写；粗体只用于主结论，正文使用常规字重。</span></div>
+            <div><b>为什么</b><span>单一字体家族通过尺度、字重和位置建立纪律性层级。</span></div>
+            <div><b>PPTX 落地</b><span>每个文本角色映射独立 textbox style；编号与标题可拆框对齐。</span></div>
+            <div><b>容量 / 禁用</b><span>标题最多 2 行；禁止居中长标题、装饰性斜体和任意字距。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="textbox-paragraph">
+            <div><b>主题决策</b><span>文本框使用紧凑内边距、左上对齐和短段落；段落首句直接给结论，列表以网格对齐的短行表达。</span></div>
+            <div><b>为什么</b><span>紧凑文本块和稳定左边界保证快速扫描。</span></div>
+            <div><b>PPTX 落地</b><span>显式设置 textbox margin、paragraph spacing、bullet indent 和 vertical anchor。</span></div>
+            <div><b>容量 / 禁用</b><span>正文块最多 6 行；单条列表不超过 2 行；溢出先删改再拆页。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="grid-margin-safe-area">
+            <div><b>主题决策</b><span>标准页使用 12 或 16 列网格、24px gutter、统一左上内容轴；主区域常用 8:4、9:3、6:6 和 4×3 模块组合。</span></div>
+            <div><b>为什么</b><span>固定列线让不同页面共享同一种结构秩序。</span></div>
+            <div><b>PPTX 落地</b><span>列线转换为确定性 x/w；group 的边界必须落在列线上并避开 company chrome。</span></div>
+            <div><b>容量 / 禁用</b><span>任一对象跨列必须是整数列；安全区外只允许 company chrome。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="pptx-object-mapping">
+            <div><b>主题决策</b><span>直角块、1px 发丝线、标签、KPI、矩阵和系统连接均使用原生对象；背景装饰保持可删除。</span></div>
+            <div><b>为什么</b><span>主题特色必须在 PowerPoint 中继续可编辑和可对齐。</span></div>
+            <div><b>PPTX 落地</b><span>native textbox/rect/line/connector/table/chart/group；图片使用 picture placeholder + crop。</span></div>
+            <div><b>容量 / 禁用</b><span>禁用 WebGL、滤镜、SVG 文字、不可编辑整页背景和伪装成线条的位图。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="typography-scale">
+            <div><b>主题决策</b><span>使用 12/14/16/20/32/48/72 的受控尺度；KPI 可放大，但说明文字回到 14–16px；同层级保持同字号同基线。</span></div>
+            <div><b>为什么</b><span>比例对比制造层级，统一基线维持秩序。</span></div>
+            <div><b>PPTX 落地</b><span>字号和基线由 role token 映射；数字采用 tabular nums。</span></div>
+            <div><b>容量 / 禁用</b><span>同页字号不超过 6 级；正文不得低于 14px。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="atomic-components">
+            <div><b>主题决策</b><span>胶囊改为直角标签或上划线眉标；列表用编号和发丝分隔；KPI 使用巨数、短标签和一条基线。</span></div>
+            <div><b>为什么</b><span>减少装饰性容器，让信息本身形成几何关系。</span></div>
+            <div><b>PPTX 落地</b><span>rect/line/textbox group；KPI 数字和单位拆分。</span></div>
+            <div><b>容量 / 禁用</b><span>标签不超过 4 个；KPI 塔不超过 5 层。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="grid-containers">
+            <div><b>主题决策</b><span>容器使用无圆角矩形、等距网格和非等高 KPI 塔；常见组合为 2 栏、3×2、4×1、6×2 矩阵。</span></div>
+            <div><b>为什么</b><span>稳定网格承载复杂信息，局部尺寸差形成主次。</span></div>
+            <div><b>PPTX 落地</b><span>每个容器为 rect + textbox group，尺寸必须映射到列宽。</span></div>
+            <div><b>容量 / 禁用</b><span>同页容器间距只允许 16/24/32px；禁止阴影和漂浮卡片。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="capacity-rules">
+            <div><b>主题决策</b><span>六格页每格 1 结论 + 2 行解释；KPI 页最多 5 指标；矩阵页最多 12 单元；系统图主节点不超过 7 个。</span></div>
+            <div><b>为什么</b><span>容量是网格成立的前提，超载会破坏对齐和扫描。</span></div>
+            <div><b>PPTX 落地</b><span>超限时按语义分组拆页或切换到表格/附录版式。</span></div>
+            <div><b>容量 / 禁用</b><span>不得靠缩字、压 gutter 或叠放标签解决超载。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="smartart-skeleton">
+            <div><b>主题决策</b><span>保留十种原子拓扑，但统一为直角节点、1px 连接线、单锚点色和网格化标签；文本永远放在原生文本框。</span></div>
+            <div><b>为什么</b><span>同一构造语言让流程、矩阵和系统图属于同一家族。</span></div>
+            <div><b>PPTX 落地</b><span>shape group + native connector；复杂系统图按层级分组。</span></div>
+            <div><b>容量 / 禁用</b><span>禁止圆形节点泛滥、粗箭头、渐变和 SVG 内文字。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="company-slide-chrome">
+            <div><b>主题决策</b><span>企业页眉页脚完全跟随 company；主题只提供内容区列线、标题内容轴和细分隔线，不能覆盖 Logo、页码和保密文本。</span></div>
+            <div><b>为什么</b><span>瑞士网格需要服从企业外壳，而不是替换企业外壳。</span></div>
+            <div><b>PPTX 落地</b><span>chrome 使用锁定 group；内容区从 safe area 起算。</span></div>
+            <div><b>容量 / 禁用</b><span>禁止参考模板 Logo、页脚色块、页码样式和版权声明进入输出。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="color-system">
+            <div><b>主题决策</b><span>黑白灰承担 80% 以上面积，IKB 蓝作为默认锚点；柠檬黄、绿、橙仅作单页可选主题色且一份 deck 只选一套。</span></div>
+            <div><b>为什么</b><span>颜色用于定位和强调，不用于给每个模块分类上色。</span></div>
+            <div><b>PPTX 落地</b><span>颜色映射到 native fill/line/font color，保持高对比度。</span></div>
+            <div><b>容量 / 禁用</b><span>同页主强调色只允许 1 种；禁止四种高饱和色同时出现。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="information-architecture">
+            <div><b>主题决策</b><span>页面按“标题轴—主拓扑—证据栏”组织；阅读顺序优先左到右、上到下，必要时用编号明确跳转。</span></div>
+            <div><b>为什么</b><span>稳定路径降低复杂企业信息的认知成本。</span></div>
+            <div><b>PPTX 落地</b><span>对象层级、group 顺序和 connector 方向与阅读顺序一致。</span></div>
+            <div><b>容量 / 禁用</b><span>禁止蛇形阅读、无编号跳跃和两个同权重视觉中心。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="dataviz-tokens">
+            <div><b>主题决策</b><span>图表使用黑灰基线、浅灰虚线网格和一个锚点色；数据标签直接贴近图形，图例能直标则省略。</span></div>
+            <div><b>为什么</b><span>减少非数据墨水，突出比较关系和关键值。</span></div>
+            <div><b>PPTX 落地</b><span>native chart 优先；标签和洞察可用独立 textbox 精确定位。</span></div>
+            <div><b>容量 / 禁用</b><span>最多 8 类、3 系列；网格线固定 1px dashed。</span></div>
+        </div>
+    
+        <div class="theme-section-rule" data-distilled-dimension="dataviz-table-mapping">
+            <div><b>主题决策</b><span>横向条形用于排名，折线用于趋势，矩阵用于结构，KPI ledger 用于精确值；表格使用无竖线或极少竖线。</span></div>
+            <div><b>为什么</b><span>图表类型直接对应信息任务，避免装饰性选择。</span></div>
+            <div><b>PPTX 落地</b><span>native bar/line/table；复杂矩阵使用 editable shapes + textboxes。</span></div>
+            <div><b>容量 / 禁用</b><span>禁止 3D、渐变、圆角柱、饼图超过 5 片和重色表头。</span></div>
+        </div>
+    </div>
+        </div>
+    
+
+        <div class="spec-grid-4" style="margin-top:24px;">
+            <div class="token-card"><div class="token-name">Design Token</div><div class="token-desc">颜色、字体、字号、行高、间距、圆角、阴影，禁止散落硬编码。</div></div>
+            <div class="token-card"><div class="token-name">Component Contract</div><div class="token-desc">每个 SmartArt 定义结构、容量、fallback、PPTX 对象映射。</div></div>
+            <div class="token-card"><div class="token-name">Layout Solver</div><div class="token-desc">组件可放缩，但字体和最小间距受硬约束，不使用 transform scale。</div></div>
+            <div class="token-card"><div class="token-name">Verifier</div><div class="token-desc">检测溢出、重叠、留白、视觉重心、对齐和文字可读性。</div></div>
+        </div>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">1. 标题与文本层级（Typography System — 严格分级）</h2>
+        <p class="t-note" style="margin-bottom:16px;">规则：AI、HTML、PPTX 三端只能使用下表定义的文本角色。禁止自行生成 15px、17px、19px 等非 token 字号。</p>
+        <div class="type-row">
+            <div class="type-meta">display<br>44px / 900 / lh 1.15<br>PPTX: 33pt</div>
+            <div class="type-display">封面大标题</div>
+            <div class="type-meta">仅用于封面、章节开场；最多 2 行；不用于普通内容页。</div>
+        </div>
+        <div class="type-row">
+            <div class="type-meta">h1<br>36px / 900 / lh 1.15<br>PPTX: 27pt</div>
+            <div class="type-h1">页面一级标题</div>
+            <div class="type-meta">标准内容页主标题；建议 16–32 中文字；最多 2 行。</div>
+        </div>
+        <div class="type-row">
+            <div class="type-meta">h2<br>28px / 800 / lh 1.25<br>PPTX: 21pt</div>
+            <div class="type-h2">章节二级标题</div>
+            <div class="type-meta">用于 section page、左右分区大标题、强分组标题。</div>
+        </div>
+        <div class="type-row">
+            <div class="type-meta">h3<br>20px / 800 / lh 1.25<br>PPTX: 15pt</div>
+            <div class="type-h3">模块三级标题</div>
+            <div class="type-meta">卡片标题、SmartArt 节点标题、表格模块标题。</div>
+        </div>
+        <div class="type-row">
+            <div class="type-meta">h4<br>16px / 700 / lh 1.35<br>PPTX: 12pt</div>
+            <div class="type-h4">小节标题 / 强调文本</div>
+            <div class="type-meta">用于卡片内部二级结构、短标签、强调结论。</div>
+        </div>
+        <div class="type-row">
+            <div class="type-meta">body<br>14px / 400 / lh 1.55<br>PPTX: 10.5pt</div>
+            <div class="type-body">正文用于解释业务背景、因果关系和论据展开。每个文本框建议不超过 4 行，单行控制在 22–30 个中文字符。</div>
+            <div class="type-meta">标准正文；最小字号不得低于 12px；超出触发分页或改版式。</div>
+        </div>
+        <div class="type-row">
+            <div class="type-meta">body-sm<br>13px / 400 / lh 1.5<br>PPTX: 9.75pt</div>
+            <div class="type-body-sm">紧凑正文用于表格、脚注型解释、信息密度较高但仍需阅读的区域。</div>
+            <div class="type-meta">只用于表格/注释/高密度卡片；禁止整页大段使用。</div>
+        </div>
+        <div class="type-row">
+            <div class="type-meta">caption<br>12px / 500 / lh 1.45<br>PPTX: 9pt</div>
+            <div class="type-caption">图注、表注、来源说明、页脚补充信息。</div>
+            <div class="type-meta">用于辅助说明，不承载核心论点。</div>
+        </div>
+        <div class="type-row">
+            <div class="type-meta">note / annotation<br>12px / 600 / lh 1.45<br>PPTX: 9pt</div>
+            <div class="type-note">注释文本：用于标注风险、假设、口径、计算说明。</div>
+            <div class="type-meta">可用品牌色/风险色；必须短句化。</div>
+        </div>
+        <div class="type-row">
+            <div class="type-meta">footnote<br>10.5px / 400 / lh 1.35<br>PPTX: 8pt</div>
+            <div class="type-footnote">备注 / 资料来源 / 法务脚注。不得承载正文信息，不得连续超过两行。</div>
+            <div class="type-meta">最小层级；PPTX 中仍需可读。</div>
+        </div>
+        <div class="type-row" style="border-bottom:0;">
+            <div class="type-meta">number<br>40px / 900 / tabular<br>PPTX: 30pt</div>
+            <div class="type-number">379.0 万</div>
+            <div class="type-meta">KPI 数字专用；必须使用 tabular-nums；单位可降一级。</div>
+        </div>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">2. 文本框与段落规则（Text Box & Paragraph）</h2>
+        <div class="matrix-spec">
+            <div class="matrix-head">文本角色</div><div class="matrix-head">最大行数</div><div class="matrix-head">内边距</div><div class="matrix-head">对齐</div><div class="matrix-head">溢出策略</div>
+            <div>页面标题 h1</div><div>2 行</div><div>0</div><div>左对齐 / 垂直居中</div><div>标题重写，不缩小到 28px 以下</div>
+            <div>卡片标题 h3</div><div>2 行</div><div>12px × 10px</div><div>左对齐</div><div>换短标题或拆卡片</div>
+            <div>正文 body</div><div>4 行</div><div>12px × 10px</div><div>左对齐</div><div>分页 / 摘要 / 改组件</div>
+            <div>表格文字</div><div>2 行</div><div>8px × 6px</div><div>文本左、数字右</div><div>扩列 / 缩短文案 / 续页</div>
+            <div>注释 caption</div><div>2 行</div><div>0</div><div>左或右</div><div>删除非关键信息，不删来源</div>
+        </div>
+        <details class="code-panel" style="margin-top:18px;">
+            <summary>JSON Token 示例：typography + textbox</summary>
+            <pre class="code-block"><code>{
+  "typography": {
+    "display": {"size_px": 44, "weight": 900, "line_height": 1.15, "ppt_pt": 33},
+    "h1": {"size_px": 36, "weight": 900, "line_height": 1.15, "max_lines": 2},
+    "h2": {"size_px": 28, "weight": 800, "line_height": 1.25, "max_lines": 2},
+    "h3": {"size_px": 20, "weight": 800, "line_height": 1.25, "max_lines": 2},
+    "h4": {"size_px": 16, "weight": 700, "line_height": 1.35, "max_lines": 2},
+    "body": {"size_px": 14, "min_size_px": 12, "line_height": 1.55, "max_lines": 4},
+    "caption": {"size_px": 12, "line_height": 1.45, "max_lines": 2},
+    "footnote": {"size_px": 10.5, "line_height": 1.35, "max_lines": 2}
+  },
+  "textbox": {
+    "autofit": "none",
+    "wrap": true,
+    "vertical_anchor": "top",
+    "overflow_policy": "paginate_or_relayout"
+  }
+}</code></pre>
+        </details>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">3. 栅格、边距与安全区（Grid / Margin / Safe Area）</h2>
+        <div class="spec-grid-2">
+            <div>
+                <p class="t-body">标准画布为 1280×720px，对应 PPTX 13.333×7.5in。安全区默认 x=56, y=48, w=1168, h=624。所有标题、正文、SmartArt 和图表不得越出安全区，页码、页脚可进入 footer 区。</p>
+                <div class="spec-grid-4" style="margin-top:20px;">
+                    <div class="token-card"><div class="token-name">4px</div><div class="token-desc">微间距、图标与文字间距</div></div>
+                    <div class="token-card"><div class="token-name">8px</div><div class="token-desc">基础步进</div></div>
+                    <div class="token-card"><div class="token-name">12px</div><div class="token-desc">最小可读 gap</div></div>
+                    <div class="token-card"><div class="token-name">24px</div><div class="token-desc">卡片标准 gap</div></div>
+                </div>
+            </div>
+            <div class="layout-demo">
+                <div class="safe"></div>
+                <div class="box" style="left:70px; top:42px; width:360px; height:42px;"></div>
+                <div class="box" style="left:70px; top:104px; width:250px; height:76px;"></div>
+                <div class="box" style="left:342px; top:104px; width:250px; height:76px;"></div>
+                <div class="box" style="left:614px; top:104px; width:250px; height:76px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">4. PPTX 对象映射（HTML/CSS → PowerPoint Object）</h2>
+        <div class="pptx-map">
+            <div class="token-card"><div class="token-name">Card</div><div class="token-desc">HTML: div.card<br>PPTX: roundRect shape + text boxes<br>属性：fill / line / radius / shadow</div></div>
+            <div class="token-card"><div class="token-name">Process</div><div class="token-desc">HTML: clip-path chevron<br>PPTX: chevron/freeform shape group<br>文本必须独立 textbox</div></div>
+            <div class="token-card"><div class="token-name">Pyramid</div><div class="token-desc">HTML: clip-path preview<br>PPTX: 分层 trapezoid/freeform shapes<br>每层独立可编辑</div></div>
+            <div class="token-card"><div class="token-name">Connector</div><div class="token-desc">HTML: svg path<br>PPTX: connector line<br>需定义 anchor ports</div></div>
+            <div class="token-card"><div class="token-name">Chart</div><div class="token-desc">HTML: visual preview<br>PPTX: native chart 或 editable shape chart</div></div>
+            <div class="token-card"><div class="token-name">Table</div><div class="token-desc">HTML: table<br>PPTX: native table<br>数字列右对齐，表头弱化</div></div>
+        </div>
+    </section>
+<section class="spec-section">
+        <h2 class="spec-title">1. 排版阶层（Typography Scale）</h2>
+        <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+            <div style="border-bottom: 1px solid var(--color-border-light); padding-bottom: var(--space-4);">
+                <div class="t-note">.t-h1 — 幻灯片主标题 / 36px / 900</div>
+                <div class="t-h1">AI 落地的最大挑战</div>
+            </div>
+            <div style="border-bottom: 1px solid var(--color-border-light); padding-bottom: var(--space-4);">
+                <div class="t-note">.t-h2 — 卡片标题 / 20px / 800</div>
+                <div class="t-h2">业务挑战：场景选择与价值量化</div>
+            </div>
+            <div style="border-bottom: 1px solid var(--color-border-light); padding-bottom: var(--space-4);">
+                <div class="t-note">.t-h3 — 小节标题 / 16px / 600</div>
+                <div class="t-h3">核心决策维度</div>
+            </div>
+            <div>
+                <div class="t-note">.t-body — 正文 / 14px / 400 / 行高 1.6</div>
+                <div class="t-body">AI 技术落地的核心障碍不在于技术本身，而在于业务场景的精准识别与组织协同机制的建立。本页重点阐述三大关键挑战及其解决路径。</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">2. 基础原子组件（Pills / Lists / Metrics）</h2>
+        <div class="grid-asym">
+            <div style="display: flex; flex-direction: column; gap: var(--space-8);">
+                <div>
+                    <div class="t-h3">标签（Pills）</div>
+                    <div style="display: flex; gap: var(--space-2); margin-top: var(--space-2);">
+                        <span class="pill">战略规划</span>
+                        <span class="pill pill-solid">AI REPORT</span>
+                        <span class="pill pill-success">已落地</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="t-h3">逻辑列表（Bullet List）</div>
+                    <ul class="bullet-list" style="margin-top: var(--space-2);">
+                        <li>业务场景能否<strong>清晰量化价值</strong>，3年内ROI为正</li>
+                        <li>业务知识/数据是否能够<strong>持续产生、更新和反馈</strong></li>
+                        <li><span style="color: var(--color-error); font-weight: 600;">风险：</span>AI技术迭代过快，前期投入易白费</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="t-h3">数据面板（Metrics）</div>
+                <div class="card-filled" style="display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-2);">
+                    <div>
+                        <div class="metric-label">AI业务场景数量</div>
+                        <div class="metric-value">47<span class="metric-unit">个</span></div>
+                    </div>
+                    <div style="border-top: 1px solid var(--color-border); padding-top: var(--space-4);">
+                        <div class="metric-label">覆盖员工规模</div>
+                        <div class="metric-value dark">8,000<span class="metric-unit">人</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">3. 网格容器（Bento Box Layout）</h2>
+        <div class="t-note" style="margin-bottom: var(--space-6);">三栏等宽 .grid-3 — 适用于并列特征、方案对比、关键发现等内容类型</div>
+        <div class="grid-3">
+            <article class="card">
+                <div class="icon-box">研</div>
+                <h3 class="t-h2">研发创新</h3>
+                <p class="t-body" style="margin-bottom: var(--space-4);">聚焦 D-FMEA 设计辅助、AI Coding 与测试自动化，提升研发效能。</p>
+                <ul class="bullet-list" style="margin-top: auto;">
+                    <li>AI 辅助代码生成</li>
+                    <li>自动化测试覆盖率 +40%</li>
+                </ul>
+            </article>
+            <article class="card">
+                <div class="icon-box" style="background: var(--color-success);">产</div>
+                <h3 class="t-h2">生产优化</h3>
+                <p class="t-body" style="margin-bottom: var(--space-4);">多工厂整车外观质检、MEB 电池表面视觉检测，降本增效。</p>
+                <ul class="bullet-list" style="margin-top: auto;">
+                    <li>质检准确率 ≥ 98%</li>
+                    <li>人工成本降低 30%</li>
+                </ul>
+            </article>
+            <article class="card">
+                <div class="icon-box" style="background: var(--color-dark);">销</div>
+                <h3 class="t-h2">营销增长</h3>
+                <p class="t-body" style="margin-bottom: var(--space-4);">AI 助销助手、CVM 增长引擎、客户之声分析，提升转化。</p>
+                <ul class="bullet-list" style="margin-top: auto;">
+                    <li>线索转化率提升 15%</li>
+                    <li>客户满意度 NPS +8</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">4. 容量约束速查表（Capacity Rules）</h2>
+        <p class="t-note" style="margin-bottom: var(--space-6);">画布可用高度 = 720 - 56×2（上下padding）- 64（页头）= 544px。zone 高度预算需在此范围内分配。</p>
+        <table class="spec-table">
+            <thead>
+                <tr>
+                    <th>组件类型</th>
+                    <th>最大项数/列数</th>
+                    <th>单项最大字符</th>
+                    <th class="col-num">最小高度(px)</th>
+                    <th>适用内容结构</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>sa-list（列表）</td><td>4列</td><td>每格80字</td><td class="col-num">200</td><td>并列要素、功能模块</td></tr>
+                <tr><td>sa-process（流程）</td><td>5步</td><td>每步60字</td><td class="col-num">160</td><td>线性递进、实施路径</td></tr>
+                <tr><td>sa-cycle（循环）</td><td>4项</td><td>每项60字</td><td class="col-num">280</td><td>PDCA、飞轮效应</td></tr>
+                <tr><td>sa-hierarchy（层级）</td><td>4个子节点</td><td>标签12字</td><td class="col-num">240</td><td>组织架构、层级拆解</td></tr>
+                <tr><td>sa-relation（关系）</td><td>4个卫星节点</td><td>注释20字</td><td class="col-num">300</td><td>生态网络、核心发散</td></tr>
+                <tr><td>sa-matrix（矩阵）</td><td>固定2×2</td><td>每格100字</td><td class="col-num">260</td><td>优先级象限、2×2对比</td></tr>
+                <tr><td>sa-pyramid（棱锥）</td><td>4层</td><td>—</td><td class="col-num">240</td><td>战略层级、基石支撑</td></tr>
+                <tr><td>sa-picture（图文）</td><td>—</td><td>无限制</td><td class="col-num">200</td><td>图片+说明并排</td></tr>
+                <tr><td>sa-timeline（时间线）</td><td>5个节点</td><td>每节点50字</td><td class="col-num">180</td><td>里程碑、项目排期</td></tr>
+                <tr><td>sa-table（表格）</td><td>6行×5列</td><td>—</td><td class="col-num">52+行数×54</td><td>高密度数据、财务核算</td></tr>
+                <tr><td>banner（标题带）</td><td>—</td><td>30字</td><td class="col-num">52</td><td>顶部/底部区块标题</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">5. SmartArt 组件代码骨架（保留，不可压缩）</h2>
+        <p class="t-note" style="margin-bottom:16px;">这些代码骨架用于三件事：① HTML 预览；② 模板分析器识别拓扑；③ PPTX Compiler 将结构映射为 shape/textbox/connector/group。示例代码不能从规范文档中删除。</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+<details class="code-panel">
+    <summary>sa-list HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-list cols-3&quot;&gt;
+  &lt;article class=&quot;sa-card&quot; data-repeat=&quot;items&quot;&gt;
+    &lt;div class=&quot;icon-box&quot;&gt;{{icon}}&lt;/div&gt;
+    &lt;h3 class=&quot;t-h3&quot;&gt;{{label}}&lt;/h3&gt;
+    &lt;p class=&quot;t-body&quot;&gt;{{body}}&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+</details>
+<details class="code-panel">
+    <summary>sa-process HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-process&quot;&gt;
+  &lt;div class=&quot;sa-process-step&quot; data-repeat=&quot;steps&quot;&gt;
+    &lt;h3 class=&quot;t-h3&quot;&gt;{{step_title}}&lt;/h3&gt;
+    &lt;p class=&quot;t-body&quot;&gt;{{step_body}}&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</details>
+<details class="code-panel">
+    <summary>sa-cycle HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-cycle&quot;&gt;
+  &lt;div class=&quot;sa-cycle-center&quot;&gt;{{center_label}}&lt;/div&gt;
+  &lt;article class=&quot;sa-card&quot; data-repeat=&quot;nodes&quot;&gt;
+    &lt;h3 class=&quot;t-h3&quot;&gt;{{node_title}}&lt;/h3&gt;
+    &lt;p class=&quot;t-body&quot;&gt;{{node_body}}&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+</details>
+<details class="code-panel">
+    <summary>sa-hierarchy HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-hierarchy&quot;&gt;
+  &lt;div class=&quot;sa-h-root&quot;&gt;{{root}}&lt;/div&gt;
+  &lt;div class=&quot;sa-h-children&quot;&gt;
+    &lt;div class=&quot;sa-h-node&quot; data-repeat=&quot;children&quot;&gt;{{child_label}}&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</details>
+<details class="code-panel">
+    <summary>sa-relation HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-relation&quot;&gt;
+  &lt;svg class=&quot;sa-r-svg&quot;&gt;{{connector_paths}}&lt;/svg&gt;
+  &lt;div class=&quot;sa-r-center&quot;&gt;{{center}}&lt;/div&gt;
+  &lt;div class=&quot;sa-r-node&quot; data-repeat=&quot;satellites&quot;&gt;{{node}}&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</details>
+<details class="code-panel">
+    <summary>sa-matrix HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-matrix&quot;&gt;
+  &lt;article class=&quot;sa-card&quot; data-position=&quot;q1&quot;&gt;{{q1}}&lt;/article&gt;
+  &lt;article class=&quot;sa-card&quot; data-position=&quot;q2&quot;&gt;{{q2}}&lt;/article&gt;
+  &lt;article class=&quot;sa-card&quot; data-position=&quot;q3&quot;&gt;{{q3}}&lt;/article&gt;
+  &lt;article class=&quot;sa-card&quot; data-position=&quot;q4&quot;&gt;{{q4}}&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+</details>
+<details class="code-panel">
+    <summary>sa-pyramid HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-pyramid-wrapper&quot;&gt;
+  &lt;div class=&quot;sa-pyramid&quot;&gt;
+    &lt;div class=&quot;sa-pyramid-tier&quot; data-repeat=&quot;tiers&quot;&gt;{{tier_label}}&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</details>
+<details class="code-panel">
+    <summary>sa-picture HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-picture&quot;&gt;
+  &lt;figure class=&quot;sa-img-placeholder&quot;&gt;{{image}}&lt;/figure&gt;
+  &lt;section class=&quot;picture-copy&quot;&gt;
+    &lt;h2 class=&quot;t-h2&quot;&gt;{{title}}&lt;/h2&gt;
+    &lt;p class=&quot;t-body&quot;&gt;{{body}}&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+</details>
+<details class="code-panel">
+    <summary>sa-timeline HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-timeline&quot;&gt;
+  &lt;div class=&quot;sa-t-node&quot; data-repeat=&quot;milestones&quot;&gt;
+    &lt;div class=&quot;sa-t-dot&quot;&gt;&lt;/div&gt;
+    &lt;h3 class=&quot;t-h3&quot;&gt;{{date}}&lt;/h3&gt;
+    &lt;p class=&quot;t-body&quot;&gt;{{description}}&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</details>
+<details class="code-panel">
+    <summary>sa-table HTML Skeleton / PPTX Compiler Input</summary>
+    <pre class="code-block"><code>&lt;div class=&quot;sa-table-wrapper&quot;&gt;
+  &lt;div class=&quot;sa-table-header&quot;&gt;{{table_title}}&lt;/div&gt;
+  &lt;table class=&quot;sa-table&quot;&gt;
+    &lt;thead&gt;{{columns}}&lt;/thead&gt;
+    &lt;tbody&gt;{{rows}}&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+</details>
+        </div>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">7. 企业汇报 Slide Chrome（标题区 / 页脚 / Company Lock / 输出模式）</h2>
+        <p class="t-body" style="margin-bottom: var(--space-6);">
+            将页眉页脚定义为 <strong>company 绑定的企业外壳</strong>：无论内容区参考 Gartner、Deloitte、咨询公司或其他风格模板，页眉页脚、Logo 位、保密级别、页码体系都必须从 <code>company_ir.json</code> 读取。默认 HTML 是 baseline default template；主题配置只能作用于内容区，不得改写 company chrome。
+        </p>
+        <div class="spec-grid-4" style="margin-bottom: var(--space-6);">
+            <div class="token-card"><div class="token-name">company = highest priority</div><div class="token-desc">企业身份决定页眉页脚。theme_source 不得覆盖公司 Logo、保密级别、页码和 footer 布局。</div></div>
+            <div class="token-card"><div class="token-name">title.header = 176px</div><div class="token-desc">标题区包含眉标、主标题、右侧说明和 2px 分割线；标题最多 2 行。</div></div>
+            <div class="token-card"><div class="token-name">content.safe_area</div><div class="token-desc">默认 x=56, y=184, w=1168, h=482；正文画布为纯白，所有组件必须避让页眉页脚。</div></div>
+            <div class="token-card"><div class="token-name">footer.height = 42px</div><div class="token-desc">保密级别、文档分类、页码和公司标识固定存在，不得被内容覆盖。</div></div>
+        </div>
+
+        <div class="spec-grid-2" style="margin-bottom: var(--space-6);">
+            <div>
+                <div class="t-h3">company_ir.json：企业页眉页脚归属锁</div>
+                <pre class="code-block"><code>{
+  "schema_version": "2.9.0",
+  "company": {
+    "company_id": "saic_volkswagen",
+    "company_cn": "上汽大众",
+    "company_en": "SAIC VOLKSWAGEN",
+    "classification_label": "保密级别",
+    "confidentiality_text": "C2-Confidential",
+    "chrome_lock": true,
+    "logo_policy": "provided_asset_or_text_fallback"
+  },
+  "chrome_id": "saic-volkswagen-chrome",
+  "canvas_px": {"w": 1280, "h": 720},
+  "header": {
+    "enabled": true,
+    "height_px": 176,
+    "eyebrow": {"x": 56, "y": 48, "w": 560, "h": 18},
+    "title": {"x": 56, "y": 76, "w": 1168, "h": 44, "max_lines": 2},
+    "note": {"x": 824, "y": 132, "w": 400, "h": 18, "align": "right"},
+    "divider": {"y_px": 160, "width_px": 2, "color": "#0f172a"}
+  },
+  "content_safe_area_px": {"x": 56, "y": 184, "w": 1168, "h": 482},
+  "footer": {
+    "enabled": true,
+    "height_px": 42,
+    "fields": ["classification", "confidentiality", "page_number", "company_brand_mark"],
+    "brand_mark": {"type": "text_or_provided_logo", "bind_to": "company", "immutable": true}
+  },
+  "distillation_rules": {
+    "theme_sources_may_influence": ["content_typography", "card_density", "chart_style", "smartart_variant"],
+    "theme_sources_must_not_influence": ["company", "footer_brand_mark", "classification", "confidentiality", "page_number"]
+  }
+}</code></pre>
+            </div>
+            <div>
+                <div class="company-lock-card">
+                    <div class="company-lock-badge">COMPANY LOCK · 页眉页脚归属锁</div>
+                    <p class="t-body">内容主题只影响内容区，不影响企业外壳。若当前公司是上汽大众，则即使参考模板来自 Gartner / Deloitte，最终页脚也必须保留上汽大众的保密级别、页码和品牌标识。</p>
+                    <div class="immutable-field"><b>company.company_id</b><span>当前企业身份。</span></div>
+                    <div class="immutable-field"><b>company chrome</b><span>页眉页脚、保密级别、页码、品牌标识均从 company 读取。</span></div>
+                    <div class="immutable-field"><b>style source</b><span>只能作为内容区风格参考，不得覆盖 company chrome。</span></div>
+                </div>
+                <div class="t-h3" style="margin-top: var(--space-6);">输出模式分层</div>
+                <div class="output-mode-grid" style="margin-top: var(--space-3);">
+                    <div class="mode-card">
+                        <div class="mode-badge">beautiful_html</div>
+                        <h3>美观型输出</h3>
+                        <ul>
+                            <li>面向在线浏览、HTML 分享、PDF 导出。</li>
+                            <li>允许使用 CSS 渐变、阴影、clip-path、SVG、复杂背景与响应式布局。</li>
+                            <li>追求视觉冲击和浏览体验，但仍需通过截图验收。</li>
+                        </ul>
+                    </div>
+                    <div class="mode-card">
+                        <div class="mode-badge">practical_pptx</div>
+                        <h3>实用型输出</h3>
+                        <ul>
+                            <li>面向可编辑 PPTX 交付。</li>
+                            <li>必须映射为原生 shape / text / connector / table / chart。</li>
+                            <li>禁止依赖无法稳定转 PPTX 的 CSS 效果作为关键内容。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="t-h3">默认 Chrome 预览（响应式预览，不压缩内容到窄侧栏）</div>
+        <p class="t-note" style="margin: 8px 0 16px 0;">生产环境仍按 1280×720 固定画布编译；本规范页中的预览仅用于说明 Chrome 结构，必须保持页眉、内容安全区、页脚全部可读且不溢出。</p>
+        <main class="enterprise-slide preview-responsive" data-company="saic_volkswagen" data-layout="E05-FIVE-CARDS">
+            <header class="enterprise-header" data-lock="company_chrome">
+                <div class="enterprise-eyebrow">SMARTART 05 / E05-FIVE-CARDS</div>
+                <h1 class="enterprise-title">应对<span class="accent">业务挑战</span>：识别<span class="accent">高价值、高就绪度、可持续</span>的业务场景</h1>
+                <div class="enterprise-title-note">适用：五类挑战、方案对比、并列要素 · 纯白正文画布</div>
+                <div class="enterprise-title-divider"></div>
+            </header>
+            <section class="enterprise-content">
+                <div class="source-band"><strong>参考</strong><span>HUAWEI</span><span>Deloitte</span><span>Gartner</span><span>等 AI 应用落地方法论，在内部合理评估应用场景和落地实施</span></div>
+                <div class="chrome-safe-demo">Content Safe Area：SmartArt / DataViz / 原子组件在这里由 Layout Solver 自动拼装；页脚区域不可被内容占用。</div>
+            </section>
+            <footer class="enterprise-footer" data-lock="company_chrome">
+                <div class="enterprise-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+                <div class="enterprise-footer-center">5</div>
+                <div class="enterprise-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+            </footer>
+        </main>
+
+        <details class="code-panel" style="margin-top: var(--space-6);">
+            <summary>HTML Skeleton：企业汇报外壳 / PPTX Compiler Input</summary>
+            <pre class="code-block"><code>&lt;main class="enterprise-slide" data-company="{{company.company_id}}" data-layout="{{template_layout_id}}"&gt;
+  &lt;header class="enterprise-header" data-lock="company_chrome"&gt;
+    &lt;div class="enterprise-eyebrow"&gt;{{layout_label}} / {{template_layout_id}}&lt;/div&gt;
+    &lt;h1 class="enterprise-title"&gt;{{title_segments}}&lt;/h1&gt;
+    &lt;div class="enterprise-title-note"&gt;{{title_note}}&lt;/div&gt;
+    &lt;div class="enterprise-title-divider"&gt;&lt;/div&gt;
+  &lt;/header&gt;
+  &lt;section class="enterprise-content"&gt;
+    {{assembled_components}}
+  &lt;/section&gt;
+  &lt;footer class="enterprise-footer" data-lock="company_chrome"&gt;
+    &lt;div class="enterprise-footer-left"&gt;
+      &lt;span&gt;{{company.classification_label}}&lt;/span&gt;
+      &lt;span&gt;{{company.confidentiality_text}}&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="enterprise-footer-center"&gt;{{page_number}}&lt;/div&gt;
+    &lt;div class="enterprise-footer-logo"&gt;
+      {{company.company_cn}}&lt;small&gt;{{company.company_en}}&lt;/small&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/main&gt;</code></pre>
+        </details>
+
+        <div class="t-h3" style="margin-top: var(--space-6);">注册版式锁（Enterprise Layout Lock）</div>
+        <p class="t-note" style="margin: 8px 0 16px 0;">每页必须绑定注册版式并写入 <code>data-layout</code>。参考模板只能影响内容区结构，不能改写企业页眉页脚。</p>
+        <div class="layout-lock-grid">
+            <div class="layout-lock-card"><b>E03-EXEC-SUMMARY</b><span>管理层摘要：3-5 个结论卡片与关键指标。</span></div>
+            <div class="layout-lock-card"><b>E05-FIVE-CARDS</b><span>五类挑战、五项举措、并列方案对比。</span></div>
+            <div class="layout-lock-card"><b>E06-METHOD-PATH</b><span>方法论到落地路径：来源带、清单、箭头、矩阵。</span></div>
+            <div class="layout-lock-card"><b>E08-BUDGET-BAR</b><span>预算/分类对比柱状图，水平浅色虚线网格。</span></div>
+            <div class="layout-lock-card"><b>E09-DONUT-KPI</b><span>构成占比与中心指标，最多 5 个切片。</span></div>
+            <div class="layout-lock-card"><b>E10-TIMELINE</b><span>项目路线图、阶段推进、里程碑。</span></div>
+            <div class="layout-lock-card"><b>E13-ARCHITECTURE</b><span>系统架构、平台集成、数据流关系。</span></div>
+            <div class="layout-lock-card"><b>E15-IMAGE-EVIDENCE</b><span>图片/截图/生成配图证据页，必须绑定 image slot。</span></div>
+        </div>
+
+        <div class="t-h3" style="margin-top: var(--space-6);">Codex 配图 Slot</div>
+        <p class="t-note" style="margin: 8px 0 16px 0;">安装在 Codex 上且 imagegen 可用时，按本主题的图片规则生成内容区配图。推荐提示词：生成企业汇报内容区配图，Swiss International Typographic Style，12/16 列网格、1px 发丝线、单一 IKB 蓝锚点色、直角模块；纯白背景，不包含 PPT 页眉、页脚、页码、Logo、保密级别、标题框、圆角或阴影。 生成资产必须绑定 image slot，并登记为内部中间产物。</p>
+        <div class="spec-grid-2">
+            <div class="image-slot-frame" data-image-slot="img-hero-21x9">img-hero-21x9<br>21:9 宽幅场景图 · 内容区专用</div>
+            <pre class="code-block"><code>&lt;figure class="image-slot-frame" data-image-slot="img-hero-21x9"&gt;
+  &lt;img src="{{asset_uri}}" alt="{{asset_alt}}" data-image-slot="img-hero-21x9" /&gt;
+  &lt;figcaption&gt;{{caption}} · 来源：{{source_ref}}&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+        </div>
+    </section>
+
+<div class="section-label">PART 2 — 16:9 画布实例（设计规范 + 数据可视化）</div>
+
+<main class="slide-canvas">
+    <header class="slide-header">
+        <div>
+            <div class="t-eyebrow">Swiss Theme / Design System</div>
+            <h1 class="t-h1">Swiss Theme：视觉底座与组件字典</h1>
+        </div>
+        <div class="pill">Slide 01 / 02</div>
+    </header>
+    <div class="slide-content-grid grid-cols-3">
+        <article class="slide-card">
+            <h2 class="t-h2">1. 排版阶层（Typography）</h2>
+            <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+                <div><div class="t-h3">.t-h1（主标题 / 36px）</div><div class="t-note">用于 Slide 顶部核心大屏标题，极高字重。</div></div>
+                <div><div class="t-h3">.t-h2（模块标题 / 20px）</div><div class="t-note">用于卡片内部的区域划分，常规间距。</div></div>
+                <div><div class="t-body" style="font-weight: 600;">.t-body（正文 / 14px）</div><div class="t-note" style="margin-top: 4px;">行高 1.6，确保中文阅读舒适度，适用于论据展开。</div></div>
+            </div>
+        </article>
+        <article class="slide-card">
+            <h2 class="t-h2">2. 色彩令牌（Color Tokens）</h2>
+            <p class="t-body" style="margin-bottom: var(--space-4);">严禁硬编码颜色，通过 CSS Variables 约束设计语言。</p>
+            <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+                <div style="display: flex; align-items: center; gap: 12px;"><div style="width: 32px; height: 32px; background: var(--color-primary); border-radius: 4px;"></div><span class="t-h3" style="margin: 0;">--color-primary #002fa7</span></div>
+                <div style="display: flex; align-items: center; gap: 12px;"><div style="width: 32px; height: 32px; background: var(--color-success); border-radius: 4px;"></div><span class="t-h3" style="margin: 0;">--color-success #65a30d</span></div>
+                <div style="display: flex; align-items: center; gap: 12px;"><div style="width: 32px; height: 32px; background: var(--color-dark); border-radius: 4px;"></div><span class="t-h3" style="margin: 0;">--color-dark #0f172a</span></div>
+            </div>
+            <div class="t-note" style="margin-top: auto; padding-top: var(--space-4); border-top: 1px solid var(--color-border-light);">* 背景默认 #f8fafc，边框 #cbd5e1</div>
+        </article>
+        <article class="slide-card">
+            <h2 class="t-h2">3. 信息架构（Info Architecture）</h2>
+            <div style="margin-bottom: var(--space-4);"><span class="pill">状态标签 (.pill)</span></div>
+            <p class="t-body" style="margin-bottom: var(--space-4);">提炼长文档时，用结构化列表替代段落：</p>
+            <ul class="bullet-list" style="margin-bottom: var(--space-4);">
+                <li><strong>定核心入口：</strong>以企微为主体，无缝接入微信生态</li>
+                <li><strong>提研发效能：</strong>定向开放飞书，拉升工程效率</li>
+                <li><strong>控成本底线：</strong>按需申请机制，增量预算可控</li>
+            </ul>
+            <div style="margin-top: auto; border-top: 1px solid var(--color-border-light); padding-top: var(--space-4);">
+                <div class="t-note">数值突出（.metric-value）</div>
+                <div class="metric-value" style="font-size: 32px;">100<span style="font-size: 16px; margin-left: 4px; color: var(--text-muted);">% 规范化</span></div>
+            </div>
+        </article>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide-canvas">
+    <header class="slide-header">
+        <div>
+            <div class="t-eyebrow">Swiss Theme / Data Visualization</div>
+            <h1 class="t-h1">Swiss Theme：数据可视化与表格</h1>
+        </div>
+        <div class="pill">Slide 02 / 02</div>
+    </header>
+    <div class="slide-content-grid grid-cols-asym">
+        <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+            <div style="display: flex; gap: var(--space-6);">
+                <div style="flex: 1; padding: var(--space-4); background: var(--color-primary-light); border-radius: var(--radius-lg);">
+                    <div class="t-note" style="color: var(--color-primary);">总核算预算金额</div>
+                    <div class="metric-value">379.0<span style="font-size: 16px;">万</span></div>
+                </div>
+                <div style="flex: 1; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg);">
+                    <div class="t-note">C岗白领目标盘</div>
+                    <div class="metric-value dark">7,358<span style="font-size: 16px;">人</span></div>
+                </div>
+            </div>
+            <article class="slide-card">
+                <h2 class="t-h2">规范数据表（Standard Table）</h2>
+                <p class="t-note" style="margin-bottom: var(--space-4);">规则：剔除垂直边框 · 数字列右对齐+tabular-nums · 表头弱化色彩</p>
+                <table class="spec-table">
+                    <thead><tr><th>费用科目</th><th>核算标准</th><th class="col-num">预估支出(RMB)</th></tr></thead>
+                    <tbody>
+                        <tr><td>飞书企业版(含AI模块)</td><td>限额3000-8000账号，阶梯定价</td><td class="col-num">1,419,000</td></tr>
+                        <tr><td>企微安全与高级服务</td><td>覆盖8000名C岗人员基线</td><td class="col-num">1,059,700</td></tr>
+                        <tr><td>周边系统配套与实施</td><td>一次性实施与API对接支持</td><td class="col-num">300,000</td></tr>
+                    </tbody>
+                </table>
+            </article>
+        </div>
+        <article class="slide-card">
+            <h2 class="t-h2">极简数据图表（Minimalist Chart）</h2>
+            <ul class="bullet-list" style="margin-bottom: var(--space-6);">
+                <li><strong>强制直角：</strong>柱体顶部严禁圆角，传达数据严谨性</li>
+                <li><strong>色彩降噪：</strong>仅用主色区分当期，对比项用浅灰</li>
+                <li><strong>去网格化：</strong>仅保留水平 Y 轴参考线（Dashed）</li>
+            </ul>
+            <div class="chart-container">
+                <div class="chart-grid-line" style="bottom: 33%;"></div>
+                <div class="chart-grid-line" style="bottom: 66%;"></div>
+                <div class="chart-bar-wrap"><span class="chart-val">120</span><div class="chart-bar muted" style="height: 30%;"></div><span class="chart-label">Q1</span></div>
+                <div class="chart-bar-wrap"><span class="chart-val">165</span><div class="chart-bar muted" style="height: 45%;"></div><span class="chart-label">Q2</span></div>
+                <div class="chart-bar-wrap"><span class="chart-val" style="color:var(--color-primary);">379</span><div class="chart-bar" style="height: 100%;"></div><span class="chart-label" style="color:var(--color-dark);">Q3预测</span></div>
+            </div>
+        </article>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<div class="section-label">PART 3 — SmartArt 拓扑组件库（10种原子拓扑）</div>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 01 / sa-list</div><h1 class="t-h1">列表型：并列要素与模块组合</h1></div>
+        <div class="t-note">适用：功能并列、方案对比、挑战分类 · 最大4列 · 单格≤80字</div>
+    </header>
+    <div class="sa-list">
+        <div class="sa-card"><h2 class="t-h2">业务挑战</h2><p class="t-body">POC易开展但功能化落地难，核心在业务场景选择不当或价值量化不清晰。</p></div>
+        <div class="sa-card"><h2 class="t-h2">数据挑战</h2><p class="t-body">无好数据则无好AI，传统数据治理聚焦结构化数据，而AI时代需大量非结构化数据。</p></div>
+        <div class="sa-card"><h2 class="t-h2">组织挑战</h2><p class="t-body">AI First文化建立难，员工未养成优先用AI解决问题的习惯，复合型人才稀缺。</p></div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 02 / sa-process</div><h1 class="t-h1">流程型：线性递进与实施路线</h1></div>
+        <div class="t-note">适用：SOP节点、项目阶段、实施路线 · 最大5步 · 单步≤60字</div>
+    </header>
+    <div class="sa-process">
+        <div class="sa-process-step"><h2 class="t-h2">第一阶段：场景</h2><p class="t-body">明确目标，识别高价值高就绪的业务场景，完成AI十二问评估。</p></div>
+        <div class="sa-process-step"><h2 class="t-h2">第二阶段：流程</h2><p class="t-body">重塑业务流程，确保AI能够融入现有工作方式而非另起一套。</p></div>
+        <div class="sa-process-step"><h2 class="t-h2">第三阶段：组织</h2><p class="t-body">建立运行机制，自上而下战略牵引与自下而上场景驱动双向协同。</p></div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 03 / sa-cycle</div><h1 class="t-h1">循环型：价值闭环与飞轮效应</h1></div>
+        <div class="t-note">适用：PDCA、飞轮、持续改进机制 · 最大4项 · 单项≤60字</div>
+    </header>
+    <div class="sa-cycle">
+        <div class="sa-cycle-center">AI<br>落地<br>闭环</div>
+        <div class="sa-card"><h2 class="t-h2">1. 场景识别</h2><p class="t-body">通过AI十二问评估法，识别高价值、高就绪的业务场景，确定优先级。</p></div>
+        <div class="sa-card"><h2 class="t-h2">2. 快速验证</h2><p class="t-body">小步快跑，在核心部门开展POC验证技术可行性与业务价值。</p></div>
+        <div class="sa-card"><h2 class="t-h2">4. 规模推广</h2><p class="t-body">复制成功经验，逐步扩大业务范围，将成功模式标准化输出。</p></div>
+        <div class="sa-card"><h2 class="t-h2">3. 经验沉淀</h2><p class="t-body">形成可复用的方法、工具、数据和实践，构建企业AI能力资产。</p></div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 04 / sa-hierarchy</div><h1 class="t-h1">层次结构型：组织架构与拆解</h1></div>
+        <div class="t-note">适用：组织架构、汇报关系、概念层级拆解 · 最大4个子节点 · 标签≤12字</div>
+    </header>
+    <div class="sa-hierarchy">
+        <div class="sa-h-root">AI 治理委员会（Root）</div>
+        <div class="sa-h-children">
+            <div class="sa-h-node"><h2 class="t-h2">战略治理层</h2><p class="t-body">定目标、定方向、定机制</p></div>
+            <div class="sa-h-node"><h2 class="t-h2">组织推进层</h2><p class="t-body">组织协同、资源保障、落地推动</p></div>
+            <div class="sa-h-node"><h2 class="t-h2">执行实施层</h2><p class="t-body">场景挖掘、创新试错、经验沉淀</p></div>
+        </div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 05 / sa-relation</div><h1 class="t-h1">关系型：生态网络与核心发散</h1></div>
+        <div class="t-note">适用：平台生态、协作关系、中台辐射 · 最大4个卫星节点 · 注释≤20字</div>
+    </header>
+    <div class="sa-relation">
+        <svg class="sa-r-svg" viewBox="0 0 1168 500">
+            <path d="M 584 250 L 300 120" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,8"/>
+            <path d="M 584 250 L 868 120" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,8"/>
+            <path d="M 584 250 L 300 380" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,8"/>
+            <path d="M 584 250 L 868 380" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8,8"/>
+        </svg>
+        <div class="sa-r-center">SVW<br>AI<br>中台</div>
+        <div class="sa-r-node" style="top: 60px; left: 160px;"><h2 class="t-h2">知识与数据</h2><p class="t-note">企业知识中台与数据中台</p></div>
+        <div class="sa-r-node" style="top: 60px; right: 160px;"><h2 class="t-h2">平台与工具链</h2><p class="t-note">SVW Copilot / AIGC Studio</p></div>
+        <div class="sa-r-node" style="bottom: 60px; left: 160px;"><h2 class="t-h2">安全合规</h2><p class="t-note">权限管控与隐私保护</p></div>
+        <div class="sa-r-node" style="bottom: 60px; right: 160px;"><h2 class="t-h2">业务场景</h2><p class="t-note">研产供销服五大域</p></div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 06 / sa-matrix</div><h1 class="t-h1">矩阵型：2×2 分类与优先级象限</h1></div>
+        <div class="t-note">适用：优先级象限、波士顿矩阵、2×2对比分析 · 固定2×2 · 单格≤100字</div>
+    </header>
+    <div class="sa-matrix">
+        <div class="sa-card"><h2 class="t-h2" style="color: var(--color-primary);">高价值 / 低就绪</h2><p class="t-body">战略孵化区：ROI显著但壁垒高，需长期技术与数据投入，列入中期规划。</p></div>
+        <div class="sa-card"><h2 class="t-h2" style="color: var(--color-success);">高价值 / 高就绪</h2><p class="t-body">快速制胜区：边界清晰、数据完备，应立即立项推进，优先分配资源。</p></div>
+        <div class="sa-card"><h2 class="t-h2" style="color: var(--text-muted);">低价值 / 低就绪</h2><p class="t-body">盲目探索区：缺乏业务Owner，ROI不明确，严禁资源倾斜投入。</p></div>
+        <div class="sa-card"><h2 class="t-h2" style="color: var(--color-primary);">低价值 / 高就绪</h2><p class="t-body">长尾赋能区：单点价值低但可规模化复制，适合全员提效类工具。</p></div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 07 / sa-pyramid（clip-path 真·三角形版）</div><h1 class="t-h1">棱锥图：战略层级与基石支撑</h1></div>
+        <div class="t-note">适用：战略层级、马斯洛模型、能力成熟度 · 最大4层 · 使用 clip-path 物理切割</div>
+    </header>
+    <div style="display: flex; gap: var(--space-8); flex: 1;">
+        <div class="sa-pyramid-wrapper">
+            <div class="sa-pyramid">
+                <div class="sa-pyramid-tier"><h2 class="t-h2" style="color:#fff; margin:0;">战略治理层</h2></div>
+                <div class="sa-pyramid-tier"><h2 class="t-h2" style="color:#fff; margin:0;">组织推进层</h2><p class="t-note" style="color:rgba(255,255,255,0.8); margin-top:4px;">部门经理亲自参与</p></div>
+                <div class="sa-pyramid-tier"><h2 class="t-h2" style="color:#fff; margin:0;">执行实施层</h2><p class="t-note" style="color:rgba(255,255,255,0.8); margin-top:4px;">一线团队深入业务场景</p></div>
+            </div>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--space-6);">
+            <div><h2 class="t-h2">自上而下：战略牵引</h2><p class="t-body">治理委员会定目标、定方向、定机制，价值导向，协同推进，确保AI落地与企业战略一致。</p></div>
+            <div><h2 class="t-h2">自下而上：场景创新</h2><p class="t-body">一线团队深入业务场景，挖掘并验证高价值场景，快速迭代，经验沉淀后规模推广。</p></div>
+        </div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 08 / sa-picture</div><h1 class="t-h1">图文型：图片与说明并排展示</h1></div>
+        <div class="t-note">适用：系统截图+说明、实地照片+分析、产品界面+特性 · 图文各占50%</div>
+    </header>
+    <div class="sa-picture">
+        <div class="sa-img-placeholder">[图像占位 — Object-Fit: Cover，支持任意比例图片]</div>
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: var(--space-6);">
+            <h2 class="t-h1">SVW Copilot 核心界面</h2>
+            <p class="t-body">在向高层汇报时，抽象的逻辑往往需要一张具象的 UI 截图或实地照片来"定音"。此排版确保图片完美裁剪永不变形，右侧文本自动居中对齐，视觉重量均衡。</p>
+            <ul class="bullet-list">
+                <li>支持自然语言指令与多模态输入</li>
+                <li>集成企业知识库，答案有据可查</li>
+                <li>覆盖研产供销服全业务域</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 09 / sa-timeline</div><h1 class="t-h1">时间线：里程碑与项目排期</h1></div>
+        <div class="t-note">适用：项目路线图、季度排期、关键里程碑 · 最大5个节点 · 单节点≤50字</div>
+    </header>
+    <div class="sa-timeline">
+        <div class="sa-t-node"><div class="sa-t-dot"></div><div><h2 class="t-h2" style="color:var(--color-primary);">2025 Q3</h2><p class="t-body">完成底层数据合规审查与AI厂商选型，确定核心技术路线。</p></div></div>
+        <div class="sa-t-node"><div class="sa-t-dot"></div><div><h2 class="t-h2" style="color:var(--color-primary);">2025 Q4</h2><p class="t-body">在研发与营销部门启动POC，验证3个高价值场景可行性。</p></div></div>
+        <div class="sa-t-node"><div class="sa-t-dot"></div><div><h2 class="t-h2" style="color:var(--color-primary);">2026 Q1</h2><p class="t-body">输出标准化SOP，扩大至全公司10个业务域规模化部署。</p></div></div>
+        <div class="sa-t-node"><div class="sa-t-dot"></div><div><h2 class="t-h2" style="color:var(--color-primary);">2026 Q2</h2><p class="t-body">项目复盘与ROI审计，形成可对外分享的AI落地方法论。</p></div></div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">SmartArt 10 / sa-table</div><h1 class="t-h1">表格型：高密度数据与财务核算</h1></div>
+        <div class="t-note">适用：费用核算、对比清单、多维数据 · 最大6行×5列 · 数字列自动右对齐</div>
+    </header>
+    <div class="sa-table-wrapper">
+        <div class="sa-table-header">
+            <h2 class="t-h2" style="margin:0; font-size:16px;">2026年度AI协同软件采购测算基准表</h2>
+            <span class="sa-note" style="margin:0;">数据单位：人民币（RMB）</span>
+        </div>
+        <table class="sa-table">
+            <thead><tr>
+                <th>费用科目</th><th>核算基准 / 覆盖范围</th><th>部署状态</th><th class="sa-col-num">预估年度支出上限</th>
+            </tr></thead>
+            <tbody>
+                <tr><td>飞书企业版（含AI模块）</td><td>限额3,000-8,000账号，阶梯式定价测算</td><td><span class="sa-status-pill sa-status-blue">按需推进</span></td><td class="sa-col-num">1,419,000</td></tr>
+                <tr><td>企微安全与高级服务</td><td>全面覆盖约8,000名C岗及专业研发人员</td><td><span class="sa-status-pill sa-status-green">全量启用</span></td><td class="sa-col-num">1,059,700</td></tr>
+                <tr><td>周边系统配套与实施</td><td>一次性原厂CSM实施与企业内部API对接</td><td><span class="sa-status-pill sa-status-gray">内部消化</span></td><td class="sa-col-num">300,000</td></tr>
+                <tr><td>腾讯会议企业版专线</td><td>以R2部门为核心定额500席位，其余用免费版</td><td><span class="sa-status-pill sa-status-blue">按需推进</span></td><td class="sa-col-num">50,000</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<div class="section-label">PART 4 — DataViz 报表 / 图表组件规范（PPTX-aware）</div>
+
+<div class="spec-container">
+    <section class="spec-section">
+        <h2 class="spec-title">1. 报表组件设计令牌（Chart Tokens）</h2>
+        <p class="t-body" style="margin-bottom: var(--space-6);">报表组件必须对标 PowerPoint 常用图表对象：标题、图例、坐标轴、网格线、数据标签、单位、注释、来源脚注均需显式约束。禁止仅用“好看”的 SVG 截图替代可编辑 PPTX 图表。</p>
+        <div class="dataviz-spec-grid">
+            <div class="dataviz-token-card"><div class="dataviz-token-name">Chart title</div><div class="dataviz-token-desc">18px / 800 / 最多2行；必须表达图表结论或指标对象。</div></div>
+            <div class="dataviz-token-card"><div class="dataviz-token-name">Subtitle / Unit</div><div class="dataviz-token-desc">12px / muted；单位必须靠近图表右上角或坐标轴标题。</div></div>
+            <div class="dataviz-token-card"><div class="dataviz-token-name">Axis label</div><div class="dataviz-token-desc">11px / tabular-nums；X轴最多8类，Y轴3–5个刻度。</div></div>
+            <div class="dataviz-token-card"><div class="dataviz-token-name">Gridline</div><div class="dataviz-token-desc">仅保留水平浅色虚线；默认隐藏垂直网格线。</div></div>
+            <div class="dataviz-token-card"><div class="dataviz-token-name">Data label</div><div class="dataviz-token-desc">11–12px / 800；只标关键点或全部≤8个点的图。</div></div>
+            <div class="dataviz-token-card"><div class="dataviz-token-name">Legend</div><div class="dataviz-token-desc">底部或右侧；最多4个系列；超过4个应改表格或拆页。</div></div>
+            <div class="dataviz-token-card"><div class="dataviz-token-name">Annotation</div><div class="dataviz-token-desc">用于解释峰值、异常值、政策节点；每图最多2条。</div></div>
+            <div class="dataviz-token-card"><div class="dataviz-token-name">Footnote / Source</div><div class="dataviz-token-desc">11px；必须标注数据口径、来源、样本范围或测算假设。</div></div>
+        </div>
+    </section>
+
+    <section class="spec-section">
+        <h2 class="spec-title">2. 图表类型与 PPTX 映射规则</h2>
+        <table class="chart-spec-table">
+            <thead><tr><th>组件</th><th>适用场景</th><th>容量上限</th><th>PPTX 映射</th><th>禁止事项</th></tr></thead>
+            <tbody>
+                <tr><td><strong>dv-bar</strong><br>柱状图</td><td>分类对比、排名、预算分布</td><td>≤8类；≤2系列</td><td>Native clusteredColumnChart；必要时 shape bars</td><td>禁止 3D 柱、渐变、过多颜色</td></tr>
+                <tr><td><strong>dv-line</strong><br>折线图</td><td>时间趋势、增长率、指数变化</td><td>≤12点；≤3系列</td><td>Native lineChart；可加 marker 与关键点标签</td><td>禁止用折线表达无序分类</td></tr>
+                <tr><td><strong>dv-combo</strong><br>折线柱状图</td><td>金额 + 增长率、规模 + 渗透率</td><td>≤8类；柱≤2系列，线≤1系列</td><td>Native comboChart；必要时双轴</td><td>双轴必须标单位，禁止两个量纲不解释</td></tr>
+                <tr><td><strong>dv-pie</strong><br>饼图</td><td>单一时点构成占比</td><td>≤5片；其他项≤1</td><td>Native pieChart；标签外置</td><td>禁止比较多个饼图的细微差异</td></tr>
+                <tr><td><strong>dv-donut</strong><br>环形图</td><td>构成占比 + 中央总量/核心指标</td><td>≤5片；中心文本≤2行</td><td>Native doughnutChart；或 shape arc</td><td>禁止中心塞入长句</td></tr>
+                <tr><td><strong>dv-stacked-bar</strong><br>堆叠柱/条</td><td>构成随时间变化、预算拆分</td><td>≤6类；≤4堆叠项</td><td>Native stackedBar/Column</td><td>禁止堆叠项过多导致不可读</td></tr>
+                <tr><td><strong>dv-waterfall</strong><br>瀑布图</td><td>利润桥、成本桥、预算增减分析</td><td>≤8桥接项</td><td>PPTX waterfall 或 editable shape chart</td><td>禁止无起点/终点合计</td></tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">DataViz 01 / dv-bar</div><h1 class="t-h1">柱状图：分类对比与预算分布</h1></div>
+        <div class="t-note">适用：分类对比、排名、年度预算 · ≤8类 · ≤2系列 · 数据标签可选</div>
+    </header>
+    <div class="chart-frame">
+        <div class="chart-head">
+            <div><h2 class="chart-title">2026 年协同软件预算主要集中在飞书与企微两类支出</h2><div class="chart-subtitle">柱状图用于表达离散分类之间的数值差异，优先标注关键柱或全部≤8个柱的数据标签。</div></div>
+            <div class="chart-unit">单位：万元</div>
+        </div>
+        <div class="chart-body">
+            <div class="chart-y-axis"><span>160</span><span>120</span><span>80</span><span>40</span><span>0</span></div>
+            <div class="chart-plot">
+                <div class="chart-grid" style="bottom:25%;"></div><div class="chart-grid" style="bottom:50%;"></div><div class="chart-grid" style="bottom:75%;"></div>
+                <div class="bar-series">
+                    <div class="bar-group"><div class="bar" style="height: 95%;"><span class="bar-label">141.9</span></div></div>
+                    <div class="bar-group"><div class="bar muted" style="height: 71%;"><span class="bar-label">105.9</span></div></div>
+                    <div class="bar-group"><div class="bar muted" style="height: 20%;"><span class="bar-label">30.0</span></div></div>
+                    <div class="bar-group"><div class="bar muted" style="height: 3.5%;"><span class="bar-label">5.0</span></div></div>
+                </div>
+            </div>
+            <div></div><div class="chart-x-axis"><span>飞书企业版</span><span>企微服务</span><span>实施对接</span><span>会议专线</span></div>
+        </div>
+        <div class="chart-footnote">来源：预算测算表；图表规则：数字列使用 tabular-nums，Y轴刻度 3–5 档，禁止垂直网格线。</div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">DataViz 02 / dv-line</div><h1 class="t-h1">折线图：时间趋势与连续变化</h1></div>
+        <div class="t-note">适用：趋势、增长率、连续时间序列 · ≤12点 · ≤3系列 · 关键点可注释</div>
+    </header>
+    <div class="chart-frame">
+        <div class="chart-head">
+            <div><h2 class="chart-title">AI 工具覆盖率在规模推广阶段出现明显加速</h2><div class="chart-subtitle">折线图只用于有序时间或连续变量，不用于无序类别；关键拐点必须用注释解释。</div></div>
+            <div class="chart-legend"><span class="legend-item"><i class="legend-swatch"></i>覆盖率</span></div>
+        </div>
+        <div class="chart-body">
+            <div class="chart-y-axis"><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0%</span></div>
+            <div class="chart-plot">
+                <div class="chart-grid" style="bottom:25%;"></div><div class="chart-grid" style="bottom:50%;"></div><div class="chart-grid" style="bottom:75%;"></div>
+                <svg class="line-svg" viewBox="0 0 900 300" preserveAspectRatio="none">
+                    <path class="line-path" d="M30 250 C120 235, 160 220, 220 205 C310 175, 350 160, 420 138 C520 105, 610 75, 700 52 C780 34, 830 25, 870 18"/>
+                    <circle class="line-dot" cx="30" cy="250" r="5"/><circle class="line-dot" cx="220" cy="205" r="5"/><circle class="line-dot" cx="420" cy="138" r="5"/><circle class="line-dot" cx="700" cy="52" r="5"/><circle class="line-dot" cx="870" cy="18" r="5"/>
+                    <text class="line-label" x="682" y="38">68%</text><text class="line-label" x="838" y="18">76%</text>
+                </svg>
+                <div class="chart-annotation" style="right: 120px; top: 54px;">规模推广后覆盖率明显提升</div>
+            </div>
+            <div></div><div class="chart-x-axis"><span>Q1</span><span>Q2</span><span>Q3</span><span>Q4</span><span>Q1+1</span></div>
+        </div>
+        <div class="chart-footnote">注：百分比标签使用整数，不使用 0.76 这类小数表达；最多保留两个注释框。</div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">DataViz 03 / dv-combo</div><h1 class="t-h1">折线柱状图：规模与效率的双指标表达</h1></div>
+        <div class="t-note">适用：金额+增长率、规模+渗透率 · 建议柱状用左轴，折线用右轴</div>
+    </header>
+    <div class="chart-frame">
+        <div class="chart-head">
+            <div><h2 class="chart-title">覆盖人数扩大时，人均成本同步下降</h2><div class="chart-subtitle">组合图必须明确双轴单位，避免用两个不同量纲制造误导性相关。</div></div>
+            <div class="chart-legend"><span class="legend-item"><i class="legend-swatch"></i>覆盖人数</span><span class="legend-item"><i class="legend-line"></i>人均成本</span></div>
+        </div>
+        <div class="chart-body">
+            <div class="chart-y-axis"><span>8k</span><span>6k</span><span>4k</span><span>2k</span><span>0</span></div>
+            <div class="chart-plot">
+                <div class="chart-grid" style="bottom:25%;"></div><div class="chart-grid" style="bottom:50%;"></div><div class="chart-grid" style="bottom:75%;"></div>
+                <svg class="line-svg" viewBox="0 0 900 300" preserveAspectRatio="none">
+                    <rect class="combo-bar" x="70" y="210" width="70" height="90"/><rect class="combo-bar" x="250" y="160" width="70" height="140"/><rect class="combo-bar" x="430" y="105" width="70" height="195"/><rect class="combo-bar-strong" x="610" y="30" width="70" height="270"/>
+                    <path class="line-path success" d="M105 90 C220 110, 280 132, 285 140 C390 163, 450 177, 465 190 C570 210, 640 224, 645 232"/>
+                    <circle class="line-dot success" cx="105" cy="90" r="5"/><circle class="line-dot success" cx="285" cy="140" r="5"/><circle class="line-dot success" cx="465" cy="190" r="5"/><circle class="line-dot success" cx="645" cy="232" r="5"/>
+                    <text class="line-label" x="620" y="220">-31%</text>
+                </svg>
+            </div>
+            <div></div><div class="chart-x-axis"><span>试点</span><span>扩展</span><span>推广</span><span>规模化</span></div>
+        </div>
+        <div class="chart-footnote">规则：组合图默认最多 1 条折线；若双轴必须在图例或单位区说明两个量纲。</div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">DataViz 04 / dv-pie</div><h1 class="t-h1">饼图：单一时点的构成占比</h1></div>
+        <div class="t-note">适用：构成、份额、预算占比 · ≤5片 · 标签外置 · 不比较多个饼图细微差异</div>
+    </header>
+    <div class="chart-frame">
+        <div class="chart-head"><div><h2 class="chart-title">预算构成以软件订阅和安全服务为主</h2><div class="chart-subtitle">饼图只用于“部分之和等于整体”的场景；超过5片时应合并为“其他”。</div></div><div class="chart-unit">合计：379 万元</div></div>
+        <div class="pie-layout">
+            <div class="pie-chart"></div>
+            <div class="pie-legend">
+                <div class="pie-legend-row"><span class="pie-dot"></span><span>飞书企业版</span><span class="pie-value">42%</span></div>
+                <div class="pie-legend-row"><span class="pie-dot success"></span><span>企微安全服务</span><span class="pie-value">26%</span></div>
+                <div class="pie-legend-row"><span class="pie-dot warning"></span><span>系统实施对接</span><span class="pie-value">16%</span></div>
+                <div class="pie-legend-row"><span class="pie-dot muted"></span><span>其他</span><span class="pie-value">16%</span></div>
+            </div>
+        </div>
+        <div class="chart-footnote">规则：饼图不显示坐标轴；标签默认外置，避免扇区内文字挤压。</div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+<main class="slide">
+    <header class="slide-head">
+        <div><div class="sa-note">DataViz 05 / dv-donut</div><h1 class="t-h1">环形图：构成占比与中心指标</h1></div>
+        <div class="t-note">适用：预算构成、用户结构、渠道占比 · 中心文本≤2行 · 片数≤5</div>
+    </header>
+    <div class="chart-frame">
+        <div class="chart-head"><div><h2 class="chart-title">高价值场景占比已超过四成，但规模化仍需组织机制支撑</h2><div class="chart-subtitle">环形图比饼图更适合承载“总数/核心指标”，但中心区域不得放长句。</div></div><div class="chart-unit">场景数：47 个</div></div>
+        <div class="pie-layout">
+            <div class="pie-chart donut-chart"><div class="donut-center"><div class="donut-center-value">47</div><div class="donut-center-label">AI场景总数</div></div></div>
+            <div class="pie-legend">
+                <div class="pie-legend-row"><span class="pie-dot"></span><span>高价值高就绪</span><span class="pie-value">42%</span></div>
+                <div class="pie-legend-row"><span class="pie-dot success"></span><span>高价值低就绪</span><span class="pie-value">26%</span></div>
+                <div class="pie-legend-row"><span class="pie-dot warning"></span><span>低价值高就绪</span><span class="pie-value">16%</span></div>
+                <div class="pie-legend-row"><span class="pie-dot muted"></span><span>暂缓探索</span><span class="pie-value">16%</span></div>
+            </div>
+        </div>
+        <div class="chart-footnote">规则：环形内径建议 45%–60%；中心指标使用数字字体，单位小一号。</div>
+    </div>
+
+    <footer class="slide-footer">
+        <div class="slide-footer-left"><span>保密级别</span><span>C2-Confidential</span></div>
+        <div class="slide-footer-center">{{page}}</div>
+        <div class="slide-footer-logo">上汽大众<small>SAIC VOLKSWAGEN</small></div>
+    </footer>
+</main>
+
+</body>
+</html>

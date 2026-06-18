@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "run_context",
+  "type": "object",
+  "required": ["schema_version", "run_id", "input", "company_id", "output_mode"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "run_id": {"type": "string"},
+    "input": {"type": "object"},
+    "company_id": {"type": "string"},
+    "output_mode": {"type": "string", "enum": ["beautiful_html", "practical_pptx"]},
+    "created_at": {"type": "string"}
+    ,"template_selection": {"type": "object"}
+  }
+}

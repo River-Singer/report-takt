@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "slots": [
+    {
+      "slot_id": "swiss-hero-21x9",
+      "aspect_ratio": "21:9",
+      "fit": "cover",
+      "allowed_layouts": [
+        "SW22"
+      ]
+    },
+    {
+      "slot_id": "swiss-evidence-16x10",
+      "aspect_ratio": "16:10",
+      "fit": "contain",
+      "allowed_layouts": [
+        "SW17",
+        "SW22"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "company_ir",
+  "type": "object",
+  "required": ["schema_version", "company", "chrome_policy"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "company": {
+      "type": "object",
+      "required": ["company_id", "company_cn", "company_en", "chrome_lock"],
+      "properties": {
+        "company_id": {"type": "string"},
+        "company_cn": {"type": "string"},
+        "company_en": {"type": "string"},
+        "chrome_lock": {"type": "boolean"}
+      }
+    },
+    "chrome_policy": {"type": "object"}
+  }
+}

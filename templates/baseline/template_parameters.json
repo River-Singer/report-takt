@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "template_id": "baseline_default",
+  "source": "templates/baseline/baseline_ppt_design_system.html",
+  "canvas_px": {"w": 1280, "h": 720},
+  "pptx_inches": {"w": 13.333333, "h": 7.5, "px_per_in": 96},
+  "colors": {
+    "primary": "#2563eb",
+    "primary_dark": "#1e3a8a",
+    "primary_light": "#dbeafe",
+    "success": "#059669",
+    "warning": "#f5a623",
+    "error": "#dc2626",
+    "ink": "#0f172a",
+    "muted": "#475569",
+    "text_muted": "#94a3b8",
+    "soft": "#f8fafc",
+    "border": "#cbd5e1",
+    "border_light": "#e2e8f0",
+    "canvas": "#e2e8f0",
+    "slide": "#ffffff",
+    "logo": "#777777"
+  },
+  "typography": {
+    "font_sans": "-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif",
+    "font_num": "Inter, sans-serif",
+    "h1_px": 36,
+    "h2_px": 20,
+    "h3_px": 16,
+    "body_px": 14,
+    "note_px": 12,
+    "footer_px": 10,
+    "min_body_px": 12,
+    "line_height_body": 1.6,
+    "line_height_note": 1.5
+  },
+  "spacing_px": {
+    "space_1": 4,
+    "space_2": 8,
+    "space_3": 12,
+    "space_4": 16,
+    "space_6": 24,
+    "space_8": 32,
+    "space_12": 48,
+    "min_gap": 8
+  },
+  "radius_px": {
+    "sm": 4,
+    "md": 8,
+    "lg": 12
+  },
+  "chrome": {
+    "header_height_px": 176,
+    "footer_height_px": 42,
+    "footer_divider_y_px": 676,
+    "footer_divider": {"width_px": 1, "color": "#9ca3af", "dash": "solid"},
+    "footer_text_color": "#2563eb",
+    "footer_logo_color": "#777777",
+    "company_lock": true
+  },
+  "content_safe_area_px": {"x": 56, "y": 184, "w": 1168, "h": 482},
+  "title_header": {
+    "eyebrow": {"x": 56, "y": 48, "w": 560, "h": 18, "font_px": 12, "color": "#2563eb", "bold": true},
+    "main": {"x": 56, "y": 76, "w": 1168, "h": 44, "font_px": 36, "color": "#0f172a", "bold": true, "max_lines": 2},
+    "note": {"x": 824, "y": 132, "w": 400, "h": 18, "font_px": 12, "color": "#94a3b8", "align": "right"},
+    "divider": {"x": 56, "y": 160, "w": 1168, "width_px": 2, "color": "#0f172a", "dash": "solid"}
+  },
+  "component_rules": {
+    "card_radius_px": 8,
+    "panel_radius_px": 8,
+    "rule_bar_height_px": 4,
+    "max_title_lines": 2,
+    "blue_emphasis_max_ratio": 0.35
+  },
+  "registered_layouts": [
+    {"layout_id": "E01-COVER", "name": "企业封面", "page_roles": ["cover", "section_cover"], "components": ["title", "summary", "meta"]},
+    {"layout_id": "E02-AGENDA", "name": "目录页", "page_roles": ["agenda"], "components": ["numbered-list"]},
+    {"layout_id": "E03-EXEC-SUMMARY", "name": "管理层摘要", "page_roles": ["summary"], "components": ["summary-card", "metric"]},
+    {"layout_id": "E04-CONTEXT-FACTS", "name": "背景与事实", "page_roles": ["context"], "components": ["source-band", "fact-card"]},
+    {"layout_id": "E05-FIVE-CARDS", "name": "五卡并列", "page_roles": ["challenge", "portfolio"], "components": ["sa-list", "domain-card"]},
+    {"layout_id": "E06-METHOD-PATH", "name": "方法到落地路径", "page_roles": ["method", "implementation"], "components": ["source-band", "checklist", "dv-arrow", "sa-matrix", "conclusion-bar"]},
+    {"layout_id": "E07-DECISION-MATRIX", "name": "决策矩阵", "page_roles": ["decision"], "components": ["sa-matrix", "callout"]},
+    {"layout_id": "E08-BUDGET-BAR", "name": "预算柱状图", "page_roles": ["dataviz", "budget"], "components": ["dv-bar", "insight-panel", "source-note"]},
+    {"layout_id": "E09-DONUT-KPI", "name": "构成占比", "page_roles": ["dataviz", "composition"], "components": ["dv-donut", "legend"]},
+    {"layout_id": "E10-TIMELINE", "name": "路线图", "page_roles": ["roadmap"], "components": ["sa-timeline"]},
+    {"layout_id": "E11-ORG-GOVERNANCE", "name": "组织机制", "page_roles": ["governance"], "components": ["sa-hierarchy", "role-card"]},
+    {"layout_id": "E12-PROCESS", "name": "流程嵌入", "page_roles": ["process"], "components": ["sa-process", "connector"]},
+    {"layout_id": "E13-ARCHITECTURE", "name": "系统架构", "page_roles": ["architecture"], "components": ["sa-relation", "layered-block"]},
+    {"layout_id": "E14-RISK-CONTROL", "name": "风险与管控", "page_roles": ["risk"], "components": ["risk-table", "callout"]},
+    {"layout_id": "E15-IMAGE-EVIDENCE", "name": "图片证据", "page_roles": ["evidence", "image"], "components": ["image-frame", "caption", "source-note"]},
+    {"layout_id": "E16-APPENDIX-TABLE", "name": "附录表格", "page_roles": ["appendix"], "components": ["sa-table"]}
+  ],
+  "image_slots": [
+    {"slot_id": "img-hero-21x9", "aspect_ratio": "21:9", "fit": "cover", "allowed_layouts": ["E01-COVER", "E15-IMAGE-EVIDENCE"]},
+    {"slot_id": "img-evidence-16x10", "aspect_ratio": "16:10", "fit": "contain", "allowed_layouts": ["E15-IMAGE-EVIDENCE", "E13-ARCHITECTURE"]},
+    {"slot_id": "img-card-4x3", "aspect_ratio": "4:3", "fit": "cover", "allowed_layouts": ["E05-FIVE-CARDS", "E03-EXEC-SUMMARY"]},
+    {"slot_id": "img-icon-1x1", "aspect_ratio": "1:1", "fit": "contain", "allowed_layouts": ["E03-EXEC-SUMMARY", "E05-FIVE-CARDS"]},
+    {"slot_id": "img-process-3x2", "aspect_ratio": "3:2", "fit": "contain", "allowed_layouts": ["E06-METHOD-PATH", "E12-PROCESS", "E13-ARCHITECTURE"]}
+  ],
+  "layout_lock": {
+    "data_layout_required": true,
+    "data_image_slot_required_for_images": true,
+    "body_canvas": "pure_white",
+    "forbid_unregistered_layouts": true,
+    "forbid_reference_company_chrome": true,
+    "forbid_svg_text_in_production": true,
+    "codex_image_generation_allowed": true
+  },
+  "quality_gate": {
+    "p0_blocks_component_assembly": true,
+    "severity_levels": ["P0", "P1", "P2"],
+    "validator": "skills/ppt-json-authoring/scripts/validate_baseline_html.py"
+  },
+  "dataviz": {
+    "horizontal_gridline": {"width_px": 1, "color": "#e2e8f0", "dash": "dash"},
+    "vertical_gridline_default": "hidden",
+    "axis_line": {"width_px": 1, "color": "#cbd5e1", "dash": "solid"},
+    "dv_bar": {"max_categories": 8, "gridline_count": 3, "label_font_px": 12, "value_font_px": 13},
+    "dv_donut": {"slice_min": 2, "slice_max": 5}
+  },
+  "pptx_constraints": {
+    "practical_pptx_forbidden": ["full_slide_image"],
+    "preferred_mapping": ["native_text_box", "native_shape", "native_connector", "native_table", "native_chart_or_editable_shape_chart"]
+  }
+}

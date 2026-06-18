@@ -1,0 +1,16 @@
+provider: aihubmix
+base_url: ${AIHUBMIX_BASE_URL}
+api_key_env: AIHUBMIX_API_KEY
+
+profiles:
+  test:
+    text_model: qwen3.6-plus
+    vision_model: qwen3.6-plus
+    repair_model: qwen3.6-plus
+    temperature: 0.2
+    max_tokens: 4096
+  final:
+    text_model: gpt-5.5
+    vision_model: gpt-5.5
+    temperature: 0.1
+    max_tokens: 8192

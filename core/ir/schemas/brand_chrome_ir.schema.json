@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "brand_chrome_ir",
+  "type": "object",
+  "required": ["schema_version", "company_id", "canvas_px", "content_safe_area_px", "footer"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "company_id": {"type": "string"},
+    "canvas_px": {"type": "object"},
+    "content_safe_area_px": {"type": "object"},
+    "header": {"type": "object"},
+    "footer": {"type": "object"}
+  }
+}

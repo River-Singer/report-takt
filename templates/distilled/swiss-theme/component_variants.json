@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "card": {
+    "radius_px": 0,
+    "shadow": "none",
+    "line_width_px": 1
+  },
+  "connector": {
+    "width_px": 1,
+    "color_token": "ink"
+  },
+  "chart": {
+    "gridline": "1px dashed",
+    "max_accent_series": 1
+  }
+}

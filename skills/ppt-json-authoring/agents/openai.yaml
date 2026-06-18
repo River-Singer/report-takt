@@ -1,0 +1,4 @@
+interface:
+  display_name: "企业 PPT JSON 生成"
+  short_description: "模板锁定的企业汇报生成"
+  default_prompt: "使用本 skill 将业务材料生成可检查的 final_deck_json，保留中间产物，默认交付 HTML；可先蒸馏参考模板并映射回企业白底模板，需要时再导出 PPTX/PDF，并可在 Codex 中生成内容区配图。"

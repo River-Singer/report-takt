@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "component_ir",
+  "type": "object",
+  "required": ["schema_version", "slides"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "deck_id": {"type": "string"},
+    "slides": {"type": "array"}
+  }
+}

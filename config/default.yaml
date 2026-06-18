@@ -1,0 +1,15 @@
+app:
+  name: ai-ppt-generator
+  default_company_id: saic_volkswagen
+  default_output_mode: practical_pptx
+  baseline_template: templates/baseline/baseline_ppt_design_system.html
+
+layout:
+  canvas_px:
+    w: 1280
+    h: 720
+  min_gap_px: 8
+  min_font_px: 12
+  content_fill_ratio:
+    min: 0.45
+    max: 0.82

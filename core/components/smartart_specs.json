@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "smartart": {
+    "sa-list": {"max_items": 10, "max_columns": 5, "fallback": ["reduce_columns", "split_slide"]},
+    "sa-process": {"max_steps": 5, "fallback": ["two_row_process", "timeline", "split_slide"]},
+    "sa-table": {"max_rows": 6, "max_columns": 5, "fallback": ["split_table"]},
+    "sa-matrix": {"rows": 2, "cols": 2, "fallback": ["table"]},
+    "sa-pyramid": {"max_tiers": 4, "fallback": ["stacked_bar", "list"]}
+  }
+}

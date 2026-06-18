@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "company": {
+    "company_id": "saic_volkswagen",
+    "company_cn": "上汽大众",
+    "company_en": "SAIC VOLKSWAGEN",
+    "classification_label": "保密级别",
+    "confidentiality_text": "C2-Confidential",
+    "logo_asset_id": "asset:company_logo_primary",
+    "logo_policy": "provided_asset_or_text_fallback",
+    "chrome_lock": true,
+    "allow_reference_chrome": false
+  },
+  "chrome_policy": {
+    "lock_header": true,
+    "lock_footer": true,
+    "lock_logo": true,
+    "lock_page_number": true,
+    "lock_confidentiality": true,
+    "style_source_may_influence_content_area_only": true
+  }
+}
