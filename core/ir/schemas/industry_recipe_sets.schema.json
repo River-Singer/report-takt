@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "industry_recipe_sets",
+  "type": "object",
+  "required": ["schema_version", "industries"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "industries": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "industry_id",
+          "name",
+          "preferred_patterns",
+          "benchmark_semantics"
+        ],
+        "properties": {
+          "industry_id": {"type": "string"},
+          "name": {"type": "string"},
+          "preferred_patterns": {
+            "type": "array",
+            "minItems": 3,
+            "items": {"type": "string"}
+          },
+          "benchmark_semantics": {
+            "type": "array",
+            "minItems": 3,
+            "items": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "page_quality_report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "passed",
+    "decision",
+    "rerun_required",
+    "pages"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"type": "string"},
+    "passed": {"type": "boolean"},
+    "decision": {
+      "type": "string",
+      "enum": ["approve", "regenerate_required", "human_review_required"]
+    },
+    "rerun_required": {"type": "boolean"},
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "role",
+          "slide_id",
+          "passed",
+          "decision",
+          "hard_failures",
+          "scores",
+          "text_vs_visual_assessment",
+          "title_quality_assessment",
+          "visual_metrics",
+          "asset_checks",
+          "number_checks",
+          "checked_rules",
+          "approved_for_render",
+          "approved_for_pptx_export"
+        ],
+        "properties": {
+          "schema_version": {"type": "string"},
+          "role": {"type": "string"},
+          "slide_id": {"type": "string"},
+          "passed": {"type": "boolean"},
+          "decision": {
+            "type": "string",
+            "enum": ["approve", "regenerate_required", "human_review_required"]
+          },
+          "hard_failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "failure_type",
+                "slide_id",
+                "message",
+                "repair_target",
+                "repair_parameters"
+              ],
+              "properties": {
+                "failure_type": {"type": "string"},
+                "slide_id": {"type": "string"},
+                "message": {"type": "string"},
+                "repair_target": {"type": "string"},
+                "repair_parameters": {"type": "object"}
+              }
+            }
+          },
+          "scores": {"type": "object"},
+          "text_vs_visual_assessment": {"type": "object"},
+          "title_quality_assessment": {
+            "type": "object",
+            "required": [
+              "is_topic_only",
+              "is_assertion",
+              "has_decision_relevance",
+              "has_accent_segments",
+              "title_takeaway_duplicate"
+            ]
+          },
+          "visual_metrics": {
+            "type": "object",
+            "required": [
+              "visual_dominance_ratio",
+              "text_area_ratio",
+              "fill_ratio",
+              "effective_visual_density",
+              "text_congestion_score",
+              "has_main_visual",
+              "has_data_layer",
+              "has_relationship_layer",
+              "readability_passed"
+            ]
+          },
+          "asset_checks": {"type": "array"},
+          "number_checks": {"type": "array"},
+          "checked_rules": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "approved_for_render": {"type": "boolean"},
+          "approved_for_pptx_export": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

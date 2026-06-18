@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "repair_audit",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "max_repair_attempts",
+    "first_pass_issues",
+    "repair_actions_applied",
+    "second_pass_remaining_issues",
+    "artifact_hashes_before_after",
+    "attempts",
+    "final_decision",
+    "first_pass_report_hash",
+    "final_report_hash",
+    "final_deck_hash",
+    "final_layout_hash"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"type": "string"},
+    "max_repair_attempts": {"type": "integer", "minimum": 0},
+    "first_pass_issues": {"type": "array"},
+    "repair_actions_applied": {"type": "array"},
+    "second_pass_remaining_issues": {"type": "array"},
+    "artifact_hashes_before_after": {"type": "array"},
+    "attempts": {"type": "array"},
+    "final_decision": {
+      "type": "string",
+      "enum": ["approve", "human_review_required"]
+    },
+    "first_pass_report_hash": {"type": ["string", "null"]},
+    "final_report_hash": {"type": "string"},
+    "final_deck_hash": {"type": "string"},
+    "final_layout_hash": {"type": "string"}
+  }
+}

@@ -2,19 +2,170 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "slide_brief_ir",
   "type": "object",
-  "required": ["schema_version", "slide_id", "page_role", "message", "evidence_refs"],
+  "required": [
+    "schema_version",
+    "slide_id",
+    "page_role",
+    "message",
+    "evidence_refs",
+    "page_pattern",
+    "required_visual_layers",
+    "must_show_numbers",
+    "relationship_graph_required",
+    "visual_dominance_ratio_target",
+    "forbidden_degradation",
+    "min_non_chrome_components"
+  ],
+  "additionalProperties": true,
   "properties": {
     "schema_version": {"type": "string"},
     "slide_id": {"type": "string"},
     "page_role": {"type": "string"},
     "template_layout_id": {"type": "string"},
+    "recipe_id": {"type": "string"},
     "title": {"type": "string"},
     "message": {"type": "string"},
-    "evidence_refs": {"type": "array"},
-    "must_use_assets": {"type": "array"},
+    "semantic_primitives": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "page_pattern": {"type": ["string", "null"]},
+    "density_level": {"type": "string"},
+    "must_use_assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["asset_id"],
+        "properties": {
+          "asset_id": {"type": "string"},
+          "usage": {"type": "string"},
+          "annotation_needed": {"type": "boolean"},
+          "reason": {"type": "string"},
+          "asset_render_strategy": {
+            "type": "object",
+            "properties": {
+              "strategy": {
+                "type": "string",
+                "enum": [
+                  "use_as_is",
+                  "crop_annotate",
+                  "redraw_native",
+                  "split_detail",
+                  "appendix_thumbnail"
+                ]
+              },
+              "readability_risk": {
+                "type": "string",
+                "enum": ["low", "medium", "high"]
+              },
+              "annotation_required": {"type": "boolean"},
+              "redraw_required_if_unreadable": {"type": "boolean"}
+            }
+          },
+          "forbidden_degradation": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        }
+      }
+    },
+    "must_show_numbers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["number_id", "value", "display_as"],
+        "properties": {
+          "number_id": {"type": "string"},
+          "label": {"type": "string"},
+          "value": {"type": ["string", "number"]},
+          "unit": {"type": "string"},
+          "display_as": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "key_entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "entity_name",
+          "entity_type",
+          "visual_required",
+          "selected_strategy"
+        ],
+        "properties": {
+          "entity_id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "entity_type": {"type": "string"},
+          "is_key_entity": {"type": "boolean"},
+          "visual_required": {"type": "boolean"},
+          "selected_strategy": {"type": "string"},
+          "preferred_visual": {"type": "string"},
+          "matching_asset_ids": {"type": "array"}
+        }
+      }
+    },
+    "visual_asset_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "entity_name",
+          "required_role",
+          "strategy",
+          "fallback"
+        ],
+        "properties": {
+          "entity_id": {"type": "string"},
+          "entity_name": {"type": "string"},
+          "required_role": {"type": "string"},
+          "strategy": {"type": "string"},
+          "fallback": {"type": "string"}
+        }
+      }
+    },
+    "required_visual_layers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["layer_id", "layer_role", "required", "components"],
+        "properties": {
+          "layer_id": {"type": "string"},
+          "layer_role": {"type": "string"},
+          "purpose": {"type": "string"},
+          "preferred_zone": {"type": "string"},
+          "required": {"type": "boolean"},
+          "components": {"type": "array"}
+        }
+      }
+    },
+    "relationship_graph_required": {"type": "boolean"},
+    "data_viz_required": {"type": "boolean"},
+    "management_takeaway_required": {"type": "boolean"},
+    "visual_dominance_ratio_target": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "min_non_chrome_components": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "forbidden_degradation": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
     "image_slots": {"type": "array"},
     "recommended_components": {"type": "array"},
     "speaker_note_intent": {"type": "string"},
+    "source_speaker_notes": {"type": "array"},
     "split_candidate": {"type": "boolean"},
     "risks_or_missing_inputs": {"type": "array"}
   }

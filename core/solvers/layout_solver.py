@@ -138,8 +138,14 @@ def image_element(
     src: str,
     source_path: str | None = None,
     fit: str = "cover",
+    asset_id: str | None = None,
+    asset_role: str | None = None,
+    required_annotations: list[str] | None = None,
+    asset_render_strategy: dict[str, Any] | None = None,
+    original_pixel_width: int | None = None,
+    original_pixel_height: int | None = None,
 ) -> dict[str, Any]:
-    return {
+    element = {
         "element_id": element_id,
         "type": "image",
         "x": x,
@@ -152,6 +158,19 @@ def image_element(
         "is_chrome": False,
         "is_decoration": False,
     }
+    if asset_id:
+        element["asset_id"] = asset_id
+    if asset_role:
+        element["asset_role"] = asset_role
+    if required_annotations:
+        element["required_annotations"] = required_annotations
+    if asset_render_strategy:
+        element["asset_render_strategy"] = asset_render_strategy
+    if original_pixel_width:
+        element["original_pixel_width"] = original_pixel_width
+    if original_pixel_height:
+        element["original_pixel_height"] = original_pixel_height
+    return element
 
 
 def _component(slide_ir: dict[str, Any], component_type: str) -> dict[str, Any]:
@@ -233,7 +252,7 @@ def _swiss_head_elements(
         text_element(
             "title-eyebrow",
             eyebrow_box["x"], eyebrow_box["y"], eyebrow_box["w"], eyebrow_box["h"],
-            layout_id, 12, primary, True, font_face=font,
+            "MANAGEMENT BRIEF", 12, primary, True, font_face=font,
         ),
         text_element(
             "title-main",
@@ -243,7 +262,7 @@ def _swiss_head_elements(
         text_element(
             "title-note",
             note_box["x"], note_box["y"], note_box["w"], note_box["h"],
-            short_layout_id, 12, muted, True, note_box.get("align", "right"), font_face=font,
+            "DECISION SUPPORT", 12, muted, True, note_box.get("align", "right"), font_face=font,
         ),
         line_element(
             "title-divider",
@@ -254,7 +273,973 @@ def _swiss_head_elements(
     for element in elements:
         element["metric_exempt"] = True
         element["safe_area_exempt"] = True
+        if element["element_id"] == "title-main":
+            element["style"]["line_height"] = 1.2
     return elements
+
+
+def _component_content(component: dict[str, Any]) -> dict[str, Any]:
+    content = component.get("content")
+    return content if isinstance(content, dict) else component
+
+
+def _render_badge_row(
+    elements: list[dict[str, Any]],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    items = _component_content(component).get("items", [])
+    if not isinstance(items, list):
+        return
+    gap = 10
+    badge_w = max(92, min(150, (w - gap * max(0, len(items) - 1)) // max(1, len(items))))
+    for index, item in enumerate(items[:7], start=1):
+        bx = x + (index - 1) * (badge_w + gap)
+        elements.append(
+            shape_element(
+                f"{prefix}-badge-bg-{index}",
+                bx,
+                y,
+                badge_w,
+                h,
+                colors.get("surface", "#f8fafc"),
+                colors.get("border", "#cbd5e1"),
+                0,
+            )
+        )
+        elements.append(
+            text_element(
+                f"{prefix}-badge-{index}",
+                bx + 8,
+                y + 7,
+                badge_w - 16,
+                max(16, h - 12),
+                str(item),
+                12,
+                colors.get("ink", "#0f172a"),
+                True,
+                "center",
+            )
+        )
+
+
+def _asset_ref(
+    slide_ir: dict[str, Any],
+    asset_id: str | None,
+) -> dict[str, Any] | None:
+    for asset in slide_ir.get("visual_asset_refs", []):
+        if asset_id and asset.get("asset_id") != asset_id:
+            continue
+        if asset.get("status") == "completed" and (
+            asset.get("delivery_path") or asset.get("resolved_path")
+        ):
+            return asset
+    return None
+
+
+def _render_image_panel(
+    elements: list[dict[str, Any]],
+    slide_ir: dict[str, Any],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    content = _component_content(component)
+    asset = _asset_ref(slide_ir, content.get("asset_id"))
+    elements.append(
+        shape_element(
+            f"{prefix}-frame",
+            x,
+            y,
+            w,
+            h,
+            "#ffffff",
+            colors.get("border", "#cbd5e1"),
+            0,
+        )
+    )
+    if asset:
+        strategy = asset.get("asset_render_strategy", {})
+        if not isinstance(strategy, dict):
+            strategy = {}
+        annotation_required = bool(
+            strategy.get("annotation_required")
+            or asset.get("required_annotations")
+        )
+        annotation_h = (
+            46 if annotation_required and h >= 240 else 0
+        )
+        image_h = max(80, h - 16 - annotation_h)
+        elements.append(
+            image_element(
+                f"{prefix}-image",
+                x + 8,
+                y + 8,
+                w - 16,
+                image_h,
+                src=asset.get("delivery_path") or asset["resolved_path"],
+                source_path=asset["resolved_path"],
+                fit=(
+                    "cover"
+                    if strategy.get("strategy") == "crop_annotate"
+                    else content.get("fit")
+                    or asset.get("fit", "contain")
+                ),
+                asset_id=asset.get("asset_id"),
+                asset_role=asset.get("recommended_role"),
+                required_annotations=asset.get(
+                    "required_annotations", []
+                ),
+                asset_render_strategy=strategy,
+                original_pixel_width=int(
+                    asset.get("pixel_width", 0) or 0
+                ),
+                original_pixel_height=int(
+                    asset.get("pixel_height", 0) or 0
+                ),
+            )
+        )
+        if annotation_required:
+            annotation_y = y + 8 + image_h
+            elements.append(
+                shape_element(
+                    f"{prefix}-annotation-bg",
+                    x + 8,
+                    annotation_y,
+                    w - 16,
+                    annotation_h,
+                    colors.get("surface", "#f8fafc"),
+                    colors.get("border", "#cbd5e1"),
+                    0,
+                )
+            )
+            annotation = text_element(
+                f"{prefix}-annotation-text",
+                x + 20,
+                annotation_y + 10,
+                w - 40,
+                annotation_h - 16,
+                "重点标注｜保留原始证据，突出与本页判断直接相关的信息",
+                12,
+                colors.get("body", "#475569"),
+                True,
+            )
+            annotation["asset_id"] = asset.get("asset_id")
+            elements.append(annotation)
+    else:
+        elements.append(
+            text_element(
+                f"{prefix}-missing",
+                x + 24,
+                y + h // 2 - 16,
+                w - 48,
+                32,
+                "MAIN EVIDENCE ASSET MISSING",
+                16,
+                colors.get("muted", "#64748b"),
+                True,
+                "center",
+            )
+        )
+
+
+def _render_metric_grid(
+    elements: list[dict[str, Any]],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    metrics = _component_content(component).get("metrics", [])
+    if not isinstance(metrics, list) or not metrics:
+        return
+    variant = str(component.get("variant", "dashboard-tile"))
+    cols = 3 if len(metrics) >= 3 else len(metrics)
+    rows = (len(metrics) + cols - 1) // cols
+    gap = 8
+    card_w = (w - gap * (cols - 1)) // cols
+    card_h = (h - gap * (rows - 1)) // rows
+    for index, metric in enumerate(metrics[:6], start=1):
+        row, col = divmod(index - 1, cols)
+        mx = x + col * (card_w + gap)
+        my = y + row * (card_h + gap)
+        label = str(metric.get("label", "")) if isinstance(metric, dict) else ""
+        value = str(metric.get("value", metric)) if isinstance(metric, dict) else str(metric)
+        elements.append(
+            shape_element(
+                f"{prefix}-metric-bg-{index}",
+                mx,
+                my,
+                card_w,
+                card_h,
+                (
+                    "#eef4ff"
+                    if variant == "soft-blue-card"
+                    else colors.get("surface", "#f8fafc")
+                ),
+                (
+                    colors.get("primary", "#2563eb")
+                    if variant == "icon-metric-card"
+                    else colors.get("border", "#cbd5e1")
+                ),
+                0,
+            )
+        )
+        elements.append(
+            text_element(
+                f"{prefix}-metric-value-{index}",
+                mx + 12,
+                my + 16,
+                card_w - 24,
+                34,
+                value,
+                24,
+                colors.get("primary", "#2563eb"),
+                True,
+                "center",
+            )
+        )
+        elements.append(
+            text_element(
+                f"{prefix}-metric-label-{index}",
+                mx + 10,
+                my + card_h - 32,
+                card_w - 20,
+                20,
+                label,
+                12,
+                colors.get("body", "#475569"),
+                False,
+                "center",
+            )
+        )
+
+
+def _render_insight_cards(
+    elements: list[dict[str, Any]],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    content = _component_content(component)
+    items = content.get("items", [])
+    if not isinstance(items, list):
+        items = []
+    count = max(1, min(4, len(items)))
+    variant = str(component.get("variant", "left-blue-rule"))
+    gap = 10
+    card_h = (h - gap * (count - 1)) // count
+    for index, item in enumerate(items[:count], start=1):
+        cy = y + (index - 1) * (card_h + gap)
+        text = (
+            f"{item.get('title', '')}：{item.get('body', '')}"
+            if isinstance(item, dict)
+            else str(item)
+        )
+        elements.append(
+            shape_element(
+                f"{prefix}-insight-bg-{index}",
+                x,
+                cy,
+                w,
+                card_h,
+                (
+                    "#fff4f2"
+                    if variant == "risk-warning-card"
+                    else "#eef4ff"
+                    if variant in {
+                        "recommendation-card",
+                        "soft-callout-card",
+                    }
+                    else "#ffffff"
+                ),
+                (
+                    "#dc2626"
+                    if variant == "risk-warning-card"
+                    else colors.get("primary", "#2563eb")
+                    if variant == "recommendation-card"
+                    else colors.get("border", "#cbd5e1")
+                ),
+                0,
+            )
+        )
+        if variant in {
+            "left-blue-rule",
+            "risk-warning-card",
+            "recommendation-card",
+        }:
+            rule_color = (
+                "#dc2626"
+                if variant == "risk-warning-card"
+                else colors.get("primary", "#2563eb")
+            )
+            elements.append(
+                shape_element(
+                    f"{prefix}-insight-rule-{index}",
+                    x,
+                    cy,
+                    5,
+                    card_h,
+                    rule_color,
+                    rule_color,
+                    0,
+                )
+            )
+        elements.append(
+            text_element(
+                f"{prefix}-insight-{index}",
+                x + 18,
+                cy + 14,
+                w - 32,
+                max(28, card_h - 24),
+                text,
+                13,
+                colors.get("body", "#475569"),
+                index == 1,
+            )
+        )
+
+
+def _render_takeaway(
+    elements: list[dict[str, Any]],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    text = str(_component_content(component).get("text", ""))
+    variant = str(component.get("variant", "decision-strip"))
+    elements.append(
+        shape_element(
+            f"{prefix}-bg",
+            x,
+            y,
+            w,
+            h,
+            (
+                "#eef4ff"
+                if variant == "decision-strip"
+                else colors.get("surface", "#f8fafc")
+            ),
+            colors.get("primary", "#2563eb"),
+            0,
+        )
+    )
+    elements.append(
+        shape_element(
+            f"{prefix}-rule",
+            x,
+            y,
+            8,
+            h,
+            colors.get("primary", "#2563eb"),
+            colors.get("primary", "#2563eb"),
+            0,
+        )
+    )
+    elements.append(
+        text_element(
+            f"{prefix}-text",
+            x + 24,
+            y + 13,
+            w - 48,
+            h - 20,
+            text,
+            16,
+            colors.get("ink", "#0f172a"),
+            True,
+        )
+    )
+
+
+def _render_matrix(
+    elements: list[dict[str, Any]],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    cells = _component_content(component).get("cells", [])
+    if not isinstance(cells, list) or not cells:
+        return
+    cols = 3 if len(cells) > 4 else 2
+    rows = (len(cells) + cols - 1) // cols
+    gap = 12
+    card_w = (w - gap * (cols - 1)) // cols
+    card_h = (h - gap * (rows - 1)) // rows
+    for index, cell in enumerate(cells[:6], start=1):
+        row, col = divmod(index - 1, cols)
+        cx = x + col * (card_w + gap)
+        cy = y + row * (card_h + gap)
+        title = str(cell.get("title", f"要点 {index}"))
+        body = str(cell.get("body", ""))
+        recommended = any(
+            term in f"{title}{body}" for term in ("推荐", "3,000", "融合")
+        )
+        border = (
+            colors.get("primary", "#2563eb")
+            if recommended
+            else colors.get("border", "#cbd5e1")
+        )
+        elements.append(
+            shape_element(
+                f"{prefix}-cell-bg-{index}",
+                cx,
+                cy,
+                card_w,
+                card_h,
+                "#ffffff",
+                border,
+                0,
+            )
+        )
+        elements.append(
+            text_element(
+                f"{prefix}-cell-title-{index}",
+                cx + 18,
+                cy + 18,
+                card_w - 36,
+                26,
+                title,
+                17,
+                (
+                    colors.get("primary", "#2563eb")
+                    if recommended
+                    else colors.get("ink", "#0f172a")
+                ),
+                True,
+            )
+        )
+        elements.append(
+            text_element(
+                f"{prefix}-cell-body-{index}",
+                cx + 18,
+                cy + 56,
+                card_w - 36,
+                max(36, card_h - 72),
+                body,
+                13,
+                colors.get("body", "#475569"),
+            )
+        )
+
+
+def _render_relation_map(
+    elements: list[dict[str, Any]],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    nodes = _component_content(component).get("nodes", [])
+    if not isinstance(nodes, list) or not nodes:
+        return
+    if component.get("variant") == "expanded-visual":
+        elements.append(
+            shape_element(
+                f"{prefix}-panel",
+                x,
+                y,
+                w,
+                h,
+                colors.get("surface", "#f8fafc"),
+                colors.get("border", "#cbd5e1"),
+                0,
+            )
+        )
+    if h < 240:
+        count = min(4, len(nodes))
+        gap = 12
+        node_w = (w - gap * (count - 1)) // count
+        node_h = min(84, h - 36)
+        node_y = y + (h - node_h) // 2
+        for index, node in enumerate(nodes[:count], start=1):
+            nx = x + (index - 1) * (node_w + gap)
+            if index > 1:
+                elements.append(
+                    line_element(
+                        f"{prefix}-connector-{index - 1}",
+                        nx - gap + 2,
+                        node_y + node_h // 2,
+                        gap - 4,
+                        0,
+                        colors.get("primary", "#2563eb"),
+                        True,
+                        width=2,
+                    )
+                )
+            elements.append(
+                shape_element(
+                    f"{prefix}-node-{index}",
+                    nx,
+                    node_y,
+                    node_w,
+                    node_h,
+                    (
+                        colors.get("primary", "#2563eb")
+                        if index == 1
+                        else "#ffffff"
+                    ),
+                    colors.get("primary", "#2563eb"),
+                    0,
+                )
+            )
+            elements.append(
+                text_element(
+                    f"{prefix}-node-text-{index}",
+                    nx + 10,
+                    node_y + 20,
+                    node_w - 20,
+                    node_h - 32,
+                    str(node.get("label", "")),
+                    12,
+                    (
+                        "#ffffff"
+                        if index == 1
+                        else colors.get("ink", "#0f172a")
+                    ),
+                    True,
+                    "center",
+                )
+            )
+        return
+    center_x = x + w // 2
+    center_y = y + h // 2
+    center_w = min(180, w // 3)
+    center_h = 72
+    positions = [
+        (x + 18, y + 22),
+        (x + w - 198, y + 22),
+        (x + 18, y + h - 94),
+        (x + w - 198, y + h - 94),
+    ]
+    center_label = str(nodes[0].get("label", "核心"))
+    elements.append(
+        shape_element(
+            f"{prefix}-node-center",
+            center_x - center_w // 2,
+            center_y - center_h // 2,
+            center_w,
+            center_h,
+            colors.get("primary", "#2563eb"),
+            colors.get("primary", "#2563eb"),
+            0,
+        )
+    )
+    elements.append(
+        text_element(
+            f"{prefix}-node-center-text",
+            center_x - center_w // 2 + 12,
+            center_y - 16,
+            center_w - 24,
+            32,
+            center_label,
+            15,
+            "#ffffff",
+            True,
+            "center",
+        )
+    )
+    for index, node in enumerate(nodes[1:5], start=1):
+        nx, ny = positions[index - 1]
+        nw, nh = 180, 72
+        elements.append(
+            svg_path_element(
+                f"{prefix}-connector-{index}",
+                [(center_x, center_y), (nx + nw // 2, ny + nh // 2)],
+                colors.get("primary", "#2563eb"),
+                2,
+                "solid",
+                True,
+            )
+        )
+        elements.append(
+            shape_element(
+                f"{prefix}-node-{index}",
+                nx,
+                ny,
+                nw,
+                nh,
+                "#ffffff",
+                colors.get("border", "#cbd5e1"),
+                0,
+            )
+        )
+        elements.append(
+            text_element(
+                f"{prefix}-node-text-{index}",
+                nx + 12,
+                ny + 18,
+                nw - 24,
+                38,
+                str(node.get("label", "")),
+                13,
+                colors.get("ink", "#0f172a"),
+                True,
+                "center",
+            )
+        )
+
+
+def _render_process_lanes(
+    elements: list[dict[str, Any]],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    content = _component_content(component)
+    tracks = content.get("tracks", [])
+    milestones = content.get("milestones", [])
+    if component.get("variant") == "expanded-visual":
+        elements.append(
+            shape_element(
+                f"{prefix}-panel",
+                x,
+                y,
+                w,
+                h,
+                colors.get("surface", "#f8fafc"),
+                colors.get("border", "#cbd5e1"),
+                0,
+            )
+        )
+    lane_h = 108
+    for index, track in enumerate(tracks[:2], start=1):
+        ly = y + 28 + (index - 1) * 190
+        lane_color = (
+            colors.get("primary", "#2563eb") if index == 1 else "#12b8b0"
+        )
+        elements.append(
+            text_element(
+                f"{prefix}-lane-label-{index}",
+                x,
+                ly,
+                220,
+                28,
+                str(track.get("label", "")),
+                17,
+                lane_color,
+                True,
+            )
+        )
+        elements.append(
+            line_element(
+                f"{prefix}-lane-{index}",
+                x + 220,
+                ly + 14,
+                w - 240,
+                0,
+                lane_color,
+                True,
+                width=6,
+            )
+        )
+        items = track.get("items", [])
+        for item_index, item in enumerate(items[:3], start=1):
+            ix = x + 230 + (item_index - 1) * ((w - 260) // 3)
+            elements.append(
+                shape_element(
+                    f"{prefix}-lane-card-{index}-{item_index}",
+                    ix,
+                    ly + 38,
+                    (w - 290) // 3,
+                    lane_h,
+                    "#ffffff",
+                    lane_color,
+                    0,
+                )
+            )
+            elements.append(
+                text_element(
+                    f"{prefix}-lane-text-{index}-{item_index}",
+                    ix + 12,
+                    ly + 74,
+                    (w - 290) // 3 - 24,
+                    38,
+                    str(item),
+                    14,
+                    colors.get("ink", "#0f172a"),
+                    True,
+                    "center",
+                )
+            )
+    for index, milestone in enumerate(milestones[:3], start=1):
+        mx = x + 250 + (index - 1) * ((w - 300) // 3)
+        elements.append(
+            text_element(
+                f"{prefix}-milestone-{index}",
+                mx,
+                y + h // 2 - 10,
+                150,
+                24,
+                f"{index}  {milestone}",
+                12,
+                colors.get("body", "#475569"),
+                True,
+                "center",
+            )
+        )
+
+
+def _render_funnel(
+    elements: list[dict[str, Any]],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    metrics = _component_content(component).get("metrics", [])
+    if not isinstance(metrics, list):
+        return
+    bar_h = max(48, (h - 40) // max(1, len(metrics[:5])))
+    for index, metric in enumerate(metrics[:5], start=1):
+        shrink = (index - 1) * 34
+        bx = x + shrink // 2
+        by = y + (index - 1) * bar_h
+        bw = max(160, w - shrink)
+        elements.append(
+            shape_element(
+                f"{prefix}-bar-{index}",
+                bx,
+                by,
+                bw,
+                bar_h - 8,
+                (
+                    colors.get("primary", "#2563eb")
+                    if index == len(metrics[:5])
+                    else colors.get("surface", "#f8fafc")
+                ),
+                colors.get("border", "#cbd5e1"),
+                0,
+            )
+        )
+        elements.append(
+            text_element(
+                f"{prefix}-bar-text-{index}",
+                bx + 16,
+                by + 14,
+                bw - 32,
+                24,
+                f"{metric.get('label', '')}  {metric.get('value', '')}",
+                14,
+                (
+                    "#ffffff"
+                    if index == len(metrics[:5])
+                    else colors.get("ink", "#0f172a")
+                ),
+                True,
+                "center",
+            )
+        )
+
+
+def _render_loop(
+    elements: list[dict[str, Any]],
+    component: dict[str, Any],
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    prefix: str,
+    colors: dict[str, Any],
+) -> None:
+    steps = _component_content(component).get("steps", [])
+    if not isinstance(steps, list) or not steps:
+        return
+    size = min(150, max(96, w // 3))
+    positions = [
+        (x + w // 2 - size // 2, y + 20),
+        (x + w - size - 20, y + h // 2 - 38),
+        (x + w // 2 - size // 2, y + h - 96),
+        (x + 20, y + h // 2 - 38),
+    ]
+    centers = []
+    for index, step in enumerate(steps[:4], start=1):
+        sx, sy = positions[index - 1]
+        centers.append((sx + size // 2, sy + 36))
+        elements.append(
+            shape_element(
+                f"{prefix}-step-{index}",
+                sx,
+                sy,
+                size,
+                72,
+                "#ffffff",
+                colors.get("primary", "#2563eb"),
+                0,
+            )
+        )
+        elements.append(
+            text_element(
+                f"{prefix}-step-text-{index}",
+                sx + 10,
+                sy + 22,
+                size - 20,
+                28,
+                str(step),
+                14,
+                colors.get("ink", "#0f172a"),
+                True,
+                "center",
+            )
+        )
+    for index in range(len(centers)):
+        start = centers[index]
+        end = centers[(index + 1) % len(centers)]
+        elements.append(
+            svg_path_element(
+                f"{prefix}-loop-connector-{index + 1}",
+                [start, end],
+                colors.get("primary", "#2563eb"),
+                2,
+                "solid",
+                True,
+            )
+        )
+
+
+def solve_b2b_composite_page(
+    slide_ir: dict[str, Any],
+    company_ir: dict[str, Any],
+    brand_chrome_ir: dict[str, Any],
+    page: int,
+    tokens: dict[str, Any],
+) -> dict[str, Any]:
+    colors = tokens.get("colors", {})
+    title_component = next(
+        (
+            item
+            for item in slide_ir.get("components", [])
+            if item.get("component_type") == "rich-title"
+        ),
+        {},
+    )
+    title = str(
+        title_component.get("title")
+        or _component_content(title_component).get("title")
+        or slide_ir.get("title", "")
+    )
+    layout_id = slide_ir.get("recipe_id") or slide_ir.get(
+        "template_layout_id", "B2B"
+    )
+    elements = _chrome_elements(
+        company_ir, brand_chrome_ir, page, title
+    )
+    elements.extend(
+        _swiss_head_elements(
+            title,
+            layout_id,
+            tokens,
+            brand_chrome_ir,
+        )
+    )
+    for index, component in enumerate(
+        [
+            item
+            for item in slide_ir.get("components", [])
+            if item.get("component_type") != "rich-title"
+        ],
+        start=1,
+    ):
+        x, y, w, h = _component_bounds(slide_ir, component, index - 1)
+        prefix = f"b2b-{page}-{index}"
+        component_type = component.get("component_type")
+        if component_type == "badge-row":
+            _render_badge_row(
+                elements, component, x, y, w, h, prefix, colors
+            )
+        elif component_type == "image-panel":
+            _render_image_panel(
+                elements, slide_ir, component, x, y, w, h, prefix, colors
+            )
+        elif component_type == "metric-grid":
+            _render_metric_grid(
+                elements, component, x, y, w, h, prefix, colors
+            )
+        elif component_type == "insight-cards":
+            _render_insight_cards(
+                elements, component, x, y, w, h, prefix, colors
+            )
+        elif component_type == "management-takeaway":
+            _render_takeaway(
+                elements, component, x, y, w, h, prefix, colors
+            )
+        elif component_type == "matrix":
+            _render_matrix(
+                elements, component, x, y, w, h, prefix, colors
+            )
+        elif component_type == "relation-map":
+            _render_relation_map(
+                elements, component, x, y, w, h, prefix, colors
+            )
+        elif component_type == "process-lanes":
+            _render_process_lanes(
+                elements, component, x, y, w, h, prefix, colors
+            )
+        elif component_type == "funnel":
+            _render_funnel(
+                elements, component, x, y, w, h, prefix, colors
+            )
+        elif component_type == "loop":
+            _render_loop(
+                elements, component, x, y, w, h, prefix, colors
+            )
+        elif component_type in {"timeline", "sa-timeline"}:
+            _render_process_component(
+                elements, component, x, y, w, h, prefix
+            )
+        elif component_type in {"table", "sa-table"}:
+            _render_table_component(
+                elements, component, x, y, w, h, prefix
+            )
+        elif component_type in {"summary-card", "sa-card"}:
+            _render_card_component(
+                elements, component, x, y, w, h, prefix
+            )
+        else:
+            _render_list_component(
+                elements, component, x, y, w, h, prefix
+            )
+    return {
+        "slide_id": slide_ir["slide_id"],
+        "template_layout_id": layout_id,
+        "recipe_id": layout_id,
+        "page_number": page,
+        "title": title,
+        "elements": elements,
+    }
 
 
 def _mark_metric_exempt(elements: list[dict[str, Any]], prefixes: tuple[str, ...]) -> None:
@@ -338,6 +1323,11 @@ def _component_bounds(slide_ir: dict[str, Any], component: dict[str, Any], index
             y = zone["y"] + raw_y
         w = int(bounds.get("w", zone["w"]))
         h = int(bounds.get("h", zone["h"]))
+    elif bounds:
+        x = int(bounds.get("x", 56))
+        y = int(bounds.get("y", 184))
+        w = int(bounds.get("w", 560))
+        h = int(bounds.get("h", 220))
     else:
         cols = 2
         gap = 24
@@ -393,6 +1383,23 @@ def _render_card_component(elements: list[dict[str, Any]], component: dict[str, 
     fill = _style_color(style, "bg", "#f8fafc")
     line = _style_color(style, "border", "#cbd5e1")
     elements.append(shape_element(f"{prefix}-bg", x, y, w, h, fill, line))
+    if h < 100:
+        items = _content_items(content) or _content_strings(content)[1:]
+        compact_text = " · ".join(items[:3])
+        elements.append(
+            text_element(
+                f"{prefix}-compact",
+                x + 20,
+                y + 16,
+                w - 40,
+                h - 28,
+                f"{title}｜{compact_text}",
+                13,
+                "#0f172a",
+                True,
+            )
+        )
+        return
     elements.append(text_element(f"{prefix}-title", x + 24, y + 22, w - 48, 28, title, 20, "#0f172a", True))
     metrics = content.get("metrics")
     if isinstance(metrics, list) and metrics:
@@ -432,6 +1439,20 @@ def _render_process_component(elements: list[dict[str, Any]], component: dict[st
     count = max(1, min(5, len(steps)))
     if not steps:
         steps = [{"label": item, "desc": ""} for item in _content_items(content)[:count]]
+    if w < 520:
+        gap = 10
+        available_h = h - 58
+        step_h = max(76, (available_h - gap * (count - 1)) // count)
+        elements.append(text_element(f"{prefix}-title", x, y + 8, w, 30, str(content.get("title", "阶段路径")), 20, "#0f172a", True))
+        for idx, step in enumerate(steps[:count], start=1):
+            sy = y + 48 + (idx - 1) * (step_h + gap)
+            label = str(step.get("label", f"步骤{idx}")) if isinstance(step, dict) else str(step)
+            desc = str(step.get("desc", "")) if isinstance(step, dict) else ""
+            elements.append(shape_element(f"{prefix}-node-{idx}", x, sy, w, step_h, "#f8fafc", "#cbd5e1"))
+            elements.append(text_element(f"{prefix}-num-{idx}", x + 16, sy + 14, 44, 26, f"0{idx}", 18, "#2563eb", True))
+            elements.append(text_element(f"{prefix}-label-{idx}", x + 68, sy + 12, w - 84, 20, label, 15, "#0f172a", True))
+            elements.append(text_element(f"{prefix}-desc-{idx}", x + 68, sy + 44, w - 84, max(22, step_h - 52), desc, 12, "#475569"))
+        return
     node_w = max(132, int((w - 24 * (count - 1)) / count))
     node_h = min(180, h - 80)
     node_y = y + 82
@@ -463,7 +1484,7 @@ def _render_table_component(elements: list[dict[str, Any]], component: dict[str,
     for c_idx, header in enumerate(headers[:cols], start=1):
         cx = x + (c_idx - 1) * col_w
         elements.append(shape_element(f"{prefix}-header-{c_idx}", cx, table_y, col_w, row_h, "#f8fafc", "#e2e8f0", 0))
-        elements.append(text_element(f"{prefix}-header-text-{c_idx}", cx + 8, table_y + 7, col_w - 16, 16, str(header), 12, "#475569", True, "center"))
+        elements.append(text_element(f"{prefix}-header-text-{c_idx}", cx + 8, table_y + 5, col_w - 16, row_h - 10, str(header), 12, "#475569", True, "center"))
     for r_idx, row in enumerate(rows[: max(1, (h - 72) // row_h - 1)], start=1):
         if not isinstance(row, list):
             continue
@@ -471,7 +1492,7 @@ def _render_table_component(elements: list[dict[str, Any]], component: dict[str,
         for c_idx, cell in enumerate(row[:cols], start=1):
             cx = x + (c_idx - 1) * col_w
             elements.append(shape_element(f"{prefix}-cell-{r_idx}-{c_idx}", cx, ry, col_w, row_h, "#ffffff", "#e2e8f0", 0))
-            elements.append(text_element(f"{prefix}-cell-text-{r_idx}-{c_idx}", cx + 8, ry + 7, col_w - 16, 16, str(cell), 12, "#0f172a", c_idx == cols, "center"))
+            elements.append(text_element(f"{prefix}-cell-text-{r_idx}-{c_idx}", cx + 8, ry + 5, col_w - 16, row_h - 10, str(cell), 12, "#0f172a", c_idx == cols, "center"))
 
 
 def _render_text_box_component(elements: list[dict[str, Any]], component: dict[str, Any], x: int, y: int, w: int, h: int, prefix: str) -> None:
@@ -1044,6 +2065,20 @@ def solve_swiss_image_hero(
                 src=asset.get("delivery_path") or asset["resolved_path"],
                 source_path=asset["resolved_path"],
                 fit=asset.get("fit", "cover"),
+                asset_id=asset.get("asset_id"),
+                asset_role=asset.get("recommended_role"),
+                required_annotations=asset.get(
+                    "required_annotations", []
+                ),
+                asset_render_strategy=asset.get(
+                    "asset_render_strategy", {}
+                ),
+                original_pixel_width=int(
+                    asset.get("pixel_width", 0) or 0
+                ),
+                original_pixel_height=int(
+                    asset.get("pixel_height", 0) or 0
+                ),
             )
         )
     else:
@@ -1171,6 +2206,21 @@ def solve_deck_layout(
     slides = []
     for page, slide_ir in enumerate(component_ir["slides"], start=1):
         if template_id == "swiss-theme":
+            layout_id = (
+                slide_ir.get("recipe_id")
+                or slide_ir.get("template_layout_id", "")
+            )
+            if str(layout_id).startswith("B2B"):
+                slides.append(
+                    solve_b2b_composite_page(
+                        slide_ir,
+                        company_ir,
+                        brand_chrome_ir,
+                        page,
+                        tokens,
+                    )
+                )
+                continue
             swiss_solvers = {
                 "SW16": solve_swiss_multi_card_brief,
                 "SW02": solve_swiss_vertical_timeline,
@@ -1178,7 +2228,7 @@ def solve_deck_layout(
                 "SW17": solve_swiss_system_diagram,
                 "SW22": solve_swiss_image_hero,
             }
-            swiss_solver = swiss_solvers.get(slide_ir.get("recipe_id") or slide_ir.get("template_layout_id"))
+            swiss_solver = swiss_solvers.get(layout_id)
             swiss_solver = swiss_solver or solve_swiss_generic_recipe
             slides.append(swiss_solver(slide_ir, company_ir, brand_chrome_ir, page, tokens))
             continue

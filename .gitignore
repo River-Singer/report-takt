@@ -32,3 +32,9 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Project-specific documents and temporary files
+PROBLEM_RESOLUTION_PLAN.md
+tmp/
+*.request.json
+*.response.json

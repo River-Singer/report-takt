@@ -15,6 +15,14 @@ class LocalFsArtifactStore(ArtifactStore):
         self.run_dir.mkdir(parents=True, exist_ok=True)
         self._records: list[ArtifactRecord] = []
 
+    def _next_artifact_id(self, artifact_type: str) -> str:
+        sequence = 1 + sum(
+            1
+            for item in self._records
+            if item.artifact_type == artifact_type
+        )
+        return f"art-{artifact_type}-{sequence}"
+
     def write_json(
         self,
         logical_path: str,
@@ -32,7 +40,7 @@ class LocalFsArtifactStore(ArtifactStore):
         path.write_text(json.dumps(clean, ensure_ascii=False, indent=2), encoding="utf-8")
         version = 1 + sum(1 for item in self._records if item.logical_path == logical_path)
         record = ArtifactRecord(
-            artifact_id=f"art-{artifact_type}-{version}",
+            artifact_id=self._next_artifact_id(artifact_type),
             logical_path=logical_path,
             artifact_type=artifact_type,
             version=version,
@@ -63,7 +71,7 @@ class LocalFsArtifactStore(ArtifactStore):
         path.write_text(text, encoding="utf-8")
         version = 1 + sum(1 for item in self._records if item.logical_path == logical_path)
         record = ArtifactRecord(
-            artifact_id=f"art-{artifact_type}-{version}",
+            artifact_id=self._next_artifact_id(artifact_type),
             logical_path=logical_path,
             artifact_type=artifact_type,
             version=version,
@@ -92,7 +100,7 @@ class LocalFsArtifactStore(ArtifactStore):
         data = path.read_bytes()
         version = 1 + sum(1 for item in self._records if item.logical_path == logical_path)
         record = ArtifactRecord(
-            artifact_id=f"art-{artifact_type}-{version}",
+            artifact_id=self._next_artifact_id(artifact_type),
             logical_path=logical_path,
             artifact_type=artifact_type,
             version=version,

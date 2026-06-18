@@ -3,6 +3,11 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from core.orchestration.structured_slide_authoring import (
+    build_structured_blueprint,
+    build_structured_components,
+    parse_structured_slides,
+)
 from core.templates.registry import select_recipe
 
 
@@ -47,6 +52,7 @@ def _signals(text: str) -> dict[str, Any]:
 
 def build_content_ir(source: dict[str, Any]) -> dict[str, Any]:
     text = str(source["text"])
+    structured_slides = parse_structured_slides(text)
     points = _bullet_lines(text)
     if len(points) < 8:
         points.extend(_sentences(text)[: 8 - len(points)])
@@ -56,6 +62,13 @@ def build_content_ir(source: dict[str, Any]) -> dict[str, Any]:
         "source_summary": _sentences(text)[0] if _sentences(text) else str(source["title"]),
         "key_points": points[:10],
         "signals": _signals(text),
+        "authoring_mode": (
+            "structured_source" if structured_slides else "deterministic_summary"
+        ),
+        "structured_slides": structured_slides,
+        "expected_slide_count": (
+            len(structured_slides) if structured_slides else None
+        ),
         "source_refs": [
             {
                 "source_ref": "src-001",
@@ -67,6 +80,21 @@ def build_content_ir(source: dict[str, Any]) -> dict[str, Any]:
 
 
 def build_evidence_map(source: dict[str, Any], content_ir: dict[str, Any]) -> dict[str, Any]:
+    structured_slides = content_ir.get("structured_slides", [])
+    if structured_slides:
+        return {
+            "schema_version": "1.0.0",
+            "evidence": [
+                {
+                    "source_ref": slide["source_ref"],
+                    "source_name": source["source_name"],
+                    "evidence_type": "document_section",
+                    "summary": slide["title"],
+                    "slide_id": slide["slide_id"],
+                }
+                for slide in structured_slides
+            ],
+        }
     return {
         "schema_version": "1.0.0",
         "evidence": [
@@ -81,6 +109,12 @@ def build_evidence_map(source: dict[str, Any], content_ir: dict[str, Any]) -> di
 
 
 def build_deck_blueprint(content_ir: dict[str, Any], template_package: dict[str, Any]) -> dict[str, Any]:
+    structured_slides = content_ir.get("structured_slides", [])
+    if structured_slides:
+        return build_structured_blueprint(
+            structured_slides,
+            template_package,
+        )
     collaboration_case = content_ir.get("signals", {}).get("mentions_feishu") and content_ir.get("signals", {}).get("mentions_wecom")
     if collaboration_case:
         narrative = "先明确多协同工具定位，再把引进步骤、成本控制和安全管控转成可执行方案。"
@@ -168,7 +202,16 @@ def build_slide_intent_ir(deck_blueprint: dict[str, Any], template_package: dict
                 "template_layout_id": slide.get("template_layout_id", ""),
                 "recipe_id": slide.get("recipe_id", slide.get("template_layout_id", "")),
                 "title": slide["title"],
+                "original_title": slide.get(
+                    "original_title", slide["title"]
+                ),
+                "title_segments": slide.get("title_segments", []),
+                "title_type": slide.get("title_type", "assertion"),
+                "title_problem_diagnosis": slide.get(
+                    "title_problem_diagnosis", {}
+                ),
                 "semantic_primitives": slide["semantic_primitives"],
+                "page_pattern": slide.get("page_pattern"),
                 "audience": "management",
             }
             for slide in deck_blueprint["slides"]
@@ -206,7 +249,10 @@ def build_slide_composition_ir(
     recipe_map = {item["recipe_id"]: item for item in template_package["topology_recipes"]}
     slides = []
     for slide in slide_intent_ir["slides"]:
-        if template_package["template_id"] == "baseline_default":
+        if (
+            template_package["template_id"] == "baseline_default"
+            and slide["slide_id"] in zone_map
+        ):
             zones = zone_map[slide["slide_id"]]
             connectors = connector_map.get(slide["slide_id"], [])
         else:
@@ -305,7 +351,30 @@ def build_component_ir(
     content_ir: dict[str, Any],
     evidence_map: dict[str, Any],
     template_package: dict[str, Any],
+    page_visualization_plans: dict[str, Any] | None = None,
+    source_assets: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    if content_ir.get("structured_slides"):
+        return build_structured_components(
+            {
+                "schema_version": "1.0.0",
+                "deck_id": "deck-structured-source",
+                "slides": [
+                    {
+                        **next(
+                            item
+                            for item in content_ir["structured_slides"]
+                            if item["slide_id"] == slide["slide_id"]
+                        ),
+                        **slide,
+                    }
+                    for slide in slide_intent_ir["slides"]
+                ],
+            },
+            template_package,
+            page_visualization_plans=page_visualization_plans,
+            source_assets=source_assets,
+        )
     points = content_ir["key_points"]
     signals = content_ir.get("signals", {})
     collaboration_case = signals.get("mentions_feishu") and signals.get("mentions_wecom")

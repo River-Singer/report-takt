@@ -112,6 +112,54 @@ def _swiss_prompt(concept: str, ratio: str, asset_type: str) -> str:
     )
 
 
+def _asset_strategy_for_layout(
+    asset: dict[str, Any],
+    recipe_id: str | None,
+) -> dict[str, Any]:
+    strategy = dict(
+        asset.get("asset_render_strategy")
+        or {
+            "strategy": "use_as_is",
+            "readability_risk": "low",
+            "annotation_required": False,
+            "redraw_required_if_unreadable": True,
+        }
+    )
+    display_boxes = {
+        "B2B03": (820, 356),
+        "B2B05": (744, 402),
+        "B2B06": (744, 402),
+        "B2B07": (624, 188),
+        "B2B08": (736, 330),
+    }
+    box = display_boxes.get(str(recipe_id))
+    width = int(asset.get("pixel_width", 0) or 0)
+    height = int(asset.get("pixel_height", 0) or 0)
+    if not box or not width or not height:
+        return strategy
+    source_ratio = width / height
+    display_ratio = box[0] / box[1]
+    ratio_mismatch = abs(source_ratio - display_ratio) / max(
+        source_ratio, display_ratio
+    )
+    projected_scale = box[0] / width
+    if ratio_mismatch >= 0.24:
+        strategy.update(
+            {
+                "strategy": "crop_annotate",
+                "readability_risk": (
+                    "high" if projected_scale < 0.45 else "medium"
+                ),
+                "annotation_required": True,
+                "redraw_required_if_unreadable": True,
+                "layout_ratio_mismatch": round(ratio_mismatch, 3),
+                "projected_scale": round(projected_scale, 3),
+                "minimum_readable_width_px": box[0],
+            }
+        )
+    return strategy
+
+
 def build_visual_asset_briefs(
     *,
     slide_briefs: list[dict[str, Any]],
@@ -119,6 +167,7 @@ def build_visual_asset_briefs(
     run_context: dict[str, Any],
     source_assets: dict[str, Any],
     store_run_dir: Path,
+    visual_asset_plan: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     selection = run_context.get("image_generation", {})
     if not selection:
@@ -144,6 +193,9 @@ def build_visual_asset_briefs(
             slots_by_layout.setdefault(layout_id, []).append(slot)
 
     existing_images = source_assets.get("images", [])
+    assessed_assets = (
+        (visual_asset_plan or {}).get("source_asset_assessment", [])
+    )
     briefs: list[dict[str, Any]] = []
     actions: list[dict[str, Any]] = []
     for brief in slide_briefs:
@@ -155,8 +207,46 @@ def build_visual_asset_briefs(
             recipe.get("semantic_primitives", [])
         )
         candidates = slots_by_layout.get(recipe_id, [])
-        assets: list[dict[str, Any]] = []
-        if candidates and (
+        assets: list[dict[str, Any]] = [
+            {
+                "asset_id": item["asset_id"],
+                "image_slot_id": (
+                    candidates[0]["slot_id"] if candidates else None
+                ),
+                "asset_strategy": "reuse_source",
+                "source_type": "user_uploaded",
+                "aspect_ratio": (
+                    candidates[0]["aspect_ratio"] if candidates else "auto"
+                ),
+                "fit": item.get("fit", "contain"),
+                "resolved_path": item.get("resolved_path"),
+                "status": "completed",
+                "must_preserve": item.get("must_preserve", True),
+                "recommended_role": item.get(
+                    "recommended_role", "main_evidence_image"
+                ),
+                "required_annotations": item.get(
+                    "required_annotations", []
+                ),
+                "asset_render_strategy": _asset_strategy_for_layout(
+                    item,
+                    recipe_id,
+                ),
+                "pixel_width": item.get("pixel_width"),
+                "pixel_height": item.get("pixel_height"),
+                "rights_status": "user_provided",
+                "rights_basis": "uploaded_by_user_for_this_run",
+                "forbidden_degradation": item.get(
+                    "forbidden_degradation", []
+                ),
+                "deliver_to_user": False,
+                "content_area_only": True,
+            }
+            for item in assessed_assets
+            if brief["slide_id"] in item.get("recommended_slide_ids", [])
+            and item.get("resolved_path")
+        ]
+        if not assets and candidates and (
             {"image", "system_relationship"} & semantics
             or recipe_id in {"SW17", "SW22"}
         ):
@@ -166,9 +256,7 @@ def build_visual_asset_briefs(
                 if "system_relationship" in semantics or recipe_id == "SW17"
                 else "documentary"
             )
-            if existing_images:
-                strategy = "reuse_source"
-            elif mode == "offer":
+            if mode == "offer":
                 strategy = "awaiting_user_choice"
             elif enabled and provider == "codex_imagegen":
                 strategy = "generate_with_codex"
@@ -198,6 +286,14 @@ def build_visual_asset_briefs(
                 "expected_path": str(expected_path),
                 "deliver_to_user": False,
                 "content_area_only": True,
+                "asset_render_strategy": {
+                    "strategy": "use_as_is",
+                    "readability_risk": "low",
+                    "annotation_required": False,
+                    "redraw_required_if_unreadable": True,
+                },
+                "rights_status": "generated_for_run",
+                "rights_basis": "generated_asset_provider_terms",
                 "status": (
                     "pending_generation"
                     if strategy.startswith("generate")

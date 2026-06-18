@@ -2,14 +2,50 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "page_quality_review",
   "type": "object",
-  "required": ["schema_version", "slide_id", "approved_for_s6", "issues"],
+  "required": [
+    "schema_version",
+    "slide_id",
+    "passed",
+    "decision",
+    "approved_for_s6",
+    "approved_for_render",
+    "approved_for_pptx_export",
+    "issues",
+    "repair_instructions",
+    "checked_rules"
+  ],
+  "additionalProperties": true,
   "properties": {
     "schema_version": {"type": "string"},
     "slide_id": {"type": "string"},
+    "passed": {"type": "boolean"},
+    "decision": {
+      "type": "string",
+      "enum": ["approve", "regenerate_required", "human_review_required"]
+    },
     "approved_for_s6": {"type": "boolean"},
+    "approved_for_render": {"type": "boolean"},
+    "approved_for_pptx_export": {"type": "boolean"},
     "blocking_severity": {"type": "string", "enum": ["none", "P0", "P1", "P2"]},
-    "issues": {"type": "array"},
-    "repair_instructions": {"type": "array"},
-    "checked_rules": {"type": "array"}
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "code", "message"],
+        "properties": {
+          "severity": {"type": "string", "enum": ["info", "warning", "error"]},
+          "code": {"type": "string"},
+          "message": {"type": "string"}
+        }
+      }
+    },
+    "repair_instructions": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "checked_rules": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
   }
 }

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "visual_asset_plan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "role",
+    "visual_asset_summary",
+    "entity_visual_candidates",
+    "source_asset_assessment",
+    "search_requests",
+    "selected_assets",
+    "fallback_draw_plan",
+    "quality_check"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "role": {"type": "string", "const": "visual_asset_scout"},
+    "visual_asset_summary": {
+      "type": "object",
+      "required": [
+        "total_entities_detected",
+        "assets_required",
+        "must_preserve_assets",
+        "search_required"
+      ]
+    },
+    "entity_visual_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "entity_name",
+          "entity_type",
+          "mentioned_slide_ids",
+          "visual_required",
+          "preferred_visual",
+          "matching_asset_ids",
+          "selected_strategy",
+          "rights_policy"
+        ]
+      }
+    },
+    "source_asset_assessment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "content_summary",
+          "contains_numbers",
+          "contains_relationships",
+          "contains_comparison",
+          "contains_timeline",
+          "contains_decision_evidence",
+          "must_preserve",
+          "recommended_slide_ids",
+          "recommended_role",
+          "required_annotations",
+          "forbidden_degradation"
+        ]
+      }
+    },
+    "search_requests": {"type": "array"},
+    "selected_assets": {"type": "array"},
+    "fallback_draw_plan": {"type": "array"},
+    "quality_check": {"type": "object"}
+  }
+}

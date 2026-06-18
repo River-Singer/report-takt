@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "industries": [
+    {
+      "industry_id": "automotive",
+      "name": "汽车与制造协同",
+      "preferred_patterns": [
+        "industry-network-overview",
+        "jira-feishu-collaboration-flow",
+        "dual-track-migration-roadmap",
+        "risk-control-matrix"
+      ],
+      "benchmark_semantics": [
+        "industry_comparison",
+        "external_collaboration",
+        "dual_track_roadmap",
+        "risk_control"
+      ]
+    },
+    {
+      "industry_id": "manufacturing",
+      "name": "制造运营与供应链",
+      "preferred_patterns": [
+        "scenario-segmentation-matrix",
+        "timeline-progress-enablement",
+        "account-governance-loop",
+        "decision-request-board"
+      ],
+      "benchmark_semantics": [
+        "scenario_segmentation",
+        "implementation_timeline",
+        "account_governance",
+        "decision_request"
+      ]
+    },
+    {
+      "industry_id": "financial_services",
+      "name": "金融服务与风险治理",
+      "preferred_patterns": [
+        "risk-control-matrix",
+        "three-option-decision-comparison",
+        "budget-decision-table",
+        "decision-request-board"
+      ],
+      "benchmark_semantics": [
+        "risk_control",
+        "option_comparison",
+        "budget_options",
+        "approval_request"
+      ]
+    },
+    {
+      "industry_id": "healthcare",
+      "name": "医疗运营与数字化协同",
+      "preferred_patterns": [
+        "trial-data-dashboard",
+        "coverage-rationale-funnel",
+        "timeline-progress-enablement",
+        "executive-closing-architecture"
+      ],
+      "benchmark_semantics": [
+        "trial_metrics",
+        "coverage_rationale",
+        "implementation_timeline",
+        "executive_closing"
+      ]
+    }
+  ]
+}

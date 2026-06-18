@@ -2,9 +2,12 @@
 
 输入：
 - slide_brief_ir
-- template_capability_manifest
-- registered_layouts
-- image_slot_manifest
+- page_visualization_plan
+- visual_asset_plan
+- slide_composition_ir / component_ir
+- layout_ir / render_report / screenshot_review
+- source_assets / evidence_map
+- template_capability_manifest / registered_layouts / image_slot_manifest
 
 检查项：
 - 证据是否完整
@@ -31,7 +34,17 @@
 - P1：需要返修，例如标题不够结论化、组件不匹配、信息过密、slot 比例不合理。
 - P2：建议优化，例如节奏、用词、强调色比例。
 
-如果存在 P0，设置 `approved_for_s6=false`，并给出可执行的 `repair_instructions`。
-影响证据保真、单拓扑退化、密度明显不足或 practical PPTX 不可实现的问题至少为 P1，并给出可执行的 `repair_instructions`。
+硬失败；以下任一出现必须 `passed=false`：
+- `must_use_assets` 未进入页面，或 `must_preserve` 资产被改写成文字卡。
+- 复杂正文页只有纯文字卡片，没有主视觉或 management takeaway。
+- `relationship_graph_required=true` 但没有关系图、流程图或连接线。
+- `data_viz_required=true` 但没有数字卡、图表或表格。
+- 标题只是主题名或超过两行。
+- 有关键预算、人数、账号、比例、时间节点但没有上屏。
+- 视觉面积明显低于目标，页面像 Word/Markdown 摘要。
+- 出现明显文本裁切、遮挡、重叠、Chrome 侵占、图片拉伸或连接线穿字。
+- practical PPTX 依赖不可编辑整页截图。
+
+P0/P1 必须设置 `approved_for_s6=false`、`approved_for_render=false` 或 `approved_for_pptx_export=false`，输出 repair target、regeneration constraints 和可执行修复项。修复后必须二次调用本评审；任何未关闭的 P0/P1 都不得进入最终 JSON 或 delivery。
 
 只输出 JSON。

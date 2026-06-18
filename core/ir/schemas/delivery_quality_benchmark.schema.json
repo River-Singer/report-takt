@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "delivery_quality_benchmark",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "passed",
+    "issues",
+    "structural_baseline",
+    "delivery_target_checks",
+    "asset_resolution",
+    "visual_baseline",
+    "asset_rights_checks"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"type": "string"},
+    "passed": {"type": "boolean"},
+    "issues": {"type": "array"},
+    "structural_baseline": {"type": "object"},
+    "delivery_target_checks": {"type": "object"},
+    "asset_resolution": {"type": "object"},
+    "visual_baseline": {"type": "object"},
+    "asset_rights_checks": {"type": "array"}
+  }
+}

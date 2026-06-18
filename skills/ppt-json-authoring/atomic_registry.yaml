@@ -3,6 +3,12 @@ default_delivery_target: html
 artifact_store_required: true
 
 atomic_skills:
+  global_charter:
+    prompt: prompts/global_charter.prompt.md
+    inputs: [run_context, company_ir, brand_chrome_ir, output_profile]
+    outputs: [prompt_authority_policy]
+    applies_to: all_stages
+
   template_distiller:
     prompt: prompts/template_distiller.prompt.md
     inputs: [run_context, reference_template_files, baseline_template_parameters, baseline_design_system_html, company_ir, brand_chrome_ir]
@@ -39,6 +45,12 @@ atomic_skills:
     outputs: [evidence_map, fact_table]
     rerun_when: [source_manifest_changed, source_assets_changed]
 
+  visual_asset_scout:
+    prompt: prompts/visual_asset_scout.prompt.md
+    inputs: [run_context, company_ir, brand_chrome_ir, source_assets, evidence_map, deck_blueprint, template_capability_manifest]
+    outputs: [visual_asset_plan]
+    rerun_when: [source_assets_changed, deck_blueprint_changed]
+
   asset_extraction:
     prompt: prompts/asset_extraction.prompt.md
     inputs: [source_manifest, uploaded_files]
@@ -69,12 +81,26 @@ atomic_skills:
     outputs: [management_message_ir]
     rerun_when: [deck_blueprint_changed, user_feedback_changed]
 
+  title_refiner:
+    prompt: prompts/title_refiner.prompt.md
+    inputs: [run_context, deck_blueprint, evidence_map, company_ir, template_capability_manifest]
+    outputs: [title_refine_ir]
+    granularity: slide
+    rerun_when: [deck_blueprint_changed, user_feedback_changed]
+
   slide_brief:
     prompt: prompts/slide_brief.prompt.md
     inputs: [deck_blueprint, layout_recipe_selection, evidence_map, source_assets, template_capability_manifest, registered_layouts, image_slot_manifest]
     outputs: [slide_brief_ir]
     granularity: slide
     rerun_when: [deck_blueprint_changed, slide_feedback_changed]
+
+  page_visualization_planner:
+    prompt: prompts/page_visualization_planner.prompt.md
+    inputs: [run_context, output_profile, company_ir, brand_chrome_ir, template_capability_manifest, slide_brief_ir, visual_asset_plan, source_assets, evidence_map, title_refine_ir]
+    outputs: [page_visualization_plan]
+    granularity: slide
+    rerun_when: [slide_brief_changed, visual_asset_plan_changed, title_refine_ir_changed]
 
   visual_asset_director:
     prompt: prompts/visual_asset_director.prompt.md
@@ -85,14 +111,14 @@ atomic_skills:
 
   page_quality_critic:
     prompt: prompts/page_quality_critic.prompt.md
-    inputs: [slide_brief_ir, template_capability_manifest, registered_layouts, image_slot_manifest]
+    inputs: [slide_brief_ir, page_visualization_plan, visual_asset_plan, slide_composition_ir, component_ir, layout_ir, render_report, source_assets, evidence_map, template_capability_manifest, registered_layouts, image_slot_manifest]
     outputs: [page_quality_review]
     granularity: slide
-    blocks: [component_assembly]
+    blocks: [final_json_assembler, render_pipeline]
 
   component_assembly:
     prompt: prompts/component_assembly.prompt.md
-    inputs: [slide_brief_ir, page_quality_review, template_capability_manifest, registered_layouts, visual_asset_briefs]
+    inputs: [slide_brief_ir, page_visualization_plan, visual_asset_plan, template_capability_manifest, registered_layouts, visual_asset_briefs]
     outputs: [slide_composition_ir]
     granularity: slide
     rerun_when: [page_quality_review_failed, template_manifest_changed]
@@ -115,6 +141,26 @@ atomic_skills:
     inputs: [slide_composition_ir, template_capability_manifest, registered_layouts, brand_chrome_ir]
     outputs: [visual_consistency_review]
     granularity: slide
+
+  layout_repair:
+    prompt: prompts/layout_repair.prompt.md
+    inputs: [run_context, output_profile, company_ir, brand_chrome_ir, template_capability_manifest, layout_ir, component_ir, render_report, text_measurement_report, overlap_report, overflow_report, screenshot_review, page_quality_review]
+    outputs: [layout_repair, json_patch]
+    granularity: slide
+    rerun_when: [page_quality_review_failed, render_verification_failed]
+
+  repair_planner:
+    prompt: prompts/repair_planner.prompt.md
+    inputs: [validation_report, verifier_report, affected_artifacts, user_feedback]
+    outputs: [repair_instruction, json_patch]
+    rerun_when: [quality_gate_failed, user_feedback_changed]
+
+  page_quality_critic_second_pass:
+    prompt: prompts/page_quality_critic.prompt.md
+    inputs: [slide_brief_ir, page_visualization_plan, visual_asset_plan, slide_composition_ir, component_ir, layout_ir, render_report, screenshot_review, source_assets, evidence_map]
+    outputs: [page_quality_review_second_pass]
+    granularity: slide
+    blocks: [final_json_assembler, render_pipeline]
 
   speaker_notes:
     prompt: prompts/speaker_notes.prompt.md

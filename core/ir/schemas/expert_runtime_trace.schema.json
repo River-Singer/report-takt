@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "expert_runtime_trace",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run_id",
+    "registered_role_count",
+    "trace_count",
+    "all_registered_roles_traced",
+    "traces"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {"type": "string"},
+    "run_id": {"type": "string"},
+    "registered_role_count": {"type": "integer", "minimum": 1},
+    "trace_count": {"type": "integer", "minimum": 1},
+    "all_registered_roles_traced": {"type": "boolean"},
+    "metrics": {"type": "object"},
+    "traces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "role_id",
+          "prompt_file",
+          "registered",
+          "callable",
+          "invoked",
+          "output_valid",
+          "output_consumed",
+          "affected_final_json",
+          "input_artifact_ids",
+          "output_artifact_ids",
+          "started_at",
+          "ended_at",
+          "changed_fields",
+          "decision"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "role_id": {"type": "string"},
+          "prompt_file": {"type": "string"},
+          "registered": {"type": "boolean"},
+          "callable": {"type": "boolean"},
+          "invoked": {"type": "boolean"},
+          "output_valid": {"type": "boolean"},
+          "output_consumed": {"type": "boolean"},
+          "affected_final_json": {"type": "boolean"},
+          "input_artifact_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "output_artifact_ids": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "started_at": {"type": ["string", "null"]},
+          "ended_at": {"type": ["string", "null"]},
+          "changed_fields": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "decision": {
+            "type": "string",
+            "enum": ["used", "skipped", "failed"]
+          },
+          "reason": {"type": "string"},
+          "error": {"type": "string"}
+        }
+      }
+    }
+  }
+}

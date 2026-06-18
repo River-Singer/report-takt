@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "title_refine_ir",
+  "type": "object",
+  "required": ["schema_version", "slides"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "role",
+          "slide_id",
+          "original_title",
+          "title_problem_diagnosis",
+          "core_message",
+          "candidate_titles",
+          "recommended_title",
+          "forbidden_alternatives",
+          "quality_check"
+        ],
+        "properties": {
+          "schema_version": {"type": "string"},
+          "role": {"type": "string", "const": "title_refiner"},
+          "slide_id": {"type": "string"},
+          "original_title": {"type": "string"},
+          "title_problem_diagnosis": {"type": "object"},
+          "core_message": {"type": "string"},
+          "candidate_titles": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["candidate_type", "title", "rationale"],
+              "properties": {
+                "candidate_type": {"type": "string"},
+                "title": {"type": "string", "minLength": 1, "maxLength": 42},
+                "rationale": {"type": "string"}
+              }
+            }
+          },
+          "recommended_title": {
+            "type": "object",
+            "required": [
+              "title",
+              "title_type",
+              "max_lines",
+              "estimated_cn_chars",
+              "segments"
+            ],
+            "properties": {
+              "title": {"type": "string", "minLength": 1, "maxLength": 42},
+              "title_type": {"type": "string"},
+              "max_lines": {"type": "integer", "maximum": 2},
+              "estimated_cn_chars": {"type": "integer"},
+              "segments": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["text", "style"],
+                  "properties": {
+                    "text": {"type": "string"},
+                    "style": {
+                      "type": "string",
+                      "enum": ["title-main", "title-accent"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "forbidden_alternatives": {"type": "array"},
+          "quality_check": {"type": "object"}
+        }
+      }
+    }
+  }
+}

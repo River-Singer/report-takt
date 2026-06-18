@@ -16,13 +16,27 @@ from core.orchestration.image_generation_executor import (
     execute_image_action_manifest,
 )
 from core.orchestration.render_pipeline import render_from_final_deck_json
+from core.orchestration.runtime_trace import (
+    derive_skill_state,
+    merge_render_runtime_trace,
+)
 from core.orchestration.visual_asset_director import (
     detect_agent_platform,
     resolve_image_generation,
 )
 from core.storage import LocalFsArtifactStore
-from core.templates import load_template_package
+from core.templates import (
+    load_industry_recipe_sets,
+    load_page_pattern_registry,
+    load_template_package,
+)
 from core.verifier.company_lock_verifier import validate_company_lock
+from core.verifier.delivery_quality_benchmark import (
+    build_delivery_quality_benchmark,
+)
+from skills.ppt_json_authoring.prompts_runtime import (
+    audit_prompt_coverage,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -75,6 +89,7 @@ def run_pipeline(
     adherence_mode: str = "adaptive",
     agent_platform: str | None = None,
     codex_image_mode: str = "auto",
+    supporting_inputs: list[Path] | None = None,
 ) -> dict[str, Any]:
     env_report = load_dotenv(ROOT)
     run_id = f"run-{datetime.now().strftime('%Y%m%d-%H%M%S-%f')}"
@@ -88,6 +103,14 @@ def run_pipeline(
         adherence_mode=adherence_mode,
     )
     source = read_input(input_path)
+    source["supporting_files"] = [
+        {
+            "source_name": path.name,
+            "source_type": path.suffix.lower().lstrip("."),
+            "source_path": str(path.resolve()),
+        }
+        for path in (supporting_inputs or [])
+    ]
     agent_info = detect_agent_platform(agent_platform)
     image_selection = resolve_image_generation(
         agent_info,
@@ -105,6 +128,9 @@ def run_pipeline(
         "created_at": datetime.now().isoformat(timespec="seconds"),
         "runtime_env": runtime_env,
         "input": {"path": str(input_path), "source_type": source["source_type"]},
+        "supporting_inputs": [
+            str(path.resolve()) for path in (supporting_inputs or [])
+        ],
         "company_id": company_id,
         "output_mode": output_mode,
         "requested_delivery_targets": output_profile["requested_delivery_targets"],
@@ -144,11 +170,46 @@ def run_pipeline(
     }
 
     store.write_json("run_context.json", run_context, artifact_type="run_context", created_by="orchestrator")
+    prompt_coverage_report = audit_prompt_coverage()
+    store.write_json(
+        "trace_logs/prompt_coverage_report.json",
+        prompt_coverage_report,
+        artifact_type="verification_report",
+        created_by="prompt_registry_auditor",
+    )
+    if not prompt_coverage_report["passed"]:
+        raise RuntimeError(
+            f"Prompt coverage audit failed: {prompt_coverage_report['issues']}"
+        )
     store.write_json("trace_logs/env_report.json", env_report, artifact_type="env_report", created_by="orchestrator")
     store.write_json("company_ir.json", company_ir, artifact_type="company_ir", created_by="orchestrator")
     store.write_json("brand_chrome_ir.json", brand_chrome_ir, artifact_type="brand_chrome_ir", created_by="orchestrator")
     store.write_json("output_profile.json", output_profile, artifact_type="output_profile", created_by="orchestrator")
     store.write_json("template_package.json", template_package, artifact_type="template_capability_manifest", created_by="template_resolver")
+    page_pattern_registry = load_page_pattern_registry()
+    write_validation(
+        store,
+        "page_pattern_registry",
+        page_pattern_registry,
+    )
+    store.write_json(
+        "page_pattern_registry.json",
+        page_pattern_registry,
+        artifact_type="page_pattern_recipe_registry",
+        created_by="template_resolver",
+    )
+    industry_recipe_sets = load_industry_recipe_sets()
+    write_validation(
+        store,
+        "industry_recipe_sets",
+        industry_recipe_sets,
+    )
+    store.write_json(
+        "industry_recipe_sets.json",
+        industry_recipe_sets,
+        artifact_type="industry_recipe_registry",
+        created_by="template_resolver",
+    )
     store.write_json(
         "registered_layouts.json",
         {"schema_version": "1.0.0", "layouts": template_package["registered_layouts"]},
@@ -252,9 +313,79 @@ def run_pipeline(
         output_profile=output_profile,
         store=store,
     )
+    final_runtime_trace = merge_render_runtime_trace(
+        workspace["expert_runtime_trace"],
+        rendered["repair_audit"],
+    )
+    write_validation(
+        store,
+        "expert_runtime_trace",
+        final_runtime_trace,
+    )
+    final_trace_record = store.write_json(
+        "trace_logs/expert_runtime_trace.json",
+        final_runtime_trace,
+        artifact_type="expert_runtime_trace",
+        created_by="render_pipeline",
+    )
+    store.write_json(
+        "agent_workspace/skill_state.json",
+        {
+            "schema_version": "1.0.0",
+            "run_id": store.run_id,
+            "derived_from_artifact_id": final_trace_record.artifact_id,
+            "atomic_skills": derive_skill_state(final_runtime_trace),
+        },
+        artifact_type="skill_state",
+        created_by="render_pipeline",
+        depends_on=[final_trace_record.artifact_id],
+    )
+    store.write_json(
+        "agent_workspace/final_deck_json.json",
+        rendered["final_deck_json"],
+        artifact_type="final_deck_json",
+        created_by="repair_loop_finalizer",
+    )
+    write_validation(
+        store,
+        "final_deck_json",
+        rendered["final_deck_json"],
+    )
     write_validation(store, "layout_ir", rendered["layout_ir"])
     write_validation(store, "verification_report", rendered["verification_report"])
+    write_validation(store, "repair_audit", rendered["repair_audit"])
+    write_validation(
+        store,
+        "page_quality_report",
+        rendered["page_quality_report"],
+    )
     write_validation(store, "render_cache_manifest", rendered["render_cache_manifest"])
+    delivery_benchmark = build_delivery_quality_benchmark(
+        final_deck_json=rendered["final_deck_json"],
+        layout_ir=rendered["layout_ir"],
+        page_quality_report=rendered["page_quality_report"],
+        delivery_dir=store.run_dir / "delivery",
+        requested_targets=output_profile[
+            "requested_delivery_targets"
+        ],
+        pptx_structure_report=rendered["pptx_structure_report"],
+    )
+    store.write_json(
+        "renderer/delivery_quality_benchmark.json",
+        delivery_benchmark,
+        artifact_type="delivery_quality_benchmark",
+        created_by="quality_benchmark",
+    )
+    write_validation(
+        store,
+        "delivery_quality_benchmark",
+        delivery_benchmark,
+    )
+    if not delivery_benchmark["passed"]:
+        raise RuntimeError(
+            "Delivery quality benchmark failed; see "
+            "renderer/delivery_quality_benchmark.json"
+        )
 
     cost_report = {
         "schema_version": "1.0.0",
@@ -331,12 +462,28 @@ def run_pipeline(
                 if item.get("status") == "completed"
             ]
         ),
+        "repair_attempt_count": len(
+            rendered["repair_audit"].get("attempts", [])
+        ),
+        "quality_final_decision": rendered["repair_audit"].get(
+            "final_decision"
+        ),
+        "delivery_quality_score": delivery_benchmark[
+            "visual_baseline"
+        ]["aesthetic_score_100"],
     }
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run the cloud-ready PPT JSON authoring pipeline.")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
+    parser.add_argument(
+        "--supporting-input",
+        action="append",
+        type=Path,
+        default=None,
+        help="Supporting DOCX or asset source; may be repeated.",
+    )
     parser.add_argument("--output-mode", choices=["beautiful_html", "practical_pptx"], default="beautiful_html")
     parser.add_argument("--company-id", default="saic_volkswagen")
     parser.add_argument("--runtime-env", choices=["local_agent", "cloud_agent"], default="local_agent")
@@ -370,6 +517,7 @@ def main(argv: list[str] | None = None) -> int:
         adherence_mode=args.adherence_mode,
         agent_platform=args.agent_platform,
         codex_image_mode=args.codex_image_mode,
+        supporting_inputs=args.supporting_input,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0

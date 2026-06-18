@@ -83,12 +83,19 @@ function addSvgPathAsNativeConnectors(slide, pptx, element) {
 
 function addImage(slide, element) {
   const style = element.style || {};
+  const width = pxToIn(element.w);
+  const height = pxToIn(element.h);
   const options = {
     path: element.source_path || element.src,
     x: pxToIn(element.x),
     y: pxToIn(element.y),
-    w: pxToIn(element.w),
-    h: pxToIn(element.h),
+    w: width,
+    h: height,
+    sizing: {
+      type: style.fit === "contain" ? "contain" : "cover",
+      w: width,
+      h: height,
+    },
   };
   slide.addImage(options);
 }

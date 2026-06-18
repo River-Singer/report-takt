@@ -5,6 +5,77 @@
     "shadow": "none",
     "line_width_px": 1
   },
+  "metric-card": {
+    "variants": {
+      "large-number-card": {
+        "number_scale": "xl",
+        "label_position": "bottom"
+      },
+      "icon-metric-card": {
+        "icon_position": "top-left",
+        "border_token": "primary"
+      },
+      "dashboard-tile": {
+        "number_scale": "lg",
+        "density": "standard"
+      },
+      "soft-blue-card": {
+        "fill_token": "soft-blue",
+        "border_token": "border"
+      },
+      "compact-kpi-card": {
+        "number_scale": "md",
+        "density": "compact"
+      }
+    }
+  },
+  "insight-card": {
+    "variants": {
+      "left-blue-rule": {
+        "accent": "left-rule",
+        "tone": "neutral"
+      },
+      "icon-title-card": {
+        "accent": "icon",
+        "tone": "neutral"
+      },
+      "soft-callout-card": {
+        "fill_token": "soft-blue",
+        "tone": "informational"
+      },
+      "risk-warning-card": {
+        "fill_token": "soft-red",
+        "tone": "risk"
+      },
+      "recommendation-card": {
+        "fill_token": "soft-blue",
+        "tone": "recommendation"
+      }
+    }
+  },
+  "summary-card": {
+    "variants": {
+      "soft-callout-card": {
+        "fill_token": "surface",
+        "density": "standard"
+      },
+      "recommendation-card": {
+        "fill_token": "soft-blue",
+        "border_token": "primary"
+      },
+      "compact": {
+        "density": "compact"
+      }
+    }
+  },
+  "management-takeaway": {
+    "variants": {
+      "decision-strip": {
+        "accent": "left-rule",
+        "fill_token": "soft-blue"
+      }
+    }
+  },
   "connector": {
     "width_px": 1,
     "color_token": "ink"

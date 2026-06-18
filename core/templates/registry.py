@@ -4,6 +4,10 @@ import json
 from pathlib import Path
 from typing import Any
 
+from core.templates.page_patterns import (
+    page_pattern_layouts,
+    page_pattern_recipes,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -97,6 +101,28 @@ def load_template_package(
             "image_slots": _read_json(package_dir / "image_slots.json").get("slots", []),
             "validation_rules": _read_json(package_dir / "validation_rules.json"),
         }
+    existing_layout_ids = {
+        item["layout_id"] for item in package["registered_layouts"]
+    }
+    existing_recipe_ids = {
+        item["recipe_id"] for item in package["topology_recipes"]
+    }
+    package["registered_layouts"] = [
+        *package["registered_layouts"],
+        *[
+            item
+            for item in page_pattern_layouts()
+            if item["layout_id"] not in existing_layout_ids
+        ],
+    ]
+    package["topology_recipes"] = [
+        *package["topology_recipes"],
+        *[
+            item
+            for item in page_pattern_recipes()
+            if item["recipe_id"] not in existing_recipe_ids
+        ],
+    ]
     package["adherence_mode"] = adherence_mode
     registered_ids = {item["layout_id"] for item in package["registered_layouts"]}
     recipe_ids = {item["recipe_id"] for item in package["topology_recipes"]}

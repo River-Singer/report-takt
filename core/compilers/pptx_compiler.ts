@@ -87,6 +87,11 @@ export async function compileLayoutToPptx(layoutPath: string, outputPath: string
         slide.addImage({
           path: el.source_path || el.src || "",
           x, y, w, h,
+          sizing: {
+            type: style.fit === "contain" ? "contain" : "cover",
+            w,
+            h,
+          },
         });
       } else {
         slide.addText(el.text || "", {

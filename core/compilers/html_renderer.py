@@ -19,10 +19,11 @@ def _render_text(element: dict[str, Any]) -> str:
     align = style.get("align", "left")
     color = _css_color(style.get("color"))
     font_face = html.escape(str(style.get("font_face") or "Microsoft YaHei"))
+    line_height = style.get("line_height", 1.35)
     return (
         f'<div class="el text-el" data-id="{element["element_id"]}" '
         f'style="left:{element["x"]}px;top:{element["y"]}px;width:{element["w"]}px;height:{element["h"]}px;'
-        f"font-family:'{font_face}',sans-serif;font-size:{font_px}px;font-weight:{weight};text-align:{align};color:{color};\">"
+        f"font-family:'{font_face}',sans-serif;font-size:{font_px}px;line-height:{line_height};font-weight:{weight};text-align:{align};color:{color};\">"
         f"{text}</div>"
     )
 
